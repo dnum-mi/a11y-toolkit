@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<!--
+	Ancienne adresse de la page « Les bases », devenue le 16 novembre 2026
+	« Mieux comprendre le contexte de l'accessibilité numérique ».
+	Redirection immédiate vers ../contexte/ (RGAA 13.1.2 : une redirection
+	par <meta> doit être immédiate). Le script garde l'ancre (#cadre-1…),
+	que la balise <meta> perdrait ; la balise sert de secours sans JavaScript.
+-->
+<html lang="fr">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<meta name="robots" content="noindex">
+		<meta name="color-scheme" content="light dark">
+		<title>Page déplacée — Mieux comprendre le contexte de l'accessibilité numérique</title>
+		<script>location.replace("../contexte/" + location.hash);</script>
+		<meta http-equiv="refresh" content="0; url=../contexte/">
+	</head>
+	<body>
+		<main>
+			<h1>Cette page a changé d'adresse</h1>
+			<p>« Les bases de l'accessibilité numérique » est devenue « Mieux comprendre le contexte de l'accessibilité numérique », à l'adresse <a href="../contexte/">contexte/</a>.</p>
+		</main>
+	</body>
+</html>

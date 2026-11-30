@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="fr" data-fr-scheme="system">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+		<title>Accueil — Guides et outils d'accessibilité numérique</title>
+
+		<!-- DSFR -->
+		<link rel="stylesheet" href="https://unpkg.com/@gouvfr/dsfr@1.12.1/dist/dsfr.min.css" integrity="sha384-4XIE+JpMlV67X0ShTIo8c4eE1R9JSQAbDf/nkFfa7XgUY+Tp1qXhq8QKhGv2cYcW" crossorigin="anonymous">
+		<link rel="stylesheet" href="https://unpkg.com/@gouvfr/dsfr@1.12.1/dist/utility/icons/icons.min.css" integrity="sha384-9XiAQTV9X3oegGjiifYadK7WYTRNklIky/o92k7VGo8d3zL+cG7P24qxjWzCwDMz" crossorigin="anonymous">
+		<link rel="stylesheet" href="commun.css">
+	</head>
+	<body>
+
+		<!-- ══ LIEN D'ÉVITEMENT ══ -->
+		<div class="fr-skiplinks">
+			<nav class="fr-container" role="navigation" aria-label="Accès rapide">
+				<ul class="fr-skiplinks__list">
+					<li><a class="fr-link" href="#main">Contenu</a></li>
+				</ul>
+			</nav>
+		</div>
+
+		<!-- ══ EN-TÊTE ══ -->
+		<header role="banner" class="fr-header">
+			<div class="fr-header__body">
+				<div class="fr-container">
+					<div class="fr-header__body-row">
+						<div class="fr-header__brand fr-enlarge-link">
+							<div class="fr-header__brand-top">
+								<div class="fr-header__logo">
+									<p class="fr-logo">Ministère<br>de l'Intérieur</p>
+								</div>
+								<div class="fr-header__navbar">
+									<button data-fr-opened="false" aria-controls="fr-header-menu-modal" id="fr-header-menu-btn" title="Menu" class="fr-btn--menu fr-btn">Menu</button>
+								</div>
+							</div>
+							<div class="fr-header__service">
+								<p class="fr-header__service-title">Accessibilité numérique</p>
+								<p class="fr-header__service-tagline">Guides et outils</p>
+							</div>
+						</div>
+						<div class="fr-header__tools">
+							<div class="fr-header__tools-links">
+								<ul class="fr-btns-group">
+									<li>
+										<button class="fr-btn fr-btn--tertiary-no-outline fr-icon-moon-line fr-btn--icon-left js-theme-btn" aria-label="Activer le mode sombre">
+											Mode sombre
+										</button>
+									</li>
+								</ul>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="fr-header__menu fr-modal" id="fr-header-menu-modal" aria-labelledby="fr-header-menu-btn">
+				<div class="fr-container">
+					<button aria-controls="fr-header-menu-modal" id="fr-header-menu-close-btn" title="Fermer" class="fr-btn--close fr-btn">Fermer</button>
+					<div class="fr-header__menu-links"></div>
+				</div>
+			</div>
+		</header>
+
+		<!-- ══ CONTENU PRINCIPAL ══ -->
+		<main id="main" role="main" tabindex="-1">
+			<div class="fr-container fr-py-8w">
+
+				<div class="fr-mb-6w">
+					<h1 class="fr-h1">Guides et outils d'accessibilité numérique</h1>
+					<p class="fr-text--lead">Des ressources pratiques pour intégrer l'accessibilité dans les projets numériques du Ministère de l'Intérieur, selon votre rôle dans l'équipe.</p>
+				</div>
+
+				<!-- Pages publiées par ce site : ajouter une carte par nouvelle page. -->
+				<section class="fr-mb-6w" aria-labelledby="sur-ce-site">
+					<h2 id="sur-ce-site" class="fr-h3">Sur ce site</h2>
+					<div class="fr-grid-row fr-grid-row--gutters">
+
+						<div class="fr-col-12 fr-col-md-6 fr-col-lg-4">
+							<div class="fr-card fr-enlarge-link">
+								<div class="fr-card__body">
+									<div class="fr-card__content">
+										<h3 class="fr-card__title">
+											<a href="developpeurs/">Guide développeurs</a>
+										</h3>
+										<p class="fr-card__desc">Guide pratique de l'accessibilité numérique pour les équipes de développement : sémantique HTML, clavier, contrastes, documents et outils de test.</p>
+									</div>
+								</div>
+							</div>
+						</div>
+
+						<div class="fr-col-12 fr-col-md-6 fr-col-lg-4">
+							<div class="fr-card fr-enlarge-link">
+								<div class="fr-card__body">
+									<div class="fr-card__content">
+										<h3 class="fr-card__title">
+											<a href="chefs-de-projet/">Guide chefs de projet</a>
+										</h3>
+										<p class="fr-card__desc">Guide à l'usage des chefs de projet, product owners et référents accessibilité : obligations légales, RGAA, pilotage de la conformité et pièges à éviter.</p>
+									</div>
+								</div>
+							</div>
+						</div>
+
+						<div class="fr-col-12 fr-col-md-6 fr-col-lg-4">
+							<div class="fr-card fr-enlarge-link">
+								<div class="fr-card__body">
+									<div class="fr-card__content">
+										<h3 class="fr-card__title">
+											<a href="contexte/">Mieux comprendre l'accessibilité</a>
+										</h3>
+										<p class="fr-card__desc">Pour aller plus loin que les guides : penser le handicap, technologies d'assistance, histoire du droit et des normes, RGAA et rédaction de contenus accessibles.</p>
+									</div>
+								</div>
+							</div>
+						</div>
+
+					</div>
+				</section>
+
+				<!-- Sites externes : Easy checks, publié par le dépôt dnum-mi/a11y-toolkit. -->
+				<section aria-labelledby="autres-sites">
+					<h2 id="autres-sites" class="fr-h3">Autres sites</h2>
+					<p>Cette ressource est publiée sur dnum-mi.github.io, le site du dépôt a11y-toolkit.</p>
+					<div class="fr-grid-row fr-grid-row--gutters">
+
+						<div class="fr-col-12 fr-col-md-6 fr-col-lg-4">
+							<div class="fr-card fr-enlarge-link">
+								<div class="fr-card__body">
+									<div class="fr-card__content">
+										<h3 class="fr-card__title">
+											<a href="https://dnum-mi.github.io/a11y-toolkit/easy-checks-dsfr.html">Easy checks</a>
+										</h3>
+										<p class="fr-card__desc">Vérifications rapides d'accessibilité, sans compétence technique particulière.</p>
+									</div>
+								</div>
+							</div>
+						</div>
+
+					</div>
+				</section>
+
+			</div>
+		</main>
+
+		<!-- ══ PIED DE PAGE ══ -->
+		<footer role="contentinfo" class="fr-footer fr-mt-6w">
+			<div class="fr-container">
+				<div class="fr-footer__body">
+					<div class="fr-footer__brand fr-enlarge-link">
+						<p class="fr-logo" title="Ministère de l'Intérieur">Ministère<br>de l'Intérieur</p>
+					</div>
+					<div class="fr-footer__content">
+						<p class="fr-footer__content-desc">
+							Accessibilité numérique — guides et outils à l'usage des équipes projet du Ministère de l'Intérieur.<br>
+							Référentiel applicable : <a class="fr-footer__content-link" href="https://accessibilite.numerique.gouv.fr/" target="_blank" rel="noopener">RGAA 4.1.2 <span class="fr-sr-only">(nouvel onglet)</span></a>, en application de l'article 47 de la loi n° 2005-102 du 11 février 2005 et du décret n° 2019-768 du 24 juillet 2019.
+						</p>
+						<ul class="fr-footer__content-list">
+							<li class="fr-footer__content-item">
+								<a class="fr-footer__content-link" href="https://ara.numerique.gouv.fr" target="_blank" rel="noopener">ARA <span class="fr-sr-only">(nouvel onglet)</span></a>
+							</li>
+							<li class="fr-footer__content-item">
+								<a class="fr-footer__content-link" href="https://www.systeme-de-design.gouv.fr" target="_blank" rel="noopener">DSFR <span class="fr-sr-only">(nouvel onglet)</span></a>
+							</li>
+							<li class="fr-footer__content-item">
+								<a class="fr-footer__content-link" href="https://a11y-guidelines.orange.com/fr/" target="_blank" rel="noopener">a11y-guidelines Orange <span class="fr-sr-only">(nouvel onglet)</span></a>
+							</li>
+						</ul>
+					</div>
+				</div>
+				<div class="fr-footer__bottom">
+					<ul class="fr-footer__bottom-list">
+						<li class="fr-footer__bottom-item">
+							<a class="fr-footer__bottom-link" href="accessibilite/">Accessibilité : non conforme</a>
+						</li>
+					</ul>
+				</div>
+			</div>
+		</footer>
+
+		<!-- DSFR JS -->
+		<script type="module" src="https://unpkg.com/@gouvfr/dsfr@1.12.1/dist/dsfr.module.min.js" integrity="sha384-u2jmVYmkh3dbE4Xycyj4ITYM3lpXGlyP4pGN8ixf2b7QOK8d+68seKnMXZzAp7f7" crossorigin="anonymous"></script>
+		<script nomodule defer src="https://unpkg.com/@gouvfr/dsfr@1.12.1/dist/dsfr.nomodule.min.js" integrity="sha384-9FnFmGjOeQAjdOxiJApu4F/nowV4J07MyZRnXe264TEAr5jq8bJZDxbfFGg1QnOr" crossorigin="anonymous"></script>
+
+		<script src="theme.js"></script>
+	</body>
+</html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<!--
+	Ancienne adresse du guide développeurs, renommée le 6 octobre 2026.
+	Redirection immédiate vers ../developpeurs/ (RGAA 13.1.2 : une redirection
+	par <meta> doit être immédiate). Le script garde l'ancre (#conformite…),
+	que la balise <meta> perdrait ; la balise sert de secours sans JavaScript.
+-->
+<html lang="fr">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<meta name="robots" content="noindex">
+		<meta name="color-scheme" content="light dark">
+		<title>Page déplacée — Guide développeurs</title>
+		<script>location.replace("../developpeurs/" + location.hash);</script>
+		<meta http-equiv="refresh" content="0; url=../developpeurs/">
+	</head>
+	<body>
+		<main>
+			<h1>Cette page a changé d'adresse</h1>
+			<p>Le guide développeurs est maintenant à l'adresse <a href="../developpeurs/">developpeurs/</a>.</p>
+		</main>
+	</body>
+</html>
