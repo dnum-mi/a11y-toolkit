@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="fr" data-fr-scheme="system">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+		<title>Mieux comprendre le contexte de l'accessibilité numérique — Guide accessibilité numérique · Ministère de l'Intérieur</title>
+
+		<!-- DSFR -->
+		<link rel="stylesheet" href="https://unpkg.com/@gouvfr/dsfr@1.12.1/dist/dsfr.min.css" integrity="sha384-4XIE+JpMlV67X0ShTIo8c4eE1R9JSQAbDf/nkFfa7XgUY+Tp1qXhq8QKhGv2cYcW" crossorigin="anonymous">
+		<link rel="stylesheet" href="https://unpkg.com/@gouvfr/dsfr@1.12.1/dist/utility/icons/icons.min.css" integrity="sha384-9XiAQTV9X3oegGjiifYadK7WYTRNklIky/o92k7VGo8d3zL+cG7P24qxjWzCwDMz" crossorigin="anonymous">
+		<link rel="stylesheet" href="../commun.css">
+		<link rel="stylesheet" href="../guide.css">
+	</head>
+	<body>
+
+		<!-- ══ LIEN D'ÉVITEMENT ══ -->
+		<div class="fr-skiplinks">
+			<nav class="fr-container" role="navigation" aria-label="Accès rapide">
+				<ul class="fr-skiplinks__list">
+					<li><a class="fr-link" href="#main">Contenu</a></li>
+					<li><a class="fr-link" href="#sommaire">Sommaire</a></li>
+				</ul>
+			</nav>
+		</div>
+
+		<!-- ══ EN-TÊTE ══ -->
+		<header role="banner" class="fr-header">
+			<div class="fr-header__body">
+				<div class="fr-container">
+					<div class="fr-header__body-row">
+						<div class="fr-header__brand fr-enlarge-link">
+							<div class="fr-header__brand-top">
+								<div class="fr-header__logo">
+									<p class="fr-logo">Ministère<br>de l'Intérieur</p>
+								</div>
+								<div class="fr-header__navbar">
+									<button data-fr-opened="false" aria-controls="fr-header-menu-modal" id="fr-header-menu-btn" title="Menu" class="fr-btn--menu fr-btn">Menu</button>
+								</div>
+							</div>
+							<div class="fr-header__service">
+								<p class="fr-header__service-title">Guide accessibilité numérique</p>
+								<p class="fr-header__service-tagline">Mieux comprendre l'accessibilité</p>
+							</div>
+						</div>
+						<div class="fr-header__tools">
+							<div class="fr-header__tools-links">
+								<ul class="fr-btns-group">
+									<li>
+										<button type="button" class="fr-btn fr-btn--tertiary-no-outline fr-icon-printer-line fr-btn--icon-left js-print-btn">
+											Imprimer / PDF
+										</button>
+									</li>
+									<li>
+										<button class="fr-btn fr-btn--tertiary-no-outline fr-icon-moon-line fr-btn--icon-left js-theme-btn" aria-label="Activer le mode sombre">
+											Mode sombre
+										</button>
+									</li>
+								</ul>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="fr-header__menu fr-modal" id="fr-header-menu-modal" aria-labelledby="fr-header-menu-btn">
+				<div class="fr-container">
+					<button aria-controls="fr-header-menu-modal" id="fr-header-menu-close-btn" title="Fermer" class="fr-btn--close fr-btn">Fermer</button>
+					<div class="fr-header__menu-links"></div>
+				</div>
+			</div>
+		</header>
+
+		<!-- ══ CONTENU PRINCIPAL ══
+				Page de contexte, pour aller plus loin que les guides. Faits vérifiés
+				en novembre 2026 sur : accessibilite.numerique.gouv.fr, arcom.fr,
+				design.numerique.gouv.fr, legifrance.gouv.fr (article L. 114 du CASF),
+				w3.org (WAI, versions des WCAG), defenseurdesdroits.fr (Convention de
+				l'ONU), réponses ministérielles publiées par l'Assemblée nationale
+				(loi de 1975, ratification de la Convention, chiffres de l'illettrisme). -->
+		<main id="main" role="main" tabindex="-1">
+			<div class="fr-container fr-pb-8w">
+				<nav role="navigation" class="fr-breadcrumb" aria-label="vous êtes ici :">
+					<button class="fr-breadcrumb__button" aria-expanded="false" aria-controls="fil-ariane">Voir le fil d'Ariane</button>
+					<div class="fr-collapse" id="fil-ariane">
+						<ol class="fr-breadcrumb__list">
+							<li><a class="fr-breadcrumb__link" href="../">Accueil</a></li>
+							<li><a class="fr-breadcrumb__link" aria-current="page">Mieux comprendre l'accessibilité</a></li>
+						</ol>
+					</div>
+				</nav>
+
+				<div class="fr-grid-row fr-grid-row--gutters">
+
+					<div class="fr-col-12 fr-col-md-4 fr-col-lg-3 no-print">
+						<nav class="fr-sidemenu fr-sidemenu--sticky-full-height" id="sommaire" role="navigation" aria-labelledby="sommaire-titre">
+							<div class="fr-sidemenu__inner">
+								<button class="fr-sidemenu__btn" aria-controls="sommaire-contenu" aria-expanded="false">Sommaire</button>
+								<div class="fr-collapse" id="sommaire-contenu">
+									<div class="fr-sidemenu__title" id="sommaire-titre">Sommaire</div>
+									<ul class="fr-sidemenu__list">
+										<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#introduction" target="_self">Introduction</a></li>
+										<li class="fr-sidemenu__item">
+											<button class="fr-sidemenu__btn" aria-expanded="true" aria-controls="sommaire-handicap">1. Penser le handicap</button>
+											<div class="fr-collapse" id="sommaire-handicap">
+												<ul class="fr-sidemenu__list">
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#handicap-1" target="_self">Du modèle médical au modèle social</a></li>
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#handicap-2" target="_self">De la CIH à la CIF</a></li>
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#handicap-3" target="_self">La définition française</a></li>
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#handicap-4" target="_self">La Convention de l'ONU</a></li>
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#handicap-5" target="_self">Permanent, temporaire, situationnel</a></li>
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#handicap-6" target="_self">À retenir</a></li>
+												</ul>
+											</div>
+										</li>
+										<li class="fr-sidemenu__item">
+											<button class="fr-sidemenu__btn" aria-expanded="false" aria-controls="sommaire-numerique">2. L'accessibilité numérique</button>
+											<div class="fr-collapse" id="sommaire-numerique">
+												<ul class="fr-sidemenu__list">
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#numerique-1" target="_self">Ce que recouvre l'accessibilité</a></li>
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#numerique-2" target="_self">Les besoins des usagers</a></li>
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#numerique-3" target="_self">Les technologies d'assistance</a></li>
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#numerique-4" target="_self">Les quatre principes</a></li>
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#numerique-5" target="_self">À retenir</a></li>
+												</ul>
+											</div>
+										</li>
+										<li class="fr-sidemenu__item">
+											<button class="fr-sidemenu__btn" aria-expanded="false" aria-controls="sommaire-cadre">3. Le cadre légal</button>
+											<div class="fr-collapse" id="sommaire-cadre">
+												<ul class="fr-sidemenu__list">
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#cadre-1" target="_self">Les grandes dates</a></li>
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#cadre-2" target="_self">Qui est concerné</a></li>
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#cadre-3" target="_self">Les obligations</a></li>
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#cadre-4" target="_self">Contrôle et sanctions</a></li>
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#cadre-5" target="_self">Les contenus exemptés</a></li>
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#cadre-6" target="_self">À retenir</a></li>
+												</ul>
+											</div>
+										</li>
+										<li class="fr-sidemenu__item">
+											<button class="fr-sidemenu__btn" aria-expanded="false" aria-controls="sommaire-normes">4. D'où viennent les règles</button>
+											<div class="fr-collapse" id="sommaire-normes">
+												<ul class="fr-sidemenu__list">
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#normes-1" target="_self">Le W3C et la WAI</a></li>
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#normes-2" target="_self">Les versions des WCAG</a></li>
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#normes-3" target="_self">Les niveaux A, AA et AAA</a></li>
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#normes-4" target="_self">De la norme européenne au RGAA</a></li>
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#normes-5" target="_self">À retenir</a></li>
+												</ul>
+											</div>
+										</li>
+										<li class="fr-sidemenu__item">
+											<button class="fr-sidemenu__btn" aria-expanded="false" aria-controls="sommaire-rgaa">5. Le RGAA</button>
+											<div class="fr-collapse" id="sommaire-rgaa">
+												<ul class="fr-sidemenu__list">
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#rgaa-1" target="_self">Ce qu'est le RGAA</a></li>
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#rgaa-2" target="_self">Mesurer la conformité</a></li>
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#rgaa-3" target="_self">La déclaration d'accessibilité</a></li>
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#rgaa-4" target="_self">Le schéma pluriannuel</a></li>
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#rgaa-5" target="_self">Le RGAA 5</a></li>
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#rgaa-6" target="_self">À retenir</a></li>
+												</ul>
+											</div>
+										</li>
+										<li class="fr-sidemenu__item">
+											<button class="fr-sidemenu__btn" aria-expanded="false" aria-controls="sommaire-rediger">6. Rédiger un contenu accessible</button>
+											<div class="fr-collapse" id="sommaire-rediger">
+												<ul class="fr-sidemenu__list">
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#rediger-1" target="_self">Les documents bureautiques</a></li>
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#rediger-2" target="_self">Le langage clair</a></li>
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#rediger-3" target="_self">Le FALC</a></li>
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#rediger-4" target="_self">Réunions et visioconférences</a></li>
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#rediger-5" target="_self">À retenir</a></li>
+												</ul>
+											</div>
+										</li>
+										<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#ressources" target="_self">7. Pour approfondir</a></li>
+									</ul>
+								</div>
+							</div>
+						</nav>
+					</div>
+
+					<div class="fr-col-12 fr-col-md-8 fr-col-lg-9 guide-content print-full">
+						<div class="fr-mb-6w guide-chapeau">
+							<h1 class="fr-h1">Mieux comprendre le contexte de l'accessibilité numérique</h1>
+							<p class="fr-text--lead">Pour aller plus loin que les guides : comment on pense le handicap, ce que recouvre l'accessibilité numérique, d'où viennent la loi et les normes, et comment se mesure la conformité.</p>
+							<p class="guide-public">Pour : toute personne qui veut comprendre le contexte de l'accessibilité numérique, au-delà des règles pratiques des guides.</p>
+							<ul class="fr-tags-group">
+								<li><p class="fr-tag">Mise à jour : novembre 2026</p></li>
+								<li><p class="fr-tag">RGAA 4.1.2</p></li>
+							</ul>
+							<p class="guide-liens">Les guides pratiques : <a href="../developpeurs/">version développeurs</a> · <a href="../chefs-de-projet/">version chefs de projet et référents</a></p>
+						</div>
+
+						<!-- ═══════════════════════════════════
+								INTRODUCTION
+						═══════════════════════════════════ -->
+						<section class="content-section" id="introduction" aria-labelledby="introduction-title">
+							<p class="chapter-label">Introduction</p>
+							<h2 id="introduction-title" class="fr-h2">À quoi sert cette page</h2>
+							<p>Chacun des deux guides du site commence par l'essentiel à savoir pour agir : ce qu'est l'accessibilité, ce que dit la loi, comment on la vérifie. Cette page s'adresse à celles et ceux qui veulent aller plus loin et comprendre le contexte : l'histoire des idées sur le handicap, les textes internationaux et français, la construction des normes et la mesure de la conformité.</p>
+							<p>Elle n'est pas nécessaire pour appliquer les guides. Elle aide à expliquer les choix d'un projet, à convaincre une équipe ou un prestataire, et à lire un texte juridique ou un rapport d'audit avec plus d'assurance.</p>
+							<ul class="fr-list">
+								<li>le <a href="../developpeurs/">guide développeurs</a>, pour concevoir, coder et tester des interfaces accessibles ;</li>
+								<li>le <a href="../chefs-de-projet/">guide chefs de projet et référents</a>, pour piloter la conformité d'un projet.</li>
+							</ul>
+							<div class="notice-block notice-info">
+								<p class="notice-title fr-icon-info-line fr-icon--sm">Le RGAA 4.1.2 reste la version en vigueur</p>
+								<p>Le RGAA 5 est attendu fin 2026 (voir <a href="#rgaa-5">5.5 Le RGAA 5</a>). D'ici là, tout ce qui suit reste d'actualité : la DINUM demande de ne pas suspendre ni reporter les travaux de mise en accessibilité.</p>
+							</div>
+						</section>
+
+						<!-- ═══════════════════════════════════
+								1. PENSER LE HANDICAP
+						═══════════════════════════════════ -->
+						<section class="content-section" id="handicap" aria-labelledby="handicap-title">
+							<p class="chapter-label">Chapitre 1</p>
+							<h2 id="handicap-title" class="fr-h2">Penser le handicap</h2>
+							<p>La façon dont on définit le handicap détermine qui doit agir. Comprendre cette évolution aide à comprendre pourquoi l'accessibilité est une obligation de l'organisme qui conçoit le service, et non un effort demandé aux personnes.</p>
+
+							<h3 id="handicap-1" class="fr-h3 fr-mt-4w">1.1 Du modèle médical au modèle social</h3>
+							<h4 class="h3-sub">A. Le modèle médical</h4>
+							<p>Longtemps, le handicap a été pensé comme un problème propre à la personne : une déficience, une maladie, une fragilité, qu'il s'agit de soigner, de réparer ou de compenser. Dans ce modèle, c'est à la personne de s'adapter à son environnement ; la société intervient par le soin et l'assistance.</p>
+							<h4 class="h3-sub">B. Le modèle social</h4>
+							<p>À partir des années 1970, des mouvements de personnes handicapées, notamment au Royaume-Uni, renversent cette perspective. En 1976, l'association <span lang="en">Union of the Physically Impaired Against Segregation</span> (UPIAS) distingue la <em>déficience</em>, qui concerne le corps, du <em>handicap</em>, produit par une société qui exclut. Le sociologue Mike Oliver formalise cette approche en 1983 sous le nom de « modèle social du handicap ».</p>
+							<p>Dans ce modèle, ce sont les environnements, les normes et les organisations qui créent les situations de handicap : un escalier sans rampe, un document illisible, un site impossible à utiliser au clavier. La responsabilité se déplace vers ceux qui conçoivent ces environnements.</p>
+							<div class="fr-table fr-mt-2w">
+								<table>
+									<caption>Deux façons de poser le problème</caption>
+									<thead>
+										<tr>
+											<th scope="col">Question</th>
+											<th scope="col">Modèle médical</th>
+											<th scope="col">Modèle social</th>
+										</tr>
+									</thead>
+									<tbody>
+										<tr><th scope="row">Où est le problème ?</th><td>Dans la déficience de la personne</td><td>Dans un environnement inadapté</td></tr>
+										<tr><th scope="row">Qui doit agir ?</th><td>La personne, avec l'aide de soignants</td><td>Ceux qui conçoivent l'environnement</td></tr>
+										<tr><th scope="row">Exemple numérique</th><td>L'usager aveugle se fait aider pour remplir un formulaire en ligne</td><td>Le formulaire est conçu pour fonctionner avec un lecteur d'écran</td></tr>
+									</tbody>
+								</table>
+							</div>
+
+							<h3 id="handicap-2" class="fr-h3 fr-mt-4w">1.2 Le modèle de l'OMS : de la CIH à la CIF</h3>
+							<p>En 1980, l'Organisation mondiale de la santé (OMS) publie la <strong>Classification internationale des handicaps (CIH)</strong>. Elle décrit une chaîne qui va de la déficience à l'incapacité, puis au désavantage social : elle reste centrée sur la personne.</p>
+							<p>En 2001, l'Assemblée mondiale de la santé adopte la <strong>Classification internationale du fonctionnement, du handicap et de la santé (CIF)</strong>. Elle combine les deux modèles dans une approche dite <strong>biopsychosociale</strong> : le fonctionnement d'une personne résulte de l'interaction entre son état de santé et des facteurs contextuels, à la fois personnels et environnementaux — bâtiments, produits, technologies, attitudes, services.</p>
+							<div class="notice-block notice-success">
+								<p class="notice-title fr-icon-success-line fr-icon--sm">Ce que cela change pour le numérique</p>
+								<p>Dans la CIF, une technologie est un facteur environnemental : elle peut faciliter la participation ou la limiter. Un service numérique fait partie de l'environnement de ses usagers ; selon sa conception, il crée ou supprime des situations de handicap.</p>
+							</div>
+
+							<h3 id="handicap-3" class="fr-h3 fr-mt-4w">1.3 La définition française du handicap</h3>
+							<p>En France, la loi n° 2005-102 du 11 février 2005 « pour l'égalité des droits et des chances, la participation et la citoyenneté des personnes handicapées » donne une définition légale du handicap, inscrite à l'article L. 114 du code de l'action sociale et des familles :</p>
+							<div class="notice-block notice-info">
+								<p class="notice-title fr-icon-info-line fr-icon--sm">Article L. 114 du code de l'action sociale et des familles</p>
+								<blockquote>
+									<p>«&nbsp;Constitue un handicap, au sens de la présente loi, toute limitation d'activité ou restriction de participation à la vie en société subie dans son environnement par une personne en raison d'une altération substantielle, durable ou définitive d'une ou plusieurs fonctions physiques, sensorielles, mentales, cognitives ou psychiques, d'un polyhandicap ou d'un trouble de santé invalidant.&nbsp;»</p>
+								</blockquote>
+							</div>
+							<p>Deux éléments de cette définition comptent pour le numérique. Le handicap est une limitation « subie dans son environnement », ce qui rejoint l'approche de la CIF. Et les fonctions concernées vont bien au-delà de la vue ou de la motricité : elles incluent les fonctions cognitives et psychiques.</p>
+							<p>La loi de 2005 s'appuie sur deux leviers complémentaires : l'<strong>accessibilité</strong>, qui adapte l'environnement pour tous, et le <strong>droit à compensation</strong>, qui répond aux besoins propres de chaque personne (aides techniques, aides humaines, aménagements). Son article 47 étend l'accessibilité aux services de communication au public en ligne des organismes publics.</p>
+							<p>Elle prolonge la loi d'orientation du 30 juin 1975 en faveur des personnes handicapées, qui posait déjà un principe d'accessibilité, limité aux bâtiments neufs et à la voirie.</p>
+
+							<h3 id="handicap-4" class="fr-h3 fr-mt-4w">1.4 La Convention des Nations unies</h3>
+							<p>Adoptée par l'Assemblée générale des Nations unies le 13 décembre 2006, la <strong>Convention relative aux droits des personnes handicapées</strong> est entrée en vigueur en France le 20 mars 2010. Elle consacre l'approche sociale : le handicap résulte de l'interaction entre des personnes qui ont des incapacités et les barrières, liées aux comportements et à l'environnement, qui font obstacle à leur pleine participation. Trois de ses notions éclairent l'accessibilité numérique :</p>
+							<ul class="fr-list">
+								<li>l'<strong>accessibilité</strong> (article 9) : les États prennent des mesures pour assurer aux personnes handicapées, sur la base de l'égalité avec les autres, l'accès à l'environnement physique, aux transports, à l'information et à la communication, y compris aux technologies et systèmes d'information et de communication ; ils doivent notamment favoriser l'accès aux nouvelles technologies, dont l'internet ;</li>
+								<li>la <strong>conception universelle</strong> (article 2) : concevoir les produits, équipements, programmes et services pour qu'ils puissent être utilisés par tous, autant que possible, sans adaptation ni conception spéciale, sans exclure les aides techniques quand elles sont nécessaires ;</li>
+								<li>l'<strong>aménagement raisonnable</strong> (article 2) : les modifications et ajustements nécessaires et appropriés, n'imposant pas de charge disproportionnée, apportés dans une situation donnée pour qu'une personne puisse exercer ses droits ; le refuser est une forme de discrimination.</li>
+							</ul>
+							<p>L'Union européenne a elle aussi ratifié la Convention. Les directives européennes sur l'accessibilité numérique, présentées au <a href="#cadre">chapitre 3</a>, contribuent à sa mise en œuvre.</p>
+
+							<h3 id="handicap-5" class="fr-h3 fr-mt-4w">1.5 Permanent, temporaire, situationnel</h3>
+							<p>Le handicap n'est ni un état figé, ni l'affaire d'une minorité stable. Les méthodes de conception inclusive distinguent trois cas pour une même difficulté :</p>
+							<div class="fr-table fr-mt-2w">
+								<table>
+									<caption>Une même difficulté, trois situations</caption>
+									<thead>
+										<tr>
+											<th scope="col">Difficulté</th>
+											<th scope="col">Permanente</th>
+											<th scope="col">Temporaire</th>
+											<th scope="col">Situationnelle</th>
+										</tr>
+									</thead>
+									<tbody>
+										<tr><th scope="row">Voir l'écran</th><td>Cécité, malvoyance</td><td>Opération de l'œil</td><td>Écran en plein soleil</td></tr>
+										<tr><th scope="row">Entendre</th><td>Surdité</td><td>Otite</td><td>Lieu bruyant, open space</td></tr>
+										<tr><th scope="row">Se servir d'une main</th><td>Paralysie, amputation</td><td>Bras dans le plâtre</td><td>Un sac ou un enfant dans les bras</td></tr>
+										<tr><th scope="row">Se concentrer, comprendre</th><td>Trouble cognitif</td><td>Fatigue, traitement médical</td><td>Stress, interruptions, langue mal maîtrisée</td></tr>
+									</tbody>
+								</table>
+							</div>
+							<p>Beaucoup de handicaps ne se voient pas : troubles « dys », troubles psychiques, maladies chroniques, troubles de l'audition, épilepsie. Une personne peut avoir besoin d'un service accessible sans le dire, ni se considérer comme handicapée. Enfin, l'âge augmente la probabilité de limitations visuelles, auditives, motrices ou cognitives : l'accessibilité concerne chacun, à un moment de sa vie.</p>
+
+							<h3 id="handicap-6" class="fr-h3 fr-mt-4w">1.6 À retenir</h3>
+							<ul class="checklist" aria-label="À retenir : penser le handicap">
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Le modèle social place l'origine du handicap dans l'environnement : c'est à ceux qui le conçoivent d'agir.</li>
+								<li><span class="cl-icon" aria-hidden="true">✓</span>La CIF de l'OMS (2001) et la loi de 2005 décrivent le handicap comme une limitation subie dans un environnement.</li>
+								<li><span class="cl-icon" aria-hidden="true">✓</span>La Convention de l'ONU (2006) fait de l'accès à l'information et au numérique un droit, et promeut la conception universelle.</li>
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Le handicap peut être permanent, temporaire ou lié à une situation, et souvent invisible.</li>
+							</ul>
+						</section>
+
+						<!-- ═══════════════════════════════════
+								2. L'ACCESSIBILITÉ NUMÉRIQUE
+						═══════════════════════════════════ -->
+						<section class="content-section" id="numerique" aria-labelledby="numerique-title">
+							<p class="chapter-label">Chapitre 2</p>
+							<h2 id="numerique-title" class="fr-h2">Comprendre l'accessibilité numérique</h2>
+
+							<h3 id="numerique-1" class="fr-h3 fr-mt-4w">2.1 Ce que recouvre l'accessibilité</h3>
+							<p>L'accessibilité apparaît dès lors que l'on cesse de demander à la personne de « s'adapter » et que l'on cherche à adapter l'environnement. Étymologiquement : <strong>« donner l'accès à »</strong>. L'accessibilité numérique désigne la possibilité pour toute personne — quels que soient ses capacités, son équipement ou sa façon de naviguer — d'utiliser un service, un contenu ou un outil numérique <strong>sans obstacle</strong> : sites, applications mobiles, documents, vidéos, outils de communication.</p>
+							<p>La <strong>Délégation interministérielle aux personnes handicapées (DIPH, 2006)</strong> explique que l'accessibilité :</p>
+							<ul class="fr-list">
+								<li>profite à <strong>tous</strong> — pas seulement aux personnes handicapées ;</li>
+								<li>diminue ou supprime les situations de handicap en réduisant la discordance entre la personne et son environnement ;</li>
+								<li>agit comme un levier d'autonomie ;</li>
+								<li>nécessite des aménagements complémentaires selon les contextes.</li>
+							</ul>
+							<h4 class="h3-sub">Des notions voisines</h4>
+							<p>Plusieurs notions sont souvent confondues avec l'accessibilité. Elles se complètent :</p>
+							<div class="fr-table fr-mt-2w">
+								<table>
+									<caption>L'accessibilité et les notions voisines</caption>
+									<thead>
+										<tr>
+											<th scope="col">Notion</th>
+											<th scope="col">Ce qu'elle désigne</th>
+											<th scope="col">Exemple</th>
+										</tr>
+									</thead>
+									<tbody>
+										<tr><th scope="row">Accessibilité</th><td>Un service utilisable par les personnes handicapées, avec ou sans technologie d'assistance, sur la base de l'égalité avec les autres</td><td>Un formulaire utilisable au clavier et au lecteur d'écran</td></tr>
+										<tr><th scope="row">Conception universelle</th><td>Concevoir dès le départ pour le plus grand nombre, sans adaptation ultérieure</td><td>Des sous-titres prévus dès la commande d'une vidéo</td></tr>
+										<tr><th scope="row">Aménagement raisonnable</th><td>Une adaptation pour une personne, dans une situation donnée</td><td>Un document fourni dans un format adapté, à la demande d'un agent</td></tr>
+										<tr><th scope="row">Utilisabilité</th><td>La facilité et l'efficacité avec lesquelles un service est utilisé</td><td>Un parcours court et des intitulés clairs</td></tr>
+										<tr><th scope="row">Inclusion numérique</th><td>L'accès de tous aux équipements, à la connexion et aux compétences numériques</td><td>Un accompagnement pour faire une démarche en ligne</td></tr>
+									</tbody>
+								</table>
+							</div>
+							<p>Un service peut être accessible et difficile à utiliser, ou simple d'usage mais impossible à parcourir au lecteur d'écran. Parmi ces notions, l'accessibilité est celle que la loi impose et que mesure le RGAA.</p>
+							<h4 class="h3-sub">Ce qui est conçu pour certains sert à tous</h4>
+							<p>Les bateaux de trottoir, abaissés pour les fauteuils roulants, servent aussi aux poussettes, aux valises et aux livreurs. Le numérique connaît le même effet : les sous-titres servent à qui regarde une vidéo sans le son, les bons contrastes à qui lit en plein soleil, la navigation au clavier aux utilisateurs pressés, le langage clair à tout le monde.</p>
+
+							<h3 id="numerique-2" class="fr-h3 fr-mt-4w">2.2 Les besoins des usagers</h3>
+							<p>Selon la DINUM, 12 à 15 millions de personnes sont handicapées en France. Derrière ce chiffre, les besoins sont très différents, et un même service doit répondre à tous :</p>
+							<div class="fr-table fr-mt-2w">
+								<table>
+									<caption>Situations de handicap, obstacles fréquents et réponses</caption>
+									<thead>
+										<tr>
+											<th scope="col">Situation</th>
+											<th scope="col">Obstacles fréquents</th>
+											<th scope="col">Ce qui aide</th>
+										</tr>
+									</thead>
+									<tbody>
+										<tr><th scope="row">Cécité</th><td>Images sans alternative, boutons sans nom, parcours impossibles au clavier</td><td>Lecteur d'écran, plage braille ; code sémantique, alternatives textuelles</td></tr>
+										<tr><th scope="row">Malvoyance, daltonisme</th><td>Contrastes faibles, texte qui ne s'agrandit pas, information donnée par la seule couleur</td><td>Agrandissement, contrastes renforcés ; texte redimensionnable, information doublée</td></tr>
+										<tr><th scope="row">Surdité, malentendance</th><td>Vidéos sans sous-titres, alertes uniquement sonores, contact uniquement par téléphone</td><td>Sous-titres, transcriptions, langue des signes, contact écrit</td></tr>
+										<tr><th scope="row">Handicap moteur</th><td>Cibles trop petites, actions réservées à la souris, délais trop courts</td><td>Clavier, commande vocale, contacteurs ; zones cliquables larges, pas de délai imposé</td></tr>
+										<tr><th scope="row">Handicap cognitif, troubles « dys »</th><td>Textes longs et complexes, navigation incohérente, messages d'erreur flous</td><td>Langage clair, FALC, structure prévisible, aide à la saisie</td></tr>
+										<tr><th scope="row">Handicap psychique</th><td>Surcharge d'information, pression du temps, changements imprévus</td><td>Parcours simples, retour en arrière possible, pas de minuteur</td></tr>
+										<tr><th scope="row">Épilepsie, troubles vestibulaires</th><td>Clignotements, animations, effets de défilement</td><td>Aucun flash rapide, animations désactivables</td></tr>
+									</tbody>
+								</table>
+							</div>
+
+							<h3 id="numerique-3" class="fr-h3 fr-mt-4w">2.3 Les technologies d'assistance</h3>
+							<p>Pour utiliser un ordinateur ou un téléphone, beaucoup de personnes handicapées s'appuient sur des technologies d'assistance, ou adaptent les réglages de leur appareil :</p>
+							<ul class="fr-list">
+								<li><strong>lecteur d'écran</strong> : restitue le contenu par synthèse vocale ou sur une plage braille. NVDA et JAWS sous Windows, VoiceOver sous macOS et iOS, TalkBack sous Android. La personne parcourt la page de titre en titre, de lien en lien, de champ en champ, au clavier ou par gestes ;</li>
+								<li><strong>logiciel d'agrandissement</strong> : grossit une partie de l'écran ; la personne ne voit qu'une portion de la page à la fois ;</li>
+								<li><strong>commande vocale</strong> : pilote l'appareil à la voix, en prononçant le nom visible des boutons et des liens ;</li>
+								<li><strong>contacteurs et commandes alternatives</strong> : un ou plusieurs boutons, une commande au souffle ou au regard, pour les personnes qui ne peuvent utiliser ni clavier ni souris ;</li>
+								<li><strong>clavier seul</strong> : sans souris, avec la touche Tab, les flèches et la touche Entrée ;</li>
+								<li><strong>réglages d'affichage</strong> : texte agrandi, mode de contraste élevé, animations réduites, sous-titres activés.</li>
+							</ul>
+							<h4 class="h3-sub">Comment un lecteur d'écran « voit » une page</h4>
+							<p>Un lecteur d'écran ne voit pas l'écran. À partir du code HTML, le navigateur construit un <strong>arbre d'accessibilité</strong> : pour chaque élément, il indique son <strong>rôle</strong> (titre, lien, bouton, case à cocher), son <strong>nom</strong> (le texte qui le désigne) et son <strong>état</strong> (coché, déplié, désactivé). Les technologies d'assistance interrogent cet arbre à travers les interfaces d'accessibilité du système d'exploitation.</p>
+							<div class="example-block">
+								<div class="example-header"><span class="ex-dot ex-dot-bad" aria-hidden="true"></span>À éviter</div>
+								<div class="example-body">Un « bouton » fabriqué avec un élément générique et une icône d'imprimante : à l'écran, il ressemble à un bouton ; dans l'arbre d'accessibilité, il n'a ni rôle ni nom, et le lecteur d'écran ne l'annonce pas.</div>
+							</div>
+							<div class="example-block">
+								<div class="example-header"><span class="ex-dot ex-dot-good" aria-hidden="true"></span>Recommandé</div>
+								<div class="example-body">Un vrai bouton HTML, avec un nom : le lecteur d'écran annonce « Imprimer, bouton », et la commande vocale le déclenche quand la personne dit « Imprimer ».</div>
+							</div>
+							<p>C'est pour cette raison que la plupart des critères du RGAA portent sur le code, et que le <a href="../developpeurs/">guide développeurs</a> insiste sur la sémantique HTML. La page du W3C <a href="https://www.w3.org/WAI/people-use-web/" target="_blank" rel="noopener"><span lang="en">How People with Disabilities Use the Web</span> <span class="fr-sr-only">(nouvel onglet, en anglais)</span></a> présente ces usages en détail.</p>
+
+							<h3 id="numerique-4" class="fr-h3 fr-mt-4w">2.4 Les quatre principes</h3>
+							<p>Les règles internationales d'accessibilité (WCAG) s'organisent autour de quatre principes, souvent résumés par l'acronyme anglais POUR (<span lang="en">perceivable, operable, understandable, robust</span>). Le RGAA, qui en découle, les reprend.</p>
+							<div class="principles-grid">
+								<div class="principle-card">
+									<div class="principle-icon" aria-hidden="true">👁️</div>
+									<p class="principle-title">Perceptible</p>
+									<p>Les contenus doivent pouvoir être perçus par tous les sens. Ex. : alternatives textuelles, contrastes texte/fond suffisants.</p>
+								</div>
+								<div class="principle-card">
+									<div class="principle-icon" aria-hidden="true">🖱️</div>
+									<p class="principle-title">Utilisable</p>
+									<p>L'interface doit pouvoir être utilisée, notamment sans souris. Ex. : navigation complète possible au clavier.</p>
+								</div>
+								<div class="principle-card">
+									<div class="principle-icon" aria-hidden="true">🧠</div>
+									<p class="principle-title">Compréhensible</p>
+									<p>Les contenus et interactions doivent être clairs. Ex. : limiter le jargon, messages d'erreur explicites.</p>
+								</div>
+								<div class="principle-card">
+									<div class="principle-icon" aria-hidden="true">🔧</div>
+									<p class="principle-title">Robuste</p>
+									<p>Le service doit fonctionner avec différents outils, y compris les technologies d'assistance. Ex. : lecture correcte par un lecteur d'écran.</p>
+								</div>
+							</div>
+							<p>Chaque principe se décline en règles (13 dans les WCAG 2.1 et 2.2), puis en critères de succès vérifiables, classés en trois niveaux. Le <a href="#normes">chapitre 4</a> montre comment ces règles deviennent le RGAA.</p>
+
+							<h3 id="numerique-5" class="fr-h3 fr-mt-4w">2.5 À retenir</h3>
+							<ul class="checklist" aria-label="À retenir : comprendre l'accessibilité numérique">
+								<li><span class="cl-icon" aria-hidden="true">✓</span>L'accessibilité adapte l'environnement ; la conception universelle l'anticipe ; l'aménagement raisonnable répond à un besoin individuel.</li>
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Les besoins sont variés : visuels, auditifs, moteurs, cognitifs, psychiques, liés aux mouvements et aux flashs.</li>
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Les technologies d'assistance s'appuient sur l'arbre d'accessibilité : rôle, nom et état de chaque élément.</li>
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Quatre principes structurent les règles : perceptible, utilisable, compréhensible, robuste.</li>
+							</ul>
+						</section>
+
+												<!-- ═══════════════════════════════════
+								3. LE CADRE LÉGAL
+						═══════════════════════════════════ -->
+						<section class="content-section" id="cadre" aria-labelledby="cadre-title">
+							<p class="chapter-label">Chapitre 3</p>
+							<h2 id="cadre-title" class="fr-h2">Le cadre légal</h2>
+							<p>L'accessibilité numérique n'est pas une démarche volontaire : c'est une obligation légale, contrôlée et sanctionnée. Elle repose sur trois niveaux de droit : la Convention des Nations unies (voir <a href="#handicap-4">1.4</a>), le droit de l'Union européenne, avec les directives de 2016 et de 2019, et le droit français, avec l'article 47 de la loi de 2005 et son décret d'application.</p>
+
+							<h3 id="cadre-1" class="fr-h3 fr-mt-4w">3.1 Les grandes dates</h3>
+							<div class="timeline" role="list">
+								<div class="tl-item" role="listitem">
+									<div class="tl-dot" aria-hidden="true"></div>
+									<p class="tl-year">1975</p>
+									<div class="tl-text"><strong>Loi n° 75-534 du 30 juin 1975 d'orientation en faveur des personnes handicapées</strong><small>Pose un premier principe d'accessibilité, limité aux bâtiments neufs et à la voirie.</small></div>
+								</div>
+								<div class="tl-item" role="listitem">
+									<div class="tl-dot" aria-hidden="true"></div>
+									<p class="tl-year">2005</p>
+									<div class="tl-text"><strong>Loi n° 2005-102 du 11 février 2005, article 47</strong><small>Les services de communication au public en ligne des organismes publics doivent être accessibles.</small></div>
+								</div>
+								<div class="tl-item" role="listitem">
+									<div class="tl-dot" aria-hidden="true"></div>
+									<p class="tl-year">2006</p>
+									<div class="tl-text"><strong>Convention des Nations unies relative aux droits des personnes handicapées</strong><small>Adoptée le 13 décembre 2006, en vigueur en France depuis le 20 mars 2010. Son article 9 couvre l'accès à l'information et aux technologies de communication, dont l'internet.</small></div>
+								</div>
+								<div class="tl-item" role="listitem">
+									<div class="tl-dot" aria-hidden="true"></div>
+									<p class="tl-year">2009</p>
+									<div class="tl-text"><strong>Décret n° 2009-546 du 14 mai 2009</strong><small>Crée le RGAA et fixe les premiers délais de mise en conformité des sites publics.</small></div>
+								</div>
+								<div class="tl-item" role="listitem">
+									<div class="tl-dot" aria-hidden="true"></div>
+									<p class="tl-year">2016</p>
+									<div class="tl-text"><strong>Directive (UE) 2016/2102 et loi pour une République numérique</strong><small>La directive vise les sites et applications mobiles du secteur public ; la loi étend l'obligation à certaines entreprises et crée le schéma pluriannuel et la mention de conformité.</small></div>
+								</div>
+								<div class="tl-item" role="listitem">
+									<div class="tl-dot" aria-hidden="true"></div>
+									<p class="tl-year">2018</p>
+									<div class="tl-text"><strong>Loi n° 2018-771 du 5 septembre 2018, article 80</strong><small>Réécrit l'article 47 pour transposer la directive : déclaration d'accessibilité, signalement par les usagers, extension aux intranets, extranets et applications mobiles.</small></div>
+								</div>
+								<div class="tl-item" role="listitem">
+									<div class="tl-dot" aria-hidden="true"></div>
+									<p class="tl-year">2019</p>
+									<div class="tl-text"><strong>Décret n° 2019-768 du 24 juillet 2019 et RGAA 4</strong><small>Le décret précise les obligations ; le RGAA 4 est arrêté le 20 septembre 2019. Les sites publics doivent publier leur déclaration d'accessibilité depuis le 23 septembre 2019.</small></div>
+								</div>
+								<div class="tl-item" role="listitem">
+									<div class="tl-dot" aria-hidden="true"></div>
+									<p class="tl-year">2019</p>
+									<div class="tl-text"><strong>Directive (UE) 2019/882, dite Acte européen sur l'accessibilité</strong><small>Étend l'accessibilité à de nombreux produits et services, publics comme privés.</small></div>
+								</div>
+								<div class="tl-item" role="listitem">
+									<div class="tl-dot" aria-hidden="true"></div>
+									<p class="tl-year">2023</p>
+									<div class="tl-text"><strong>Ordonnance n° 2023-859 du 6 septembre 2023</strong><small>Renforce les sanctions et confie le contrôle à l'Arcom.</small></div>
+								</div>
+								<div class="tl-item" role="listitem">
+									<div class="tl-dot" aria-hidden="true"></div>
+									<p class="tl-year">28 juin 2025</p>
+									<div class="tl-text"><strong>Entrée en application de l'Acte européen sur l'accessibilité</strong></div>
+								</div>
+								<div class="tl-item" role="listitem">
+									<div class="tl-dot" aria-hidden="true"></div>
+									<p class="tl-year">24 août 2026</p>
+									<div class="tl-text"><strong>Décret n° 2026-816 du 24 août 2026</strong><small>Modifie le décret n° 2019-768 du 24 juillet 2019.</small></div>
+								</div>
+								<div class="tl-item highlight" role="listitem">
+									<div class="tl-dot" aria-hidden="true"></div>
+									<p class="tl-year">Fin 2026</p>
+									<div class="tl-text"><strong>Publication prévue du RGAA 5</strong><small>Voir <a href="#rgaa-5">5.5 Le RGAA 5</a>.</small></div>
+								</div>
+							</div>
+
+							<h3 id="cadre-2" class="fr-h3 fr-mt-4w">3.2 Qui est concerné</h3>
+							<p>L'article 47 s'applique aux services de communication au public en ligne :</p>
+							<ul class="fr-list">
+								<li>des personnes morales de droit public — c'est le cas du Ministère de l'Intérieur ;</li>
+								<li>des organismes privés chargés d'une mission de service public ou d'intérêt général, sous certaines conditions de financement ou de contrôle public ;</li>
+								<li>des entreprises dont le chiffre d'affaires réalisé en France dépasse 250 millions d'euros (moyenne des trois derniers exercices).</li>
+							</ul>
+							<p>Tous les supports sont concernés : sites internet, intranets, extranets, progiciels utilisés dans un navigateur ou une application, applications mobiles et mobilier urbain numérique (pour sa partie applicative).</p>
+							<div class="notice-block notice-info">
+								<p class="notice-title fr-icon-info-line fr-icon--sm">Au Ministère de l'Intérieur</p>
+								<p>Tous les services numériques du ministère sont concernés, y compris les outils destinés aux agents : intranets et applications métier utilisées dans un navigateur.</p>
+							</div>
+
+							<h3 id="cadre-3" class="fr-h3 fr-mt-4w">3.3 Les obligations</h3>
+							<ul class="fr-list">
+								<li>rendre le service accessible, selon la norme européenne EN 301 549, que l'on vérifie en France avec le RGAA ;</li>
+								<li>publier une déclaration d'accessibilité (voir <a href="#rgaa-3">5.3</a>) ;</li>
+								<li>afficher sur la page d'accueil la mention « Accessibilité : totalement conforme », « partiellement conforme » ou « non conforme » ;</li>
+								<li>proposer une page « Accessibilité », accessible depuis toutes les pages, qui contient la déclaration, le schéma pluriannuel et le plan d'action de l'année en cours ;</li>
+								<li>publier un schéma pluriannuel de mise en accessibilité, décliné en plans d'action annuels (voir <a href="#rgaa-4">5.4</a>) ;</li>
+								<li>permettre aux usagers de signaler un défaut d'accessibilité, et leur répondre.</li>
+							</ul>
+							<h4 class="h3-sub">Répondre aux usagers</h4>
+							<p>L'organisme accuse réception de chaque réclamation et y répond <strong>dans un délai d'une semaine</strong> à compter de son envoi. Si la question est complexe, la réponse indique un délai raisonnable, dûment motivé, pour la réponse définitive.</p>
+
+							<h3 id="cadre-4" class="fr-h3 fr-mt-4w">3.4 Contrôle et sanctions</h3>
+							<p>Depuis l'ordonnance du 6 septembre 2023, l'<strong>Arcom</strong> (Autorité de régulation de la communication audiovisuelle et numérique) contrôle le respect de ces obligations. Des agents assermentés constatent les manquements ; l'Arcom met d'abord l'organisme en demeure de se conformer, puis peut prononcer une sanction s'il ne le fait pas :</p>
+							<ul class="fr-list">
+								<li>jusqu'à <strong>50 000 €</strong> pour le non-respect des exigences d'accessibilité ;</li>
+								<li>jusqu'à <strong>25 000 €</strong> pour les autres obligations : déclaration, mention, page « Accessibilité », schéma, plan d'action, signalement ;</li>
+								<li>une nouvelle sanction si le manquement persiste plus de six mois après la première.</li>
+							</ul>
+							<p>Ces montants sont modulés selon la nature, la gravité et la durée du manquement. Pour les entreprises concernées au titre de leur chiffre d'affaires, l'Arcom contrôle uniquement les obligations d'affichage.</p>
+							<p>De leur côté, les usagers qui n'obtiennent pas de réponse satisfaisante à un signalement peuvent saisir le <strong>Défenseur des droits</strong>.</p>
+
+							<h3 id="cadre-5" class="fr-h3 fr-mt-4w">3.5 Les contenus exemptés</h3>
+							<p>Certains contenus échappent à l'obligation, notamment :</p>
+							<ul class="fr-list">
+								<li>les fichiers bureautiques publiés avant le 23 septembre 2018, sauf s'ils sont nécessaires à une démarche administrative ;</li>
+								<li>les contenus audio et vidéo préenregistrés publiés avant le 23 septembre 2020, et les contenus diffusés en direct ;</li>
+								<li>les cartes en ligne, à condition que les informations essentielles (localisation, itinéraire) soient fournies sous une forme accessible ;</li>
+								<li>les contenus de tiers qui ne sont ni financés, ni développés, ni contrôlés par l'organisme ;</li>
+								<li>les contenus des intranets et extranets publiés avant le 23 septembre 2019, jusqu'à leur prochaine refonte ;</li>
+								<li>les archives : contenus ni nécessaires à une démarche administrative, ni mis à jour depuis le 23 septembre 2019.</li>
+							</ul>
+							<p>Une dérogation pour <strong>charge disproportionnée</strong> peut aussi être invoquée, temporairement, à condition de la justifier dans la déclaration d'accessibilité. Le détail figure dans le <a href="https://accessibilite.numerique.gouv.fr/obligations/champ-application/" target="_blank" rel="noopener">rappel du champ d'application sur le site du RGAA <span class="fr-sr-only">(nouvel onglet)</span></a>.</p>
+
+							<h3 id="cadre-6" class="fr-h3 fr-mt-4w">3.6 À retenir</h3>
+							<ul class="checklist" aria-label="À retenir : le cadre légal">
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Tous les services numériques du ministère sont concernés, y compris les outils internes.</li>
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Chaque service publie une déclaration d'accessibilité et affiche son état de conformité.</li>
+								<li><span class="cl-icon" aria-hidden="true">✓</span>L'organisme publie un schéma pluriannuel et un plan d'action annuel.</li>
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Un signalement d'usager appelle une réponse sous une semaine.</li>
+								<li><span class="cl-icon" aria-hidden="true">✓</span>L'Arcom contrôle et peut sanctionner : jusqu'à 50 000 € ou 25 000 € selon le manquement.</li>
+							</ul>
+						</section>
+
+						<!-- ═══════════════════════════════════
+								4. D'OÙ VIENNENT LES RÈGLES
+						═══════════════════════════════════ -->
+						<section class="content-section" id="normes" aria-labelledby="normes-title">
+							<p class="chapter-label">Chapitre 4</p>
+							<h2 id="normes-title" class="fr-h2">D'où viennent les règles</h2>
+							<p>Le RGAA n'est pas né de rien : il est l'aboutissement d'une chaîne de normes, internationales puis européennes.</p>
+
+							<h3 id="normes-1" class="fr-h3 fr-mt-4w">4.1 Le W3C et l'initiative pour l'accessibilité du web</h3>
+							<p>Le <span lang="en">World Wide Web Consortium</span> (W3C) est l'organisme international qui élabore les standards du web, comme HTML et CSS. Le 7 avril 1997, il lance la <span lang="en">Web Accessibility Initiative</span> (WAI), chargée de rendre le web utilisable par les personnes handicapées. La WAI publie plusieurs familles de règles :</p>
+							<ul class="fr-list">
+								<li>les <strong>WCAG</strong> (<span lang="en">Web Content Accessibility Guidelines</span>), pour les contenus web : pages, applications, documents publiés en ligne ;</li>
+								<li><strong>WAI-ARIA</strong>, des attributs qui décrivent aux technologies d'assistance le rôle et l'état des composants dynamiques ;</li>
+								<li>les <strong>ATAG</strong>, pour les outils de création de contenu (éditeurs, gestionnaires de contenu), et les <strong>UAAG</strong>, pour les navigateurs et les lecteurs multimédias.</li>
+							</ul>
+
+							<h3 id="normes-2" class="fr-h3 fr-mt-4w">4.2 Les versions des WCAG</h3>
+							<div class="timeline" role="list">
+								<div class="tl-item" role="listitem">
+									<div class="tl-dot" aria-hidden="true"></div>
+									<p class="tl-year">1999</p>
+									<div class="tl-text"><strong>WCAG 1.0</strong><small>Les premières règles d'accessibilité du web, publiées en mai 1999.</small></div>
+								</div>
+								<div class="tl-item" role="listitem">
+									<div class="tl-dot" aria-hidden="true"></div>
+									<p class="tl-year">2008</p>
+									<div class="tl-text"><strong>WCAG 2.0, le 11 décembre 2008</strong><small>Des règles indépendantes des technologies, organisées en quatre principes. Elles deviennent en 2012 la norme internationale ISO/IEC 40500.</small></div>
+								</div>
+								<div class="tl-item" role="listitem">
+									<div class="tl-dot" aria-hidden="true"></div>
+									<p class="tl-year">2018</p>
+									<div class="tl-text"><strong>WCAG 2.1, le 5 juin 2018</strong><small>Ajoute 17 critères, notamment pour le mobile, la basse vision et les handicaps cognitifs. C'est la base du RGAA 4.</small></div>
+								</div>
+								<div class="tl-item highlight" role="listitem">
+									<div class="tl-dot" aria-hidden="true"></div>
+									<p class="tl-year">2023</p>
+									<div class="tl-text"><strong>WCAG 2.2, le 5 octobre 2023</strong><small>Ajoute des critères sur la taille des cibles, le focus masqué, l'aide et l'authentification. Reprise en 2025 dans la norme ISO/IEC 40500. Le RGAA 5 doit l'intégrer.</small></div>
+								</div>
+							</div>
+							<p>Chaque nouvelle version 2.x reste compatible avec la précédente : un service conforme aux WCAG 2.2 l'est aussi aux WCAG 2.1. Le W3C prépare par ailleurs une version 3, encore à l'état de projet.</p>
+
+							<h3 id="normes-3" class="fr-h3 fr-mt-4w">4.3 Les niveaux A, AA et AAA</h3>
+							<p>Chaque critère des WCAG relève d'un niveau : <strong>A</strong> (le minimum), <strong>AA</strong>, puis <strong>AAA</strong> (le plus exigeant). Les réglementations européennes et françaises s'appuient sur les niveaux A et AA. Le niveau AAA n'est pas exigé, car certains de ses critères ne peuvent pas être respectés pour tous les contenus ; il reste une source de bonnes pratiques.</p>
+							<div class="example-block">
+								<div class="example-header"><span class="ex-dot ex-dot-good" aria-hidden="true"></span>Exemple</div>
+								<div class="example-body">Pour le contraste du texte courant, le niveau AA demande un rapport d'au moins 4,5:1 ; le niveau AAA, 7:1. Le RGAA reprend l'exigence du niveau AA.</div>
+							</div>
+
+							<h3 id="normes-4" class="fr-h3 fr-mt-4w">4.4 De la norme européenne au RGAA</h3>
+							<p>La norme européenne <strong>EN 301 549</strong> fixe les exigences d'accessibilité des produits et services numériques : sites web, mais aussi logiciels, documents, matériels et services de communication. Pour le web, elle reprend les critères de niveaux A et AA des WCAG. Les directives européennes y renvoient : un service conforme à cette norme est présumé conforme aux exigences d'accessibilité.</p>
+							<p>Chaque État définit ensuite sa méthode de vérification. En France, c'est le RGAA. Ce qu'il ajoute aux WCAG, ce sont les moyens de mesurer : des tests pour chaque critère, un environnement de test (combinaisons de navigateurs et de technologies d'assistance), des règles d'échantillonnage, un mode de calcul du taux de conformité et un modèle de déclaration.</p>
+							<ol class="fr-list">
+								<li><strong>WCAG</strong> (W3C) : les règles internationales ;</li>
+								<li><strong>EN 301 549</strong> : la norme européenne, qui reprend les WCAG ;</li>
+								<li><strong>RGAA</strong> : la méthode française de vérification, avec ses critères, ses tests et ses règles d'audit.</li>
+							</ol>
+
+							<h3 id="normes-5" class="fr-h3 fr-mt-4w">4.5 À retenir</h3>
+							<ul class="checklist" aria-label="À retenir : d'où viennent les règles">
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Le W3C publie les WCAG depuis 1999 ; la version 2.2 date d'octobre 2023.</li>
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Les réglementations exigent les niveaux A et AA ; le niveau AAA reste facultatif.</li>
+								<li><span class="cl-icon" aria-hidden="true">✓</span>La norme EN 301 549 reprend les WCAG ; le RGAA est la méthode française pour la vérifier.</li>
+							</ul>
+						</section>
+
+												<!-- ═══════════════════════════════════
+								5. LE RGAA
+						═══════════════════════════════════ -->
+						<section class="content-section" id="rgaa" aria-labelledby="rgaa-title">
+							<p class="chapter-label">Chapitre 5</p>
+							<h2 id="rgaa-title" class="fr-h2">Le RGAA</h2>
+
+							<h3 id="rgaa-1" class="fr-h3 fr-mt-4w">5.1 Ce qu'est le RGAA</h3>
+							<p>Le RGAA (référentiel général d'amélioration de l'accessibilité) est la méthode officielle pour vérifier qu'un service numérique respecte la norme européenne EN 301 549, elle-même fondée sur les WCAG 2.1. Il est maintenu par la DINUM.</p>
+							<ul class="fr-list">
+								<li>version en vigueur : <strong>4.1.2</strong> ;</li>
+								<li><strong>106 critères</strong> répartis en <strong>13 thématiques</strong> : images, cadres, couleurs, multimédia, tableaux, liens, scripts, éléments obligatoires, structuration de l'information, présentation de l'information, formulaires, navigation, consultation ;</li>
+								<li>chaque critère est vérifié par des tests précis, décrits dans la méthode technique.</li>
+							</ul>
+							<p>Le RGAA a été créé par le décret du 14 mai 2009. Sa version 4 a été arrêtée le 20 septembre 2019 ; la version 4.1.2 en vigueur en est une mise à jour. Sa place dans la chaîne des normes est expliquée au <a href="#normes">chapitre 4</a>.</p>
+							<div class="notice-block notice-info">
+								<p class="notice-title fr-icon-info-line fr-icon--sm">WCAG et RGAA : quelle différence ?</p>
+								<p>Les WCAG (<span lang="en">Web Content Accessibility Guidelines</span>) sont les règles internationales d'accessibilité numérique, publiées par le W3C. Elles servent de base à la plupart des réglementations, dont la norme européenne EN 301 549.</p>
+								<p>Le RGAA reprend ces exigences, reformulées en critères vérifiables, avec une méthode d'application définie par la DINUM. En pratique : si un audit ou un prestataire parle des WCAG, il s'agit des mêmes exigences de fond. Ce qui s'applique aux administrations françaises, c'est le RGAA.</p>
+							</div>
+
+							<h3 id="rgaa-2" class="fr-h3 fr-mt-4w">5.2 Mesurer la conformité</h3>
+							<p>La conformité se mesure par un <strong>audit</strong>, réalisé en interne ou par un prestataire, sur un échantillon représentatif de pages. L'échantillon comprend au minimum, quand elles existent : la page d'accueil, la page contact, les mentions légales, la page « Accessibilité », le plan du site, l'aide et l'authentification. S'y ajoutent une page par type de service, les documents téléchargeables pertinents, toutes les pages d'un même processus (un formulaire en plusieurs étapes, par exemple) et des pages tirées au hasard, à hauteur d'au moins 10 % de l'échantillon.</p>
+							<p>Le <strong>taux de conformité</strong> est le nombre de critères respectés divisé par le nombre de critères applicables ; un critère n'est respecté que s'il l'est sur toutes les pages de l'échantillon. Un taux moyen par page peut être indiqué en complément, mais c'est le premier qui détermine la mention à afficher.</p>
+							<div class="fr-table fr-mt-2w">
+								<table>
+									<caption>Mentions de conformité selon le résultat de l'audit</caption>
+									<thead>
+										<tr>
+											<th scope="col">Mention</th>
+											<th scope="col">Condition</th>
+										</tr>
+									</thead>
+									<tbody>
+										<tr><td><span class="fr-badge fr-badge--success">Totalement conforme</span></td><td>Tous les critères applicables sont respectés</td></tr>
+										<tr><td><span class="fr-badge fr-badge--warning">Partiellement conforme</span></td><td>Au moins 50 % des critères applicables sont respectés</td></tr>
+										<tr><td><span class="fr-badge fr-badge--error">Non conforme</span></td><td>Moins de 50 % des critères sont respectés, ou il n'existe aucun résultat d'audit en cours de validité</td></tr>
+									</tbody>
+								</table>
+							</div>
+							<h4 class="h3-sub">Ce que les outils automatiques ne voient pas</h4>
+							<p>Les outils de test automatiques ne détectent qu'une partie des problèmes : on estime couramment qu'ils couvrent 20 à 30 % des règles. Ils savent vérifier qu'une image a une alternative textuelle, mais pas que cette alternative décrit bien l'image ; qu'un champ a une étiquette, mais pas qu'elle est compréhensible. Un audit RGAA combine donc outils et vérifications manuelles, au clavier et avec des technologies d'assistance.</p>
+							<div class="notice-block notice-warning">
+								<p class="notice-title fr-icon-warning-line fr-icon--sm">Sans audit, c'est « non conforme »</p>
+								<p>Un service qui n'a jamais été audité, ou dont l'audit n'est plus valide, doit afficher « Accessibilité : non conforme ». Ce site l'applique à lui-même : voir sa <a href="../accessibilite/">déclaration d'accessibilité</a>.</p>
+							</div>
+
+							<h3 id="rgaa-3" class="fr-h3 fr-mt-4w">5.3 La déclaration d'accessibilité</h3>
+							<p>La déclaration rend compte du résultat de l'audit. Elle suit un modèle obligatoire et contient :</p>
+							<ul class="fr-list">
+								<li>l'état de conformité (totalement, partiellement ou non conforme) ;</li>
+								<li>les contenus non accessibles : non-conformités, dérogations pour charge disproportionnée justifiées, contenus exemptés, avec les alternatives proposées ;</li>
+								<li>un moyen de contact accessible (adresse électronique ou formulaire) pour signaler un défaut ou demander une alternative ;</li>
+								<li>la possibilité de saisir le Défenseur des droits en l'absence de réponse ou de solution.</li>
+							</ul>
+							<p>Elle est publiée sur la page « Accessibilité » du service et déposée via un téléservice. Elle doit être mise à jour :</p>
+							<ul class="fr-list">
+								<li>lors d'une modification substantielle ou d'une refonte du service ;</li>
+								<li>au plus tard trois ans après sa publication ;</li>
+								<li>dans les 18 mois qui suivent la publication d'une nouvelle version du RGAA.</li>
+							</ul>
+							<p>Le site du RGAA détaille le <a href="https://accessibilite.numerique.gouv.fr/obligations/declaration-accessibilite/" target="_blank" rel="noopener">modèle obligatoire <span class="fr-sr-only">(nouvel onglet)</span></a> et propose un <a href="https://accessibilite.numerique.gouv.fr/ressources/modele-de-declaration/" target="_blank" rel="noopener">exemple de déclaration <span class="fr-sr-only">(nouvel onglet)</span></a>.</p>
+
+							<h3 id="rgaa-4" class="fr-h3 fr-mt-4w">5.4 Le schéma pluriannuel</h3>
+							<p>L'organisme — et non chaque site — publie un <strong>schéma pluriannuel de mise en accessibilité</strong>, d'une durée maximale de trois ans. Il décrit :</p>
+							<ul class="fr-list">
+								<li>la politique générale : place de l'accessibilité dans la stratégie numérique, rôle du référent accessibilité, moyens humains et financiers, formation des agents, clauses dans les contrats avec les prestataires ;</li>
+								<li>les travaux de mise en conformité : prise en compte dans les nouveaux projets, audits prévus, corrections, calendrier.</li>
+							</ul>
+							<p>Il est décliné en <strong>plans d'action annuels</strong>. Le schéma et le plan de l'année en cours sont publiés en ligne, dans un format accessible.</p>
+
+							<h3 id="rgaa-5" class="fr-h3 fr-mt-4w">5.5 Le RGAA 5</h3>
+							<p>La DINUM rédige la version 5 du RGAA, avec des acteurs publics, associatifs et privés. Sa publication est prévue <strong>fin 2026</strong>. Elle doit notamment :</p>
+							<ul class="fr-list">
+								<li>désigner l'Arcom comme autorité de contrôle et mettre en place un téléservice de dépôt et de publication des déclarations ;</li>
+								<li>ajouter des critères pour les applications mobiles et les documents bureautiques ;</li>
+								<li>intégrer les WCAG 2.2 ;</li>
+								<li>reformuler et simplifier les critères.</li>
+							</ul>
+							<div class="notice-block notice-success">
+								<p class="notice-title fr-icon-success-line fr-icon--sm">Ne rien suspendre</p>
+								<p>Les critères du RGAA 5 préciseront ou compléteront ceux du RGAA 4.1.2, sans les contredire. Les déclarations publiées avant sa sortie resteront valables 18 mois, dans la limite de trois ans après leur publication. Plus de détails dans l'<a href="https://design.numerique.gouv.fr/articles/2026-03-02-rgaa5/" target="_blank" rel="noopener">annonce de la DINUM <span class="fr-sr-only">(nouvel onglet)</span></a>.</p>
+							</div>
+
+							<h3 id="rgaa-6" class="fr-h3 fr-mt-4w">5.6 À retenir</h3>
+							<ul class="checklist" aria-label="À retenir : le RGAA">
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Le RGAA 4.1.2 compte 106 critères en 13 thématiques ; c'est la méthode de vérification officielle.</li>
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Seul un audit sur un échantillon représentatif permet d'afficher un état de conformité.</li>
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Taux de conformité = critères respectés ÷ critères applicables.</li>
+								<li><span class="cl-icon" aria-hidden="true">✓</span>La déclaration suit un modèle obligatoire et se met à jour au moins tous les trois ans.</li>
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Le RGAA 5 arrive fin 2026 : les travaux en cours continuent.</li>
+							</ul>
+						</section>
+
+												<!-- ═══════════════════════════════════
+								6. RÉDIGER UN CONTENU ACCESSIBLE
+						═══════════════════════════════════ -->
+						<section class="content-section" id="rediger" aria-labelledby="rediger-title">
+							<p class="chapter-label">Chapitre 6</p>
+							<h2 id="rediger-title" class="fr-h2">Rédiger un contenu accessible</h2>
+							<p>Ces règles concernent tous ceux qui écrivent : pages web, documents, courriels, présentations. Elles complètent les règles techniques du <a href="../developpeurs/">guide développeurs</a>.</p>
+							<p>Un contenu peut être techniquement accessible et rester incompréhensible. La clarté de l'écrit est une question d'accessibilité : elle concerne les personnes qui ont un handicap cognitif ou des troubles « dys », mais aussi celles qui maîtrisent mal la lecture ou le français, et toutes celles qui lisent vite, sur un petit écran ou dans une situation de stress.</p>
+
+							<h3 id="rediger-1" class="fr-h3 fr-mt-4w">6.1 Les documents bureautiques</h3>
+							<ul class="fr-list">
+								<li>utiliser les <strong>styles de titres natifs</strong> (Titre 1, Titre 2…) — jamais du texte agrandi et mis en gras à la main ;</li>
+								<li>utiliser les listes à puces ou numérotées du logiciel pour les énumérations ;</li>
+								<li>texte de <strong>12 pt au minimum</strong>, police sans empattement (Marianne, Arial, Verdana), aligné à gauche, interligne de 1,2 à 1,5 ;</li>
+								<li>marges suffisantes : au moins 2 cm sur les côtés pour un document imprimé ;</li>
+								<li>ajouter un texte alternatif aux images qui portent une information ;</li>
+								<li>écrire des intitulés de liens explicites ;</li>
+								<li>lancer le vérificateur d'accessibilité intégré avant de diffuser (dans Microsoft 365 : Révision, puis Vérifier l'accessibilité) ;</li>
+								<li>exporter en PDF depuis le logiciel, en conservant la structure du document, jamais par une impression en PDF.</li>
+							</ul>
+							<div class="notice-block notice-info">
+								<p class="notice-title fr-icon-info-line fr-icon--sm">Pour les titres</p>
+								<p>Les utilisateurs de lecteurs d'écran naviguent souvent de titre en titre pour comprendre la structure d'un document. Une hiérarchie cohérente est indispensable à une navigation efficace.</p>
+							</div>
+
+							<h3 id="rediger-2" class="fr-h3 fr-mt-4w">6.2 Le langage clair</h3>
+							<p>En 2011, l'Insee estimait que 7 % des personnes de 18 à 65 ans ayant été scolarisées en France étaient en situation d'illettrisme, soit 2,5 millions de personnes. Le langage clair vise à ce que les lecteurs trouvent facilement ce dont ils ont besoin, le comprennent et puissent l'utiliser. Depuis 2023, il fait l'objet d'une norme internationale, ISO 24495-1, reprise en France sous la référence NF ISO 24495-1.</p>
+							<p>En pratique :</p>
+							<ul class="fr-list">
+								<li>phrases courtes (20 mots maximum) ;</li>
+								<li>voix active préférée à la voix passive ;</li>
+								<li>un sujet, un verbe, une idée par phrase ;</li>
+								<li>termes techniques expliqués à leur première occurrence ;</li>
+								<li>un résumé court en tête des documents longs.</li>
+							</ul>
+							<div class="example-block">
+								<div class="example-header"><span class="ex-dot ex-dot-bad" aria-hidden="true"></span>À éviter</div>
+								<div class="example-body">Il conviendra que les bénéficiaires s'assurent de la complétude de leur dossier préalablement à la soumission de leur demande auprès des services compétents.</div>
+							</div>
+							<div class="example-block">
+								<div class="example-header"><span class="ex-dot ex-dot-good" aria-hidden="true"></span>Recommandé</div>
+								<div class="example-body">Vérifiez que votre dossier est complet avant de l'envoyer.</div>
+							</div>
+
+							<h3 id="rediger-3" class="fr-h3 fr-mt-4w">6.3 Le FALC</h3>
+							<p>Le FALC (facile à lire et à comprendre) s'adresse notamment aux personnes qui ont un handicap intellectuel ou des difficultés de lecture :</p>
+							<ul class="fr-list">
+								<li>phrases très courtes, une idée par phrase ;</li>
+								<li>vocabulaire très courant, sans abstraction ni métaphore ;</li>
+								<li>pictogrammes ou exemples concrets si utile ;</li>
+								<li>mise en page très aérée, avec beaucoup d'espace blanc.</li>
+							</ul>
+							<p>Les règles européennes du FALC ont été publiées en 2009 par Inclusion Europe et, en France, par l'Unapei, dans le guide « L'information pour tous ». Elles ont été écrites avec des personnes handicapées intellectuelles de plusieurs pays européens. Un logo européen signale les documents qui respectent ces règles.</p>
+							<div class="notice-block notice-warning">
+								<p class="notice-title fr-icon-warning-line fr-icon--sm">Important</p>
+								<p>Un document n'est officiellement reconnu comme FALC que s'il a été <strong>relu et validé par des personnes présentant des handicaps intellectuels</strong>. Cette validation est une exigence non négociable.</p>
+							</div>
+
+							<h3 id="rediger-4" class="fr-h3 fr-mt-4w">6.4 Réunions et visioconférences</h3>
+							<ul class="fr-list">
+								<li>activer les sous-titres de l'outil de visioconférence ;</li>
+								<li>soigner la qualité sonore : un bon micro, une personne qui parle à la fois ;</li>
+								<li>prévoir un interprète en langue des signes française (LSF) quand une personne sourde participe ;</li>
+								<li>proposer un enregistrement ou un compte rendu écrit, et partager les supports à l'avance dans un format accessible.</li>
+							</ul>
+
+							<h3 id="rediger-5" class="fr-h3 fr-mt-4w">6.5 À retenir</h3>
+							<ul class="checklist" aria-label="À retenir : rédiger un contenu accessible">
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Styles de titres et listes natifs, 12 pt minimum, texte aligné à gauche.</li>
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Langage clair : phrases courtes, voix active, mots courants.</li>
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Recourir au FALC pour les publics concernés, et le faire valider par eux.</li>
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Rédiger des résumés courts en tête des documents longs.</li>
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Réunions et visioconférences accessibles : sous-titres, qualité sonore, interprète LSF si besoin, compte rendu.</li>
+							</ul>
+						</section>
+
+						<!-- ═══════════════════════════════════
+								7. POUR APPROFONDIR
+						═══════════════════════════════════ -->
+						<section class="content-section" id="ressources" aria-labelledby="ressources-title">
+							<p class="chapter-label">Chapitre 7</p>
+							<h2 id="ressources-title" class="fr-h2">Pour approfondir</h2>
+							<h3 class="fr-h3 fr-mt-4w">Textes et obligations</h3>
+							<ul class="fr-list">
+								<li><a href="https://accessibilite.numerique.gouv.fr/obligations/" target="_blank" rel="noopener" class="fr-link">Obligations légales, sur le site du RGAA <span class="fr-sr-only">(nouvel onglet)</span></a></li>
+								<li><a href="https://accessibilite.numerique.gouv.fr/obligations/champ-application/" target="_blank" rel="noopener" class="fr-link">Champ d'application et contenus exemptés <span class="fr-sr-only">(nouvel onglet)</span></a></li>
+								<li><a href="https://www.arcom.fr/nous-connaitre/nos-missions/garantir-le-pluralisme-et-la-cohesion-sociale/les-droits-des-personnes-handicapees/accessibilite-des-sites-et-des-services-numeriques" target="_blank" rel="noopener" class="fr-link">Le contrôle de l'accessibilité par l'Arcom <span class="fr-sr-only">(nouvel onglet)</span></a></li>
+								<li><a href="https://www.defenseurdesdroits.fr/sites/default/files/2023-07/ddd_guide_convention-relative-aux-droits-des-personnes-handicapees_2016.pdf" target="_blank" rel="noopener" class="fr-link">La Convention relative aux droits des personnes handicapées, guide du Défenseur des droits <span class="fr-sr-only">(nouvel onglet)</span> (PDF, 508 Ko)</a></li>
+								<li><a href="https://www.defenseurdesdroits.fr/" target="_blank" rel="noopener" class="fr-link">Défenseur des droits <span class="fr-sr-only">(nouvel onglet)</span></a></li>
+							</ul>
+							<h3 class="fr-h3 fr-mt-4w">Normes et référentiels</h3>
+							<ul class="fr-list">
+								<li><a href="https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/" target="_blank" rel="noopener" class="fr-link">Critères et tests du RGAA 4.1.2 <span class="fr-sr-only">(nouvel onglet)</span></a></li>
+								<li><a href="https://design.numerique.gouv.fr/articles/2026-03-02-rgaa5/" target="_blank" rel="noopener" class="fr-link">Nouvelle version du RGAA, annonce de la DINUM <span class="fr-sr-only">(nouvel onglet)</span></a></li>
+								<li><a href="https://www.w3.org/WAI/standards-guidelines/wcag/" target="_blank" rel="noopener" class="fr-link"><span lang="en">WCAG 2 Overview</span>, présentation des WCAG par le W3C <span class="fr-sr-only">(nouvel onglet, en anglais)</span></a></li>
+								<li><a href="https://www.w3.org/TR/WCAG22/" target="_blank" rel="noopener" class="fr-link">WCAG 2.2, sur le site du W3C <span class="fr-sr-only">(nouvel onglet, en anglais)</span></a></li>
+							</ul>
+							<h3 class="fr-h3 fr-mt-4w">Comprendre les usages</h3>
+							<ul class="fr-list">
+								<li><a href="https://www.w3.org/WAI/fundamentals/accessibility-intro/fr" target="_blank" rel="noopener" class="fr-link">Introduction à l'accessibilité du web, par le W3C <span class="fr-sr-only">(nouvel onglet)</span></a></li>
+								<li><a href="https://www.w3.org/WAI/people-use-web/" target="_blank" rel="noopener" class="fr-link"><span lang="en">How People with Disabilities Use the Web</span>, par le W3C <span class="fr-sr-only">(nouvel onglet, en anglais)</span></a></li>
+								<li><a href="https://a11y-guidelines.orange.com/fr/" target="_blank" rel="noopener" class="fr-link">a11y-guidelines d'Orange <span class="fr-sr-only">(nouvel onglet)</span></a></li>
+							</ul>
+						</section>
+					</div>
+
+				</div>
+			</div>
+		</main>
+
+		<!-- ══ PIED DE PAGE ══ -->
+		<footer role="contentinfo" class="fr-footer fr-mt-6w">
+			<div class="fr-container">
+				<div class="fr-footer__body">
+					<div class="fr-footer__brand fr-enlarge-link">
+						<p class="fr-logo" title="Ministère de l'Intérieur">Ministère<br>de l'Intérieur</p>
+					</div>
+					<div class="fr-footer__content">
+						<p class="fr-footer__content-desc">
+							Guide accessibilité numérique — mieux comprendre l'accessibilité. Mise à jour : novembre 2026.<br>
+							Référentiel applicable : <a class="fr-footer__content-link" href="https://accessibilite.numerique.gouv.fr/" target="_blank" rel="noopener">RGAA 4.1.2 <span class="fr-sr-only">(nouvel onglet)</span></a>, en application de l'article 47 de la loi n° 2005-102 du 11 février 2005 et du décret n° 2019-768 du 24 juillet 2019.
+						</p>
+						<ul class="fr-footer__content-list">
+							<li class="fr-footer__content-item">
+								<a class="fr-footer__content-link" href="https://ara.numerique.gouv.fr" target="_blank" rel="noopener">ARA <span class="fr-sr-only">(nouvel onglet)</span></a>
+							</li>
+							<li class="fr-footer__content-item">
+								<a class="fr-footer__content-link" href="https://www.systeme-de-design.gouv.fr" target="_blank" rel="noopener">DSFR <span class="fr-sr-only">(nouvel onglet)</span></a>
+							</li>
+							<li class="fr-footer__content-item">
+								<a class="fr-footer__content-link" href="https://a11y-guidelines.orange.com/fr/" target="_blank" rel="noopener">a11y-guidelines Orange <span class="fr-sr-only">(nouvel onglet)</span></a>
+							</li>
+						</ul>
+					</div>
+				</div>
+				<div class="fr-footer__bottom">
+					<ul class="fr-footer__bottom-list">
+						<li class="fr-footer__bottom-item">
+							<a class="fr-footer__bottom-link" href="../accessibilite/">Accessibilité : non conforme</a>
+						</li>
+					</ul>
+				</div>
+			</div>
+		</footer>
+
+		<!-- DSFR JS -->
+		<script type="module" src="https://unpkg.com/@gouvfr/dsfr@1.12.1/dist/dsfr.module.min.js" integrity="sha384-u2jmVYmkh3dbE4Xycyj4ITYM3lpXGlyP4pGN8ixf2b7QOK8d+68seKnMXZzAp7f7" crossorigin="anonymous"></script>
+		<script nomodule defer src="https://unpkg.com/@gouvfr/dsfr@1.12.1/dist/dsfr.nomodule.min.js" integrity="sha384-9FnFmGjOeQAjdOxiJApu4F/nowV4J07MyZRnXe264TEAr5jq8bJZDxbfFGg1QnOr" crossorigin="anonymous"></script>
+
+		<script src="../theme.js"></script>
+		<script>
+			(function () {
+				'use strict';
+
+				/* Met en évidence dans le sommaire la section en cours de lecture
+				   (aria-current, que le DSFR stylise sur les liens et les boutons)
+				   et n'ouvre que le chapitre correspondant via l'API collapse du DSFR.
+				   La section courante est le dernier titre passé sous le haut de la
+				   fenêtre : un IntersectionObserver retenait le dernier titre visible,
+				   donc la section suivante après un saut d'ancre. */
+				var OFFSET = 120;
+
+				var links = Array.prototype.slice.call(document.querySelectorAll('.fr-sidemenu__link[href^="#"]'));
+				var groups = Array.prototype.slice.call(document.querySelectorAll('.fr-sidemenu__list .fr-sidemenu__btn'));
+				var targets = links.map(function (link) {
+					return { link: link, el: document.getElementById(link.getAttribute('href').slice(1)) };
+				}).filter(function (t) { return t.el; });
+
+				var MAX_RETRIES = 10;
+
+				var currentLink = null;
+				var retries = 0;
+				var ticking = false;
+
+				function setCurrent(el, isCurrent) {
+					if (isCurrent) el.setAttribute('aria-current', 'true');
+					else el.removeAttribute('aria-current');
+				}
+
+				/* Renvoie true quand les chapitres ouverts correspondent déjà à la
+				   section courante. Sinon, demande l'ouverture/fermeture au DSFR, qui
+				   ignore ces appels tant qu'il n'a pas fini de démarrer : l'appelant
+				   revérifie donc un peu plus tard. */
+				function syncGroups(link) {
+					var synced = true;
+					groups.forEach(function (btn) {
+						var group = document.getElementById(btn.getAttribute('aria-controls'));
+						var isCurrent = !!group && group.contains(link);
+						var isExpanded = btn.getAttribute('aria-expanded') === 'true';
+						setCurrent(btn, isCurrent);
+						if (!group || isCurrent === isExpanded) return;
+						synced = false;
+						try {
+							if (isCurrent) window.dsfr(group).collapse.disclose();
+							else window.dsfr(group).collapse.conceal();
+						} catch (e) { /* DSFR pas encore chargé */ }
+					});
+					return synced;
+				}
+
+				function update() {
+					ticking = false;
+					var link = null;
+					targets.forEach(function (t) {
+						if (t.el.getBoundingClientRect().top <= OFFSET) link = t.link;
+					});
+					var root = document.documentElement;
+					if (targets.length && window.innerHeight + window.scrollY >= root.scrollHeight - 2) {
+						link = targets[targets.length - 1].link;
+					}
+					if (link !== currentLink) {
+						currentLink = link;
+						retries = MAX_RETRIES;
+						links.forEach(function (l) { setCurrent(l, l === link); });
+						if (!link) groups.forEach(function (btn) { setCurrent(btn, false); });
+					}
+					if (retries > 0 && link) {
+						retries = syncGroups(link) ? 0 : retries - 1;
+						if (retries > 0) window.setTimeout(requestUpdate, 200);
+					}
+				}
+
+				function requestUpdate() {
+					if (ticking) return;
+					ticking = true;
+					window.requestAnimationFrame(update);
+				}
+
+				window.addEventListener('scroll', requestUpdate, { passive: true });
+				window.addEventListener('resize', requestUpdate);
+				window.addEventListener('load', requestUpdate);
+			})();
+
+			(function () {
+				'use strict';
+
+				/* Sur petit écran, le DSFR fait défiler horizontalement les tableaux
+				   trop larges. Une zone qui défile doit pouvoir recevoir le focus pour
+				   être parcourue au clavier : on rend le tableau focalisable (son nom
+				   accessible vient de <caption>) uniquement quand il déborde. */
+				var tables = Array.prototype.slice.call(document.querySelectorAll('.guide-content .fr-table table'));
+
+				function updateTables() {
+					tables.forEach(function (table) {
+						if (table.scrollWidth > table.clientWidth + 1) table.setAttribute('tabindex', '0');
+						else table.removeAttribute('tabindex');
+					});
+				}
+
+				window.addEventListener('resize', updateTables);
+				window.addEventListener('load', updateTables);
+			})();
+		</script>
+	</body>
+</html>

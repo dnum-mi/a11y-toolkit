@@ -1,0 +1,106 @@
+/* Ajustements du DSFR communs à toutes les pages du site.
+   Règle : quand le DSFR n'est pas assez accessible, le RGAA prime.
+   À charger après les feuilles de style du DSFR. */
+
+/* ─── Mode sombre : textes secondaires ───
+   Le gris « mention » du DSFR (#929292) reste un gris moyen sur fond gris
+   foncé. On l'éclaircit pour toute la page (RGAA 3.2 et confort de
+   lecture), y compris dans les composants DSFR qui l'utilisent. */
+:root[data-fr-theme="dark"] {
+	--text-mention-grey: #b8b8b8;
+}
+
+/* ─── En-tête ───
+   Sous-titre du service (« Version développeurs »…) à 18 px au lieu de
+   14 px : il précise à qui s'adresse la page. */
+.fr-header__service-tagline {
+	font-size: 1.125rem;
+	line-height: 1.75rem;
+}
+
+/* ─── Polices : tout en Marianne ───
+   Les navigateurs affichent par défaut le code et les touches clavier dans
+   une police à chasse fixe : on garde Marianne partout. */
+code,
+kbd,
+pre,
+samp {
+	font-family: inherit;
+}
+
+/* ─── Fil d'Ariane ───
+   Le DSFR le met à 12 px : on remonte au minimum du site, 14 px. */
+.fr-breadcrumb,
+.fr-breadcrumb__button,
+.fr-breadcrumb__link {
+	font-size: 0.875rem;
+	line-height: 1.5rem;
+}
+
+/* ─── Pied de page ───
+   Liens du bas de page (licence, crédits) à 14 px au lieu de 12 px. */
+.fr-footer__bottom-link,
+.fr-footer__bottom-copy {
+	font-size: 0.875rem;
+	line-height: 1.5rem;
+}
+
+/* ─── Cartes ───
+   Description à 16 px au lieu de 14 px, pour rester lisible. */
+.fr-card__desc {
+	font-size: 1rem;
+	line-height: 1.5rem;
+}
+
+/* ─── Impression / PDF ───
+   Seulement le contenu : ni navigation ni boutons. Marquer la colonne du
+   sommaire avec .no-print et la colonne de contenu avec .print-full. */
+@media print {
+	.fr-skiplinks,
+	.fr-header__tools,
+	.fr-header__navbar,
+	.fr-header__menu,
+	.fr-breadcrumb,
+	.fr-sidemenu,
+	.no-print {
+		display: none !important;
+	}
+
+	.print-full {
+		flex: 0 0 100% !important;
+		width: 100% !important;
+		max-width: 100% !important;
+	}
+
+	/* Sur papier, l'adresse d'un lien externe doit rester lisible. Le DSFR
+	   place son icône « lien externe » dans ce même ::after, avec un
+	   sélecteur plus spécifique : !important pour l'annuler à l'impression. */
+	main a[href^="http"]::after {
+		content: " (" attr(href) ")" !important;
+		display: inline !important;
+		width: auto !important;
+		height: auto !important;
+		margin: 0 !important;
+		background: none !important;
+		-webkit-mask-image: none !important;
+		mask-image: none !important;
+		font-size: 0.875em;
+		overflow-wrap: anywhere;
+	}
+
+	/* Pas de coupure de page au milieu d'un encadré, d'un tableau ou d'un
+	   bloc de code, ni juste après un titre. */
+	.fr-callout,
+	.fr-alert,
+	.fr-table,
+	pre {
+		break-inside: avoid;
+	}
+
+	h1,
+	h2,
+	h3,
+	h4 {
+		break-after: avoid;
+	}
+}
