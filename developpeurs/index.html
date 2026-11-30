@@ -1,0 +1,1440 @@
+<!DOCTYPE html>
+<html lang="fr" data-fr-scheme="system">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+		<title>Guide accessibilité numérique — Développeurs · Ministère de l'Intérieur</title>
+
+		<!-- DSFR -->
+		<link rel="stylesheet" href="https://unpkg.com/@gouvfr/dsfr@1.12.1/dist/dsfr.min.css" integrity="sha384-4XIE+JpMlV67X0ShTIo8c4eE1R9JSQAbDf/nkFfa7XgUY+Tp1qXhq8QKhGv2cYcW" crossorigin="anonymous">
+		<link rel="stylesheet" href="https://unpkg.com/@gouvfr/dsfr@1.12.1/dist/utility/icons/icons.min.css" integrity="sha384-9XiAQTV9X3oegGjiifYadK7WYTRNklIky/o92k7VGo8d3zL+cG7P24qxjWzCwDMz" crossorigin="anonymous">
+		<link rel="stylesheet" href="../commun.css">
+		<link rel="stylesheet" href="../guide.css">
+		<style>
+			/* ─── Démonstration des contrastes (propre à ce guide) ─── */
+			.contrast-grid {
+				display: grid;
+				grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+				gap: 0.75rem;
+				margin: 1rem 0;
+			}
+			.c-swatch {
+				border-radius: 0.25rem;
+				padding: 0.875rem 1rem;
+				font-size: 1rem;
+				font-weight: 500;
+				border: 1px solid transparent;
+			}
+			.c-swatch .c-ratio {
+				font-size: 0.875rem;
+				font-weight: 700;
+				margin-top: 0.375rem;
+			}
+			/* Échantillon non conforme montré comme une barre de couleur et non
+			   comme du texte : un texte d'exemple à 2,3:1 serait lui-même une
+			   non-conformité (RGAA 3.2, sans exception pour les démonstrations). */
+			.c-sample {
+				display: block;
+				width: 70%;
+				height: 0.625rem;
+				margin-bottom: 0.625rem;
+				border-radius: 0.3125rem;
+			}
+			@media print {
+				/* Les pastilles de couleur sont le sujet de l'exemple : on force leurs fonds. */
+				.c-swatch, .c-sample { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+			}
+			@media (max-width: 48em) {
+				.contrast-grid { grid-template-columns: 1fr 1fr; }
+			}
+		</style>
+	</head>
+	<body>
+
+		<!-- ══ LIEN D'ÉVITEMENT ══ -->
+		<div class="fr-skiplinks">
+			<nav class="fr-container" role="navigation" aria-label="Accès rapide">
+				<ul class="fr-skiplinks__list">
+					<li><a class="fr-link" href="#main">Contenu</a></li>
+					<li><a class="fr-link" href="#sommaire">Sommaire</a></li>
+				</ul>
+			</nav>
+		</div>
+
+		<!-- ══ EN-TÊTE ══ -->
+		<header role="banner" class="fr-header">
+			<div class="fr-header__body">
+				<div class="fr-container">
+					<div class="fr-header__body-row">
+						<div class="fr-header__brand fr-enlarge-link">
+							<div class="fr-header__brand-top">
+								<div class="fr-header__logo">
+									<p class="fr-logo">Ministère<br>de l'Intérieur</p>
+								</div>
+								<div class="fr-header__navbar">
+									<button data-fr-opened="false" aria-controls="fr-header-menu-modal" id="fr-header-menu-btn" title="Menu" class="fr-btn--menu fr-btn">Menu</button>
+								</div>
+							</div>
+							<div class="fr-header__service">
+								<p class="fr-header__service-title">Guide accessibilité numérique</p>
+								<p class="fr-header__service-tagline">Version développeurs</p>
+							</div>
+						</div>
+						<div class="fr-header__tools">
+							<div class="fr-header__tools-links">
+								<ul class="fr-btns-group">
+									<li>
+										<button type="button" class="fr-btn fr-btn--tertiary-no-outline fr-icon-printer-line fr-btn--icon-left js-print-btn">
+											Imprimer / PDF
+										</button>
+									</li>
+									<li>
+										<button class="fr-btn fr-btn--tertiary-no-outline fr-icon-moon-line fr-btn--icon-left js-theme-btn" aria-label="Activer le mode sombre">
+											Mode sombre
+										</button>
+									</li>
+								</ul>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="fr-header__menu fr-modal" id="fr-header-menu-modal" aria-labelledby="fr-header-menu-btn">
+				<div class="fr-container">
+					<button aria-controls="fr-header-menu-modal" id="fr-header-menu-close-btn" title="Fermer" class="fr-btn--close fr-btn">Fermer</button>
+					<div class="fr-header__menu-links"></div>
+				</div>
+			</div>
+		</header>
+
+		<!-- ══ CONTENU PRINCIPAL ══ -->
+		<main id="main" role="main" tabindex="-1">
+			<div class="fr-container fr-pb-8w">
+				<!-- Fil d'Ariane : retour vers l'accueil du site (2e système de navigation, RGAA 12.1) -->
+				<nav role="navigation" class="fr-breadcrumb" aria-label="vous êtes ici :">
+					<button class="fr-breadcrumb__button" aria-expanded="false" aria-controls="fil-ariane">Voir le fil d'Ariane</button>
+					<div class="fr-collapse" id="fil-ariane">
+						<ol class="fr-breadcrumb__list">
+							<li><a class="fr-breadcrumb__link" href="../">Accueil</a></li>
+							<li><a class="fr-breadcrumb__link" aria-current="page">Guide développeurs</a></li>
+						</ol>
+					</div>
+				</nav>
+
+				<div class="fr-grid-row fr-grid-row--gutters">
+
+					<div class="fr-col-12 fr-col-md-4 fr-col-lg-3 no-print">
+						<nav class="fr-sidemenu fr-sidemenu--sticky-full-height" id="sommaire" role="navigation" aria-labelledby="sommaire-titre">
+							<div class="fr-sidemenu__inner">
+								<button class="fr-sidemenu__btn" aria-controls="sommaire-contenu" aria-expanded="false">Sommaire</button>
+								<div class="fr-collapse" id="sommaire-contenu">
+									<div class="fr-sidemenu__title" id="sommaire-titre">Sommaire</div>
+									<ul class="fr-sidemenu__list">
+										<li class="fr-sidemenu__item">
+											<button class="fr-sidemenu__btn" aria-expanded="true" aria-controls="sommaire-introduction">Introduction</button>
+											<div class="fr-collapse" id="sommaire-introduction">
+												<ul class="fr-sidemenu__list">
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#introduction-1" target="_self">Handicap et accessibilité</a></li>
+														<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#introduction-2" target="_self">Les quatre principes</a></li>
+														<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#introduction-3" target="_self">Ce que dit la loi</a></li>
+														<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#introduction-4" target="_self">La référence : le RGAA</a></li>
+														<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#introduction-5" target="_self">L'essentiel en bref</a></li>
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#introduction-6" target="_self">Contenu du guide</a></li>
+												</ul>
+											</div>
+										</li>
+										<li class="fr-sidemenu__item">
+											<button class="fr-sidemenu__btn" aria-expanded="false" aria-controls="sommaire-conformite">1. Conformité et outillage</button>
+											<div class="fr-collapse" id="sommaire-conformite">
+												<ul class="fr-sidemenu__list">
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#conformite-1" target="_self">Tests</a></li>
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#conformite-2" target="_self">Intégration CI/CD</a></li>
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#conformite-3" target="_self">Outils</a></li>
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#conformite-4" target="_self">Déclaration d'accessibilité</a></li>
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#conformite-5" target="_self">Lecteur d'écran</a></li>
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#conformite-6" target="_self">Signalement d'usager</a></li>
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#conformite-7" target="_self">Le développeur dans le projet</a></li>
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#conformite-8" target="_self">Du rapport d'audit au correctif</a></li>
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#conformite-9" target="_self">Synthèse</a></li>
+												</ul>
+											</div>
+										</li>
+										<li class="fr-sidemenu__item">
+											<button class="fr-sidemenu__btn" aria-expanded="false" aria-controls="sommaire-texte">2. Le texte</button>
+											<div class="fr-collapse" id="sommaire-texte">
+												<ul class="fr-sidemenu__list">
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#texte-1" target="_self">Choix de la police</a></li>
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#texte-2" target="_self">Taille du texte</a></li>
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#texte-3" target="_self">Mise en forme</a></li>
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#texte-4" target="_self">Couleurs et contrastes</a></li>
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#texte-5" target="_self">Espacement et aération</a></li>
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#texte-6" target="_self">Structuration et titres</a></li>
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#texte-7" target="_self">Zoom et espacement</a></li>
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#texte-8" target="_self">Langue du texte</a></li>
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#texte-9" target="_self">Synthèse</a></li>
+												</ul>
+											</div>
+										</li>
+										<li class="fr-sidemenu__item">
+											<button class="fr-sidemenu__btn" aria-expanded="false" aria-controls="sommaire-multimedia">3. Multimédia</button>
+											<div class="fr-collapse" id="sommaire-multimedia">
+												<ul class="fr-sidemenu__list">
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#multimedia-1" target="_self">Images et illustrations</a></li>
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#multimedia-2" target="_self">Pictogrammes</a></li>
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#multimedia-3" target="_self">Couleurs</a></li>
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#multimedia-4" target="_self">Contenus audio</a></li>
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#multimedia-5" target="_self">Contenus vidéo</a></li>
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#multimedia-6" target="_self">Animations et mouvements</a></li>
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#multimedia-7" target="_self">Synthèse</a></li>
+												</ul>
+											</div>
+										</li>
+										<li class="fr-sidemenu__item">
+											<button class="fr-sidemenu__btn" aria-expanded="false" aria-controls="sommaire-interface">4. Interface et navigation</button>
+											<div class="fr-collapse" id="sommaire-interface">
+												<ul class="fr-sidemenu__list">
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#interface-1" target="_self">Sémantique HTML</a></li>
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#interface-2" target="_self">Hiérarchie des titres</a></li>
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#interface-3" target="_self">Mise en forme des liens</a></li>
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#interface-4" target="_self">Navigation au clavier</a></li>
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#interface-5" target="_self">Formulaires</a></li>
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#interface-6" target="_self">Tableaux</a></li>
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#interface-7" target="_self">ARIA</a></li>
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#interface-8" target="_self">Gestion du focus</a></li>
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#interface-9" target="_self">Composants interactifs</a></li>
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#interface-10" target="_self">Messages dynamiques</a></li>
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#interface-11" target="_self">Zones cliquables</a></li>
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#interface-12" target="_self">Synthèse</a></li>
+												</ul>
+											</div>
+										</li>
+										<li class="fr-sidemenu__item">
+											<button class="fr-sidemenu__btn" aria-expanded="false" aria-controls="sommaire-documents">5. Documents et fichiers</button>
+											<div class="fr-collapse" id="sommaire-documents">
+												<ul class="fr-sidemenu__list">
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#documents-1" target="_self">Liens vers des fichiers</a></li>
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#documents-2" target="_self">Générer des PDF accessibles</a></li>
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#documents-3" target="_self">Exports de données</a></li>
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#documents-4" target="_self">Formats de documents</a></li>
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#documents-5" target="_self">Synthèse</a></li>
+												</ul>
+											</div>
+										</li>
+										<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#pieges" target="_self">6. Les pièges classiques</a></li>
+										<li class="fr-sidemenu__item">
+											<button class="fr-sidemenu__btn" aria-expanded="false" aria-controls="sommaire-ressources">7. Ressources et contacts</button>
+											<div class="fr-collapse" id="sommaire-ressources">
+												<ul class="fr-sidemenu__list">
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#ressources-1" target="_self">Références officielles</a></li>
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#ressources-2" target="_self">Outils de test</a></li>
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#ressources-3" target="_self">Formations</a></li>
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#ressources-4" target="_self">Contacts</a></li>
+												</ul>
+											</div>
+										</li>
+										<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#glossaire" target="_self">Glossaire</a></li>
+										<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#aller-plus-loin" target="_self">Pour aller plus loin</a></li>
+									</ul>
+								</div>
+							</div>
+						</nav>
+					</div>
+
+					<div class="fr-col-12 fr-col-md-8 fr-col-lg-9 guide-content print-full">
+						<div class="fr-mb-6w guide-chapeau">
+							<h1 class="fr-h1">Guide pratique de l'accessibilité numérique</h1>
+							<p class="fr-text--lead">Un outil pratique, centré sur les usages, pour aider les équipes à intégrer des bonnes pratiques d'accessibilité dès la conception des projets et tout au long de leur mise en œuvre.</p>
+							<p class="guide-public">Pour : les développeurs et développeuses, intégrateurs et intégratrices du Ministère de l'Intérieur.</p>
+							<ul class="fr-tags-group">
+								<li><p class="fr-tag">Mise à jour : novembre 2026</p></li>
+								<li><p class="fr-tag">RGAA 4.1.2</p></li>
+							</ul>
+							<p class="guide-liens">À lire aussi : <a href="../chefs-de-projet/">la version chefs de projet et référents</a></p>
+						</div>
+
+						<!-- ═══════════════════════════════════
+								INTRODUCTION
+						═══════════════════════════════════ -->
+						<section class="content-section" id="introduction" aria-labelledby="introduction-title">
+							<p class="chapter-label">Introduction</p>
+							<h2 id="introduction-title" class="fr-h2">Pourquoi ce guide existe</h2>
+							<p>L'accessibilité numérique se joue en grande partie dans le code : le balisage, le comportement au clavier, la restitution par les technologies d'assistance. Un service peut avoir des maquettes irréprochables et rester inutilisable si ces gestes de développement manquent.</p>
+							<p>Ce guide n'a pas pour objectif de détailler le RGAA ni d'enseigner la manière de l'auditer. C'est un <strong>outil pratique, centré sur les usages</strong> : des règles, des exemples à éviter et à suivre, et des moyens de vérifier son travail. Il peut être consulté de manière ciblée, selon les besoins et les situations rencontrées.</p>
+
+							<p>Cette introduction rassemble l'essentiel à savoir avant d'ouvrir le code : ce qu'est l'accessibilité, ce que dit la loi et comment on la vérifie. Si ces bases vous sont familières, passez directement au <a href="#conformite">chapitre 1</a>.</p>
+
+							<h3 id="introduction-1" class="fr-h3 fr-mt-4w">Handicap et accessibilité</h3>
+							<p>Le handicap n'est pas seulement une caractéristique de la personne : il naît de la rencontre entre une personne et un environnement qui ne tient pas compte de ses besoins. Une personne aveugle consulte sans difficulté une page dont le code est bien structuré ; elle est en situation de handicap face à un bouton sans nom ou à un formulaire qu'on ne peut pas remplir au clavier.</p>
+							<p>Rendre un service accessible, c'est donc adapter l'environnement — ici, l'interface et son code — plutôt que de demander à la personne de s'adapter. Selon la DINUM, 12 à 15 millions de personnes sont handicapées en France. Leurs besoins sont variés :</p>
+							<ul class="fr-list">
+								<li><strong>visuels</strong> : cécité, malvoyance, daltonisme ;</li>
+								<li><strong>auditifs</strong> : surdité, malentendance ;</li>
+								<li><strong>moteurs</strong> : impossibilité ou difficulté à utiliser une souris ou un écran tactile ;</li>
+								<li><strong>cognitifs et psychiques</strong> : dyslexie, troubles de l'attention ou de la mémoire, difficultés de compréhension.</li>
+							</ul>
+							<p>Beaucoup de ces personnes utilisent une <strong>technologie d'assistance</strong> : lecteur d'écran (synthèse vocale ou plage braille), logiciel d'agrandissement, commande vocale, contacteur. Ces outils ne voient pas la page telle qu'elle s'affiche : ils s'appuient sur le code, à travers l'<strong>arbre d'accessibilité</strong> que le navigateur construit (rôle, nom et état de chaque élément). C'est pourquoi l'accessibilité se joue en grande partie dans le développement.</p>
+							<p>Un service accessible fonctionne aussi mieux pour tout le monde : une personne âgée dont la vue a baissé, un usager qui navigue au clavier avec un bras dans le plâtre, un écran consulté en plein soleil, une vidéo regardée sans le son.</p>
+
+							<h3 id="introduction-2" class="fr-h3 fr-mt-4w">Les quatre principes</h3>
+							<p>Les règles internationales d'accessibilité (WCAG), et donc le RGAA, s'organisent autour de quatre principes. Chacun se traduit directement dans le code :</p>
+							<div class="principles-grid">
+								<div class="principle-card">
+									<div class="principle-icon" aria-hidden="true">👁️</div>
+									<p class="principle-title">Perceptible</p>
+									<p>Chaque information peut être perçue par plusieurs sens : alternatives textuelles, sous-titres, contrastes suffisants, jamais la couleur seule.</p>
+								</div>
+								<div class="principle-card">
+									<div class="principle-icon" aria-hidden="true">🖱️</div>
+									<p class="principle-title">Utilisable</p>
+									<p>Tout se fait au clavier, avec un focus visible, sans piège ni délai imposé.</p>
+								</div>
+								<div class="principle-card">
+									<div class="principle-icon" aria-hidden="true">🧠</div>
+									<p class="principle-title">Compréhensible</p>
+									<p>Langue de la page déclarée, intitulés et messages d'erreur explicites, comportement prévisible.</p>
+								</div>
+								<div class="principle-card">
+									<div class="principle-icon" aria-hidden="true">🔧</div>
+									<p class="principle-title">Robuste</p>
+									<p>HTML valide et sémantique : le nom, le rôle et l'état de chaque composant sont transmis aux technologies d'assistance.</p>
+								</div>
+							</div>
+
+							<h3 id="introduction-3" class="fr-h3 fr-mt-4w">Ce que dit la loi</h3>
+							<p>L'accessibilité numérique n'est pas une démarche volontaire : c'est une obligation légale. L'article 47 de la loi du 11 février 2005, précisé par le décret du 24 juillet 2019, s'applique à tous les services numériques du ministère — sites, intranets, extranets, applications mobiles, applications métier utilisées dans un navigateur —, y compris aux outils destinés aux agents.</p>
+							<p>Chaque service doit :</p>
+							<ul class="fr-list">
+								<li>être accessible, selon la norme européenne EN 301 549, que l'on vérifie en France avec le RGAA ;</li>
+								<li>publier une <strong>déclaration d'accessibilité</strong> et afficher sur sa page d'accueil la mention « Accessibilité : totalement conforme », « partiellement conforme » ou « non conforme » ;</li>
+								<li>proposer une page « Accessibilité », accessible depuis toutes les pages ;</li>
+								<li>permettre aux usagers de signaler un défaut d'accessibilité, et leur répondre <strong>sous une semaine</strong>.</li>
+							</ul>
+							<p>Le ministère publie en outre un schéma pluriannuel de mise en accessibilité, décliné en plans d'action annuels. L'<strong>Arcom</strong> contrôle ces obligations : après une mise en demeure restée sans effet, elle peut prononcer une sanction allant jusqu'à <strong>50 000 €</strong> pour le non-respect des exigences d'accessibilité et <strong>25 000 €</strong> pour les autres obligations (déclaration, mention, page « Accessibilité », schéma, signalement). Un usager qui n'obtient pas de réponse satisfaisante peut saisir le Défenseur des droits.</p>
+
+							<h3 id="introduction-4" class="fr-h3 fr-mt-4w">La référence : le RGAA</h3>
+							<p>Le RGAA (référentiel général d'amélioration de l'accessibilité), maintenu par la DINUM, est la méthode officielle pour vérifier qu'un service respecte la norme. Sa version en vigueur, la <strong>4.1.2</strong>, compte <strong>106 critères</strong> répartis en <strong>13 thématiques</strong>, chacun vérifié par des tests précis. Les règles de ce guide s'y rattachent.</p>
+							<div class="notice-block notice-info">
+								<p class="notice-title fr-icon-info-line fr-icon--sm">WCAG ou RGAA ?</p>
+								<p>Les WCAG (<span lang="en">Web Content Accessibility Guidelines</span>) sont les règles internationales publiées par le W3C. La norme européenne EN 301 549 en reprend les niveaux A et AA, et le RGAA les reformule en critères vérifiables. Si un outil de test ou un audit parle des WCAG, il s'agit des mêmes exigences de fond ; ce qui s'applique au ministère, c'est le RGAA.</p>
+							</div>
+							<p>La conformité se mesure par un <strong>audit</strong>, sur un échantillon représentatif de pages. Le taux de conformité est le nombre de critères respectés divisé par le nombre de critères applicables ; un critère non respecté sur une seule page de l'échantillon compte comme non respecté. Ce taux détermine la mention à afficher :</p>
+							<ul class="fr-list">
+								<li><strong>totalement conforme</strong> : tous les critères applicables sont respectés ;</li>
+								<li><strong>partiellement conforme</strong> : au moins 50 % des critères applicables sont respectés ;</li>
+								<li><strong>non conforme</strong> : moins de 50 %, ou aucun audit en cours de validité.</li>
+							</ul>
+							<div class="notice-block notice-info">
+								<p class="notice-title fr-icon-info-line fr-icon--sm">Le RGAA 4.1.2 reste la version en vigueur</p>
+								<p>Le RGAA 5 est attendu fin 2026 : il intégrera les WCAG 2.2 et ajoutera des critères pour les applications mobiles et les documents bureautiques. Ses critères préciseront ceux du RGAA 4.1.2 sans les contredire : la DINUM demande de ne pas suspendre les travaux de mise en accessibilité.</p>
+							</div>
+
+							<h3 id="introduction-5" class="fr-h3 fr-mt-4w">L'essentiel en bref</h3>
+							<ul class="checklist" aria-label="L'essentiel en bref">
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Le handicap naît d'un environnement inadapté : rendre un service accessible, c'est adapter l'interface et son code.</li>
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Les technologies d'assistance lisent le code, pas l'écran : la sémantique compte autant que l'apparence.</li>
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Quatre principes structurent les règles : perceptible, utilisable, compréhensible, robuste.</li>
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Tous les services du ministère sont concernés, outils internes compris ; l'Arcom contrôle et peut sanctionner.</li>
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Le RGAA 4.1.2 et ses 106 critères sont la référence ; seul un audit permet d'afficher un état de conformité.</li>
+							</ul>
+
+							<h3 id="introduction-6" class="fr-h3 fr-mt-4w">Ce que vous trouverez dans ce guide</h3>
+							<ul class="fr-list">
+								<li><strong>Conformité et outillage</strong> : tester, automatiser, documenter, travailler en équipe et corriger un audit ;</li>
+								<li><strong>Le texte</strong> et le <strong>multimédia</strong> : lisibilité, contrastes, alternatives, animations ;</li>
+								<li><strong>Interface et navigation</strong> : sémantique, clavier, formulaires, ARIA, focus, composants ;</li>
+								<li><strong>Documents et fichiers</strong> : téléchargements, PDF, exports ;</li>
+								<li><strong>Les pièges classiques</strong>, les <strong>ressources et contacts</strong> et un <strong>glossaire</strong>.</li>
+							</ul>
+							<p>Chaque chapitre se termine par une synthèse en check-list, utile en revue de code ou avant une mise en production.</p>
+							<p>Ce guide ne remplace pas un audit, une formation ou l'accompagnement d'un expert. Pour le pilotage d'un projet (audit, déclaration, contrats), voir la <a href="../chefs-de-projet/">version chefs de projet et référents</a>. Pour comprendre d'où viennent ces règles — histoire du handicap, droit, normes —, voir <a href="#aller-plus-loin">Pour aller plus loin</a>, à la fin du guide.</p>
+						</section>
+
+						<!-- ═══════════════════════════════════
+								1. CONFORMITÉ
+						═══════════════════════════════════ -->
+						<section class="content-section" id="conformite" aria-labelledby="conformite-title">
+							<p class="chapter-label">Chapitre 1</p>
+							<h2 id="conformite-title" class="fr-h2">Conformité, vérification et outillage</h2>
+							<p>L'accessibilité ne repose pas uniquement sur la bonne volonté. Elle se <strong>mesure, se teste et se documente</strong>.</p>
+
+							<h3 id="conformite-1" class="fr-h3 fr-mt-4w">1.1 Tests</h3>
+							<p>Les tests peuvent être <strong>manuels</strong> (humains), <strong>automatiques</strong> ou <strong>mixtes</strong>. Ils permettent d'identifier les erreurs bloquantes et les points à corriger.</p>
+							<div class="notice-block notice-warning">
+								<p class="notice-title fr-icon-warning-line fr-icon--sm">Limite des outils automatiques</p>
+								<p>On estime généralement que les tests automatisés ne vérifient que <strong>20 à 30 % des règles d'accessibilité</strong>, et souvent en partie seulement : la présence d'une alternative, pas sa pertinence. Les tests humains restent indispensables et ne peuvent pas être remplacés.</p>
+							</div>
+							<div class="notice-block notice-success">
+								<p class="notice-title fr-icon-success-line fr-icon--sm">Bonne pratique</p>
+								<p>Réaliser des tests <strong>dès la phase de conception</strong> et régulièrement ensuite. Les audits réalisés uniquement en fin de projet coûtent beaucoup plus cher, tant à réaliser qu'en corrections à apporter.</p>
+							</div>
+
+							<h3 id="conformite-2" class="fr-h3 fr-mt-4w">1.2 Intégration dans le cycle de développement (CI/CD)</h3>
+							<p>L'accessibilité doit être intégrée dans la chaîne de développement — <strong>CI/CD : <span lang="en">Continuous Integration / Continuous Deployment</span></strong>.</p>
+							<ul class="fr-list">
+								<li>Une partie des tests d'accessibilité peut être automatisée et déclenchée à chaque déploiement ;</li>
+								<li>Des tests humains sont organisés après chaque grande étape de production, prévus dès le départ dans le budget ;</li>
+								<li>Chaque mise à jour est vérifiée avant mise en ligne.</li>
+							</ul>
+
+							<p>Exemple : la CI de ce site lance trois vérifications à chaque pull request — validation du HTML, liens cassés et tests automatiques WCAG 2 AA avec pa11y. Extrait simplifié :</p>
+							<pre class="code-block"><code><span class="c-tag">accessibility</span>:
+  <span class="c-attr">runs-on</span>: <span class="c-val">ubuntu-latest</span>
+  <span class="c-attr">steps</span>:
+    - <span class="c-attr">uses</span>: <span class="c-val">actions/checkout@v7</span>
+    - <span class="c-attr">uses</span>: <span class="c-val">actions/setup-node@v7</span>
+      <span class="c-attr">with</span>:
+        <span class="c-attr">node-version</span>: <span class="c-val">24</span>
+    - <span class="c-attr">run</span>: <span class="c-val">npm install --global pa11y</span>
+    - <span class="c-attr">run</span>: <span class="c-val">pa11y --standard WCAG2AA "file://$(pwd)/site/index.html"</span></code></pre>
+							<p>Dans des tests de bout en bout, la bibliothèque axe-core s'intègre à Playwright :</p>
+							<pre class="code-block"><code><span class="c-tag">import</span> { test, expect } <span class="c-tag">from</span> <span class="c-val">'@playwright/test'</span>;
+<span class="c-tag">import</span> AxeBuilder <span class="c-tag">from</span> <span class="c-val">'@axe-core/playwright'</span>;
+
+test(<span class="c-val">'accueil : aucune erreur détectable automatiquement'</span>, <span class="c-tag">async</span> ({ page }) => {
+  <span class="c-tag">await</span> page.goto(<span class="c-val">'/'</span>);
+  <span class="c-tag">const</span> resultats = <span class="c-tag">await new</span> AxeBuilder({ page }).analyze();
+  expect(resultats.violations).toEqual([]);
+});</code></pre>
+							<p>Un résultat sans erreur signifie seulement qu'aucune erreur <em>détectable automatiquement</em> n'a été trouvée : voir l'encadré « Limite des outils automatiques » en 1.1.</p>
+
+							<h3 id="conformite-3" class="fr-h3 fr-mt-4w">1.3 Outils possibles</h3>
+							<div class="fr-table fr-mt-2w">
+								<table>
+									<caption>Principaux outils de test de l'accessibilité numérique</caption>
+									<thead>
+										<tr>
+											<th scope="col">Outil</th>
+											<th scope="col">Type</th>
+											<th scope="col">Usage principal</th>
+										</tr>
+									</thead>
+									<tbody>
+										<tr><td><strong>Tanaguru</strong></td><td><span class="fr-badge fr-badge--blue-ecume">Automatique</span></td><td>Audit automatisé RGAA avec rapport détaillé ; version open-source disponible</td></tr>
+										<tr><td><strong>Wave</strong></td><td><span class="fr-badge fr-badge--blue-ecume">Automatique</span></td><td>Extension navigateur — visualisation des erreurs en contexte</td></tr>
+										<tr><td><strong>Lighthouse</strong></td><td><span class="fr-badge fr-badge--blue-ecume">Automatique</span></td><td>Intégré à Chrome DevTools, audit performances et accessibilité combinés</td></tr>
+										<tr><td><strong>axe DevTools</strong></td><td><span class="fr-badge fr-badge--blue-ecume">Automatique</span></td><td>Extension navigateur, intégrable dans une chaîne CI/CD</td></tr>
+										<tr><td><strong>Ara</strong></td><td><span class="fr-badge fr-badge--yellow-moutarde">Manuel</span></td><td>Application d'audit RGAA manuel développée par la DINUM</td></tr>
+										<tr><td><strong>Colour Contrast Analyser</strong></td><td><span class="fr-badge fr-badge--yellow-moutarde">Manuel</span></td><td>Vérification précise des ratios de contraste couleur/fond</td></tr>
+										<tr><td><strong>NVDA</strong></td><td><span class="fr-badge fr-badge--green-tilleul-verveine">Lecteur d'écran</span></td><td>Lecteur d'écran gratuit Windows — test en conditions réelles d'usage</td></tr>
+										<tr><td><strong>VoiceOver</strong></td><td><span class="fr-badge fr-badge--green-tilleul-verveine">Lecteur d'écran</span></td><td>Lecteur d'écran natif macOS et iOS (intégré, sans installation)</td></tr>
+									</tbody>
+								</table>
+							</div>
+
+							<h3 id="conformite-4" class="fr-h3 fr-mt-4w">1.4 Déclaration d'accessibilité</h3>
+							<p>Chaque service publie une déclaration d'accessibilité, qui rend compte d'un audit RGAA. Elle suit un <a href="https://accessibilite.numerique.gouv.fr/obligations/declaration-accessibilite/" target="_blank" rel="noopener">modèle obligatoire <span class="fr-sr-only">(nouvel onglet)</span></a> : état de conformité, contenus non accessibles et alternatives proposées, moyen de contact, recours au Défenseur des droits. Elle est mise à jour à chaque refonte ou modification substantielle, et au moins tous les trois ans. Côté développement :</p>
+							<ul class="fr-list">
+								<li>fournir à l'auditeur les informations techniques demandées : technologies utilisées, pages et parcours à tester ;</li>
+								<li>corriger les non-conformités relevées, en commençant par les plus bloquantes ;</li>
+								<li>signaler toute refonte ou modification importante : elle impose de mettre la déclaration à jour.</li>
+							</ul>
+							<p>La conduite de l'audit et la publication de la déclaration relèvent du pilotage de projet : voir le <a href="../chefs-de-projet/#pilotage">guide chefs de projet, chapitre « Piloter la conformité »</a>.</p>
+
+							<h3 id="conformite-5" class="fr-h3 fr-mt-4w">1.5 Tester avec un lecteur d'écran</h3>
+							<p>Un lecteur d'écran restitue la page à partir de son code, pas de son apparence. Le tester soi-même, même rapidement, révèle ce que les outils automatiques ne voient pas : un ordre de lecture incohérent, un bouton sans nom, un message d'erreur jamais annoncé.</p>
+							<div class="fr-table fr-mt-2w">
+								<table>
+									<caption>Raccourcis essentiels de NVDA (Windows), lecteur d'écran gratuit</caption>
+									<thead>
+										<tr>
+											<th scope="col">Action</th>
+											<th scope="col">Raccourci</th>
+										</tr>
+									</thead>
+									<tbody>
+										<tr><td>Arrêter la lecture en cours</td><td><kbd class="kbd">Ctrl</kbd></td></tr>
+										<tr><td>Titre suivant (de niveau 1 à 6)</td><td><kbd class="kbd">H</kbd> (<kbd class="kbd">1</kbd> à <kbd class="kbd">6</kbd>)</td></tr>
+										<tr><td>Lien suivant</td><td><kbd class="kbd">K</kbd></td></tr>
+										<tr><td>Champ de formulaire suivant</td><td><kbd class="kbd">F</kbd></td></tr>
+										<tr><td>Tableau suivant</td><td><kbd class="kbd">T</kbd></td></tr>
+										<tr><td>Région suivante (en-tête, navigation, contenu…)</td><td><kbd class="kbd">D</kbd></td></tr>
+										<tr><td>Liste des titres, liens et régions de la page</td><td><kbd class="kbd">NVDA</kbd> + <kbd class="kbd">F7</kbd></td></tr>
+										<tr><td>Basculer entre mode navigation et mode formulaire</td><td><kbd class="kbd">NVDA</kbd> + <kbd class="kbd">Espace</kbd></td></tr>
+									</tbody>
+								</table>
+							</div>
+							<p>La touche <kbd class="kbd">NVDA</kbd> est <kbd class="kbd">Insert</kbd> par défaut. Ajouter <kbd class="kbd">Maj</kbd> à un raccourci de navigation inverse le sens (titre précédent, lien précédent…).</p>
+							<p>Sur macOS, VoiceOver est intégré : <kbd class="kbd">Cmd</kbd> + <kbd class="kbd">F5</kbd> pour l'activer ; la touche VoiceOver est <kbd class="kbd">Ctrl</kbd> + <kbd class="kbd">Option</kbd> ; le rotor (<kbd class="kbd">VO</kbd> + <kbd class="kbd">U</kbd>) liste les titres, liens et régions.</p>
+							<div class="notice-block notice-success">
+								<p class="notice-title fr-icon-success-line fr-icon--sm">Test simple et efficace</p>
+								<p>Parcourir la page uniquement par ses titres (<kbd class="kbd">H</kbd>), puis par ses régions (<kbd class="kbd">D</kbd>) : si l'on ne comprend pas l'organisation de la page, un usager de lecteur d'écran ne la comprendra pas non plus.</p>
+							</div>
+
+							<h3 id="conformite-6" class="fr-h3 fr-mt-4w">1.6 Traiter un signalement d'usager</h3>
+							<p>Un usager peut signaler un défaut d'accessibilité, et l'organisme doit lui répondre sous une semaine (voir <a href="#introduction-3">Ce que dit la loi</a>). Côté développement, un signalement se traite comme un bug :</p>
+							<ul class="fr-list">
+								<li>reproduire le problème avec la technologie d'assistance citée : lecteur d'écran, clavier seul, zoom ;</li>
+								<li>rattacher le défaut au critère RGAA concerné ;</li>
+								<li>corriger, puis ajouter un test automatique quand c'est possible, pour éviter qu'il revienne ;</li>
+								<li>indiquer à l'équipe projet une solution de contournement à proposer à l'usager en attendant la correction.</li>
+							</ul>
+
+							<h3 id="conformite-7" class="fr-h3 fr-mt-4w">1.7 Le développeur dans le projet</h3>
+							<p>L'accessibilité ne se rattrape pas en fin de sprint. Ce tableau reprend les phases du <a href="../chefs-de-projet/#projet-2">guide chefs de projet</a>, vues depuis le développement.</p>
+							<div class="fr-table fr-mt-2w">
+								<table>
+									<caption>Ce que fait le développeur à chaque phase du projet</caption>
+									<thead>
+										<tr>
+											<th scope="col">Phase</th>
+											<th scope="col">Ce que fait le développeur</th>
+										</tr>
+									</thead>
+									<tbody>
+										<tr><td><strong>Cadrage</strong></td><td>Signaler les choix techniques qui pèsent sur l'accessibilité (framework, composants tiers, génération de documents) et chiffrer les tests automatiques et manuels.</td></tr>
+										<tr><td><strong>Conception</strong></td><td>Relire les maquettes avec le designer : ordre de tabulation, états du focus, comportement clavier des composants, messages d'erreur. Privilégier les composants du DSFR.</td></tr>
+										<tr><td><strong>Développement</strong></td><td>Appliquer les règles de ce guide, ajouter les tests automatiques à la CI, et vérifier chaque story au clavier avant de la déclarer terminée.</td></tr>
+										<tr><td><strong>Recette</strong></td><td>Corriger les défauts relevés par les Easy checks et les tests au lecteur d'écran ; fournir à l'auditeur les informations techniques (voir 1.4).</td></tr>
+										<tr><td><strong>Mise en production</strong></td><td>Corriger d'abord les non-conformités bloquantes ; vérifier que le lien vers la déclaration d'accessibilité et le moyen de contact fonctionnent.</td></tr>
+										<tr><td><strong>Maintenance</strong></td><td>Traiter les signalements comme des bugs (voir 1.6), garder les tests de non-régression, et vérifier chaque mise à jour de composant ou de dépendance.</td></tr>
+									</tbody>
+								</table>
+							</div>
+							<p>L'accessibilité se partage. Ce que le développeur attend des autres rôles, et ce qu'ils attendent de lui :</p>
+							<ul class="fr-list">
+								<li><strong>Designer</strong> : des maquettes qui précisent les contrastes, les états (survol, focus, erreur) et l'ordre de lecture ; en retour, signaler tôt ce qui sera difficile à rendre accessible ;</li>
+								<li><strong>Rédacteur et contributeur</strong> : des alternatives textuelles, des intitulés de liens et des titres pertinents ; en retour, un outil de contribution qui permet de les saisir (alternative des images, niveaux de titre) ;</li>
+								<li><strong>Product owner</strong> : des critères d'acceptation d'accessibilité vérifiables dans les user stories (voir le <a href="../chefs-de-projet/#pilotage-3">guide chefs de projet, 4.3</a>) ;</li>
+								<li><strong>Chef de projet et référent accessibilité</strong> : le planning de l'audit, la priorité des corrections et la déclaration ; en retour, une estimation des corrections et un état d'avancement.</li>
+							</ul>
+
+							<h3 id="conformite-8" class="fr-h3 fr-mt-4w">1.8 Du rapport d'audit au correctif</h3>
+							<p>Un rapport d'audit, souvent produit avec ARA, liste les non-conformités par critère et par page. Pour le transformer en corrections :</p>
+							<ol>
+								<li><strong>Trier</strong> : d'abord les non-conformités bloquantes, qui empêchent une tâche essentielle (se connecter, envoyer un formulaire), puis celles qui se répètent sur de nombreuses pages ;</li>
+								<li><strong>Regrouper par composant</strong> : un même critère non respecté sur dix pages vient souvent d'un seul gabarit ou composant (en-tête, menu, champ de formulaire), qui se corrige une fois pour toutes ;</li>
+								<li><strong>Reproduire</strong> : relire le critère et ses tests dans la <a href="https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/" target="_blank" rel="noopener">méthode du RGAA <span class="fr-sr-only">(nouvel onglet)</span></a>, puis reproduire le défaut au clavier, au lecteur d'écran ou avec l'inspecteur du navigateur ;</li>
+								<li><strong>Corriger et tester</strong> : ajouter un test automatique quand le défaut s'y prête, pour qu'il ne revienne pas ;</li>
+								<li><strong>Faire vérifier</strong> : l'auditeur ou le référent contrôle la correction, pour que la déclaration d'accessibilité puisse être mise à jour.</li>
+							</ol>
+							<div class="example-block">
+								<div class="example-header"><span class="ex-dot ex-dot-bad" aria-hidden="true"></span>À éviter — corriger en surface</div>
+								<div class="example-body">Critère 11.1 (champ sans étiquette) : un <code>aria-label</code> ajouté sur le seul champ cité dans le rapport.</div>
+							</div>
+							<div class="example-block">
+								<div class="example-header"><span class="ex-dot ex-dot-good" aria-hidden="true"></span>Recommandé — corriger à la source</div>
+								<div class="example-body">Le composant de champ du site associe toujours un <code>&lt;label for&gt;</code> visible : tous les formulaires en profitent, et un test axe-core vérifie qu'aucun champ n'est sans étiquette.</div>
+							</div>
+							<p>Le point de vue du pilotage (statut, dérogations, indicateurs) est dans le <a href="../chefs-de-projet/#pilotage-2">guide chefs de projet, 4.2</a>.</p>
+
+							<h3 id="conformite-9" class="fr-h3 fr-mt-4w">1.9 Synthèse</h3>
+							<ul class="checklist" aria-label="Synthèse : conformité et outillage">
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Tester dès la conception, puis à chaque itération, et pas seulement en fin de projet.</li>
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Automatiser ce qui peut l'être (pa11y, axe-core) dans la CI, sans s'en contenter.</li>
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Tester au clavier et au lecteur d'écran (NVDA, VoiceOver) les parcours principaux.</li>
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Fournir à l'auditeur les informations techniques et corriger d'abord les non-conformités bloquantes.</li>
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Traiter chaque signalement d'usager comme un bug, avec un test de non-régression.</li>
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Relire les maquettes avec le designer et chiffrer l'accessibilité dès le cadrage.</li>
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Corriger un rapport d'audit par composant, en commençant par les non-conformités bloquantes.</li>
+							</ul>
+						</section>
+
+						<!-- ═══════════════════════════════════
+								2. TEXTE
+						═══════════════════════════════════ -->
+						<section class="content-section" id="texte" aria-labelledby="texte-title">
+							<p class="chapter-label">Chapitre 2</p>
+							<h2 id="texte-title" class="fr-h2">Le texte</h2>
+							<p>Le texte est souvent la première chose perçue par les utilisateurs. Un mauvais choix typographique peut immédiatement freiner ou empêcher la lecture. Ce chapitre traite du texte dans les interfaces ; les documents à télécharger sont traités au <a href="#documents">chapitre 5</a>, et la rédaction des contenus (langage clair, FALC) dans la page signalée en <a href="#aller-plus-loin">Pour aller plus loin</a>.</p>
+
+							<h3 id="texte-1" class="fr-h3 fr-mt-4w">2.1 Choix de la police</h3>
+							<h4 class="h3-sub">A. Polices sans empattement (sans serif)</h4>
+							<p>Les polices « sans empattement » sont généralement plus lisibles à l'écran, car conçues pour l'affichage numérique.</p>
+							<ul class="fr-list">
+								<li><strong>Marianne</strong> — police officielle de l'État français, conçue pour être très lisible ;</li>
+								<li><strong>Luciole</strong> — police créée spécifiquement pour les personnes déficientes visuelles ;</li>
+								<li><strong>Verdana</strong> — espacement généreux, excellent rendu à petite taille ;</li>
+								<li><strong>Arial</strong> — largement supportée et lisible.</li>
+							</ul>
+							<div class="example-block">
+								<div class="example-header"><span class="ex-dot ex-dot-bad" aria-hidden="true"></span>À éviter — avec empattement</div>
+								<div class="example-body" style="font-family:'Times New Roman',serif;font-size:1.125rem;color:var(--text-mention-grey)">Ce texte est en Times New Roman. Conçue pour l'impression, cette police fatigue davantage les yeux sur écran.</div>
+							</div>
+							<div class="example-block">
+								<div class="example-header"><span class="ex-dot ex-dot-good" aria-hidden="true"></span>Recommandé — sans empattement</div>
+								<div class="example-body" style="font-family:Arial,sans-serif;font-size:1.125rem">Ce texte est en Arial. Sa lisibilité sur écran est nettement supérieure. Espacement clair, lettres bien distinctes.</div>
+							</div>
+
+							<h4 class="h3-sub">B. Polices spécifiquement conçues pour certaines personnes</h4>
+							<ul class="fr-list">
+								<li><strong>OpenDyslexic</strong> — lettres plus lourdes en bas pour ancrer la lecture ;</li>
+								<li><strong>Lexend</strong> — espacement entre les lettres optimisé pour réduire la surcharge cognitive.</li>
+							</ul>
+							<div class="notice-block notice-info">
+								<p class="notice-title fr-icon-info-line fr-icon--sm">À noter</p>
+								<p>Toutes les personnes dyslexiques ne réagissent pas de la même manière à ces polices. <strong>Tester avec la cible réelle</strong> est fortement recommandé.</p>
+							</div>
+
+							<h3 id="texte-2" class="fr-h3 fr-mt-4w">2.2 Taille du texte</h3>
+							<ul class="fr-list">
+								<li><strong>16 px minimum</strong> pour le corps de texte sur une page web ;</li>
+								<li>Permettre le zoom jusqu'à 200 % sans perte d'information ni de mise en page ;</li>
+								<li>Ne pas compter sur le zoom pour compenser un texte trop petit.</li>
+							</ul>
+							<div class="example-block">
+								<div class="example-header"><span class="ex-dot ex-dot-bad" aria-hidden="true"></span>À éviter — texte trop petit</div>
+								<div class="example-body" style="font-size:10px;color:var(--text-mention-grey)">Ce texte est en 10 pt. Pour le lire confortablement, l'utilisateur doit zoomer à 150 % ou plus, rendant la navigation très difficile pour les personnes malvoyantes.</div>
+							</div>
+							<div class="example-block">
+								<div class="example-header"><span class="ex-dot ex-dot-good" aria-hidden="true"></span>Recommandé — 16 px minimum</div>
+								<div class="example-body" style="font-size:1rem">Ce texte est en 16 px. Confortable à lire sans zoom nécessaire.</div>
+							</div>
+
+							<h3 id="texte-3" class="fr-h3 fr-mt-4w">2.3 Mise en forme</h3>
+							<h4 class="h3-sub">A. Justification et alignement</h4>
+							<div class="example-block">
+								<div class="example-header"><span class="ex-dot ex-dot-bad" aria-hidden="true"></span>À éviter — texte justifié</div>
+								<div class="example-body" style="text-align:justify;max-width:420px;color:var(--text-mention-grey)">Le texte justifié crée des espaces irréguliers entre les mots, provoquant des « rivières blanches » qui perturbent fortement les personnes dyslexiques ou présentant des troubles de la lecture.</div>
+							</div>
+							<div class="example-block">
+								<div class="example-header"><span class="ex-dot ex-dot-good" aria-hidden="true"></span>Recommandé — aligné à gauche</div>
+								<div class="example-body" style="text-align:left;max-width:420px">L'alignement à gauche crée un espacement régulier entre les mots. Le bord droit reste irrégulier, ce qui aide l'œil à repérer les sauts de ligne.</div>
+							</div>
+							<pre class="code-block"><code><span class="c-cmt">/* À éviter */</span>
+<span class="c-tag">p</span> { <span class="c-attr">text-align</span>: <span class="c-val">justify</span>; }
+
+<span class="c-cmt">/* Recommandé : alignement en début de ligne, à gauche en français */</span>
+<span class="c-tag">p</span> { <span class="c-attr">text-align</span>: <span class="c-val">start</span>; }</code></pre>
+
+							<h4 class="h3-sub">B. Gras, italique, souligné</h4>
+							<ul class="fr-list">
+								<li><strong>Souligné</strong> → réservé exclusivement aux liens hypertexte ;</li>
+								<li><em>Italique</em> → à limiter (mots étrangers, termes latins, titres d'œuvres) ;</li>
+								<li><strong>Gras</strong> → pour mettre en avant des éléments importants, sans excès (max 10 % du texte).</li>
+							</ul>
+
+							<h4 class="h3-sub">C. Limiter le nombre de polices</h4>
+							<p>Utiliser une seule police, deux maximum (une pour les titres, une pour le corps). Changer constamment de police ou de style gêne la compréhension et fatigue visuellement.</p>
+
+							<h3 id="texte-4" class="fr-h3 fr-mt-4w">2.4 Couleurs et contrastes</h3>
+							<p>Les seuils minimaux définis par le RGAA (WCAG AA) :</p>
+							<div class="contrast-grid" role="list" aria-label="Exemples de ratios de contraste">
+								<div class="c-swatch" role="listitem" style="background:#fff;color:#1a1f2e;border-color:#dde2ec">Texte standard<div class="c-ratio">Ratio requis : <strong>4,5:1</strong></div></div>
+								<div class="c-swatch" role="listitem" style="background:#000091;color:#fff">Bleu France<div class="c-ratio">Ratio : <strong>8,7:1</strong> ✓ excellent</div></div>
+								<div class="c-swatch" role="listitem" style="background:#fff;color:#767676;border-color:#dde2ec">Gris 767676<div class="c-ratio">Ratio : <strong>4,5:1</strong> — limite</div></div>
+								<div class="c-swatch" role="listitem" style="background:#fff;color:#1a1f2e;border-color:#dde2ec"><span class="c-sample" style="background:#aaa" aria-hidden="true"></span>Gris aaaaaa sur blanc<div class="c-ratio">Ratio : <strong>2,3:1</strong> ✗ insuffisant</div></div>
+								<div class="c-swatch" role="listitem" style="background:#fff;color:#000091;border-color:#dde2ec">Grand titre (3:1 min)<div class="c-ratio">Ratio : <strong>8,7:1</strong> ✓ très bon</div></div>
+								<div class="c-swatch" role="listitem" style="background:#ffff00;color:#333;border-color:#ccc">Fond vif — à éviter<div class="c-ratio">Fatigue visuelle malgré ratio OK</div></div>
+							</div>
+							<div class="notice-block notice-warning">
+								<p class="notice-title fr-icon-warning-line fr-icon--sm">Règle fondamentale</p>
+								<p><strong>Ne jamais transmettre une information par la couleur seule.</strong> Combiner toujours couleur + forme + texte.</p>
+							</div>
+							<h4 class="h3-sub">Dans le code : les tokens de couleur</h4>
+							<p>Avec le DSFR, les couleurs s'utilisent par des variables CSS, les <strong>tokens</strong>, plutôt qu'en valeurs fixes. Chaque token a une valeur pour le thème clair et une pour le thème sombre, prévues pour contraster avec le fond du même thème.</p>
+							<pre class="code-block"><code><span class="c-cmt">/* À éviter : #666 contraste à 5,7:1 sur le fond clair,</span>
+<span class="c-cmt">   mais à 3,2:1 seulement sur le fond du thème sombre */</span>
+<span class="c-tag">.note</span> { <span class="c-attr">color</span>: <span class="c-val">#666</span>; }
+
+<span class="c-cmt">/* Recommandé : tokens du DSFR (environ 11:1 dans les deux thèmes) */</span>
+<span class="c-tag">.note</span> {
+  <span class="c-attr">color</span>: <span class="c-val">var(--text-default-grey)</span>;
+  <span class="c-attr">background-color</span>: <span class="c-val">var(--background-default-grey)</span>;
+}</code></pre>
+							<div class="notice-block notice-warning">
+								<p class="notice-title fr-icon-warning-line fr-icon--sm">Mesurer quand même</p>
+								<p>Un token ne garantit pas toutes les combinaisons. Sur ce site, le gris « mention » du DSFR restait un gris moyen sur fond sombre : il est éclairci dans <code>commun.css</code>, car le RGAA prime sur le DSFR. Mesurer chaque paire texte et fond avec le sélecteur de couleur des outils de développement (Chrome et Firefox y affichent le ratio de contraste) ou avec Colour Contrast Analyser.</p>
+							</div>
+
+							<h3 id="texte-5" class="fr-h3 fr-mt-4w">2.5 Espacement et aération</h3>
+							<ul class="fr-list">
+								<li>Interlignage entre <strong>1,2 et 1,5</strong> — ne jamais descendre à 1,0 ;</li>
+								<li>Paragraphes courts (5 à 7 lignes maximum) ;</li>
+								<li>Espacement entre paragraphes au moins égal à la taille de la police ;</li>
+								<li>Pas de blocs de texte compacts sans espace de respiration.</li>
+							</ul>
+							<pre class="code-block"><code><span class="c-cmt">/* Interligne sans unité : il suit la taille du texte, même agrandie */</span>
+<span class="c-tag">body</span> { <span class="c-attr">line-height</span>: <span class="c-val">1.5</span>; }
+<span class="c-tag">p</span> { <span class="c-attr">margin-block-end</span>: <span class="c-val">1.5em</span>; }</code></pre>
+							<p>L'usager doit aussi pouvoir augmenter lui-même ces espacements sans perte de contenu (RGAA 10.12) : voir 2.7.</p>
+
+							<h3 id="texte-6" class="fr-h3 fr-mt-4w">2.6 Structuration et titres</h3>
+							<ul class="fr-list">
+								<li>Baliser les titres avec les éléments de titre (<code>&lt;h1&gt;</code> à <code>&lt;h6&gt;</code>) — jamais du texte agrandi et mis en gras par la mise en forme ;</li>
+								<li>Découper le texte en sections pour permettre une navigation rapide ;</li>
+								<li>Utiliser des listes pour les énumérations de plus de deux éléments.</li>
+							</ul>
+							<div class="notice-block notice-info">
+								<p class="notice-title fr-icon-info-line fr-icon--sm">Pour les lecteurs d'écran</p>
+								<p>Les utilisateurs naviguent souvent de titre en titre pour comprendre la structure d'un document. Une hiérarchie cohérente est indispensable à une navigation efficace.</p>
+							</div>
+
+							<h3 id="texte-7" class="fr-h3 fr-mt-4w">2.7 Zoom, unités et espacement</h3>
+							<p>Un texte doit rester lisible et utilisable quand l'usager agrandit les caractères ou modifie l'espacement :</p>
+							<ul class="fr-list">
+								<li>exprimer les tailles de texte en unités relatives (<code>rem</code>, <code>em</code>), qui respectent la taille de police choisie par l'usager dans son navigateur ;</li>
+								<li>permettre un zoom jusqu'à 200 % sans perte de contenu ni de fonctionnalité (RGAA 10.4) ;</li>
+								<li>afficher la page sur 320 px de large sans défilement horizontal, sauf pour les contenus qui l'exigent, comme les tableaux de données (RGAA 10.11) ;</li>
+								<li>ne pas bloquer la hauteur des blocs de texte : l'usager doit pouvoir porter l'interligne à 1,5, l'espace après les paragraphes à 2 fois la taille du texte, l'espacement des lettres à 0,12 et celui des mots à 0,16 fois cette taille, sans perte de contenu (RGAA 10.12).</li>
+							</ul>
+							<pre class="code-block"><code><span class="c-cmt">/* À éviter : taille fixe et hauteur bloquée */</span>
+<span class="c-tag">.carte</span> { <span class="c-attr">font-size</span>: <span class="c-val">14px</span>; <span class="c-attr">height</span>: <span class="c-val">120px</span>; <span class="c-attr">overflow</span>: <span class="c-val">hidden</span>; }
+
+<span class="c-cmt">/* Recommandé : unités relatives, hauteur libre */</span>
+<span class="c-tag">.carte</span> { <span class="c-attr">font-size</span>: <span class="c-val">1rem</span>; <span class="c-attr">min-height</span>: <span class="c-val">7.5rem</span>; }</code></pre>
+							<div class="notice-block notice-success">
+								<p class="notice-title fr-icon-success-line fr-icon--sm">Tests rapides</p>
+								<p>Zoomer à 200 % (<kbd class="kbd">Ctrl</kbd> + <kbd class="kbd">+</kbd>), puis afficher la page sur 320 px de large avec le mode « appareil » des outils de développement du navigateur : tout le contenu doit rester lisible et utilisable.</p>
+							</div>
+
+							<h3 id="texte-8" class="fr-h3 fr-mt-4w">2.8 Langue du texte</h3>
+							<p>Les lecteurs d'écran choisissent leur synthèse vocale d'après la langue déclarée dans le code. Sans elle, un texte français peut être lu avec une prononciation anglaise.</p>
+							<ul class="fr-list">
+								<li>déclarer la langue de la page sur l'élément <code>&lt;html&gt;</code> (RGAA 8.3) ;</li>
+								<li>signaler chaque passage dans une autre langue avec l'attribut <code>lang</code> (RGAA 8.7) ;</li>
+								<li>les noms propres et les mots passés dans l'usage courant n'en ont pas besoin.</li>
+							</ul>
+							<pre class="code-block"><code><span class="c-tag">&lt;html</span> <span class="c-attr">lang</span>=<span class="c-val">"fr"</span><span class="c-tag">&gt;</span>
+…
+<span class="c-tag">&lt;p&gt;</span><span class="c-txt">Le principe </span><span class="c-tag">&lt;span</span> <span class="c-attr">lang</span>=<span class="c-val">"en"</span><span class="c-tag">&gt;</span><span class="c-txt">mobile first</span><span class="c-tag">&lt;/span&gt;</span><span class="c-txt"> consiste à…</span><span class="c-tag">&lt;/p&gt;</span></code></pre>
+
+							<h3 id="texte-9" class="fr-h3 fr-mt-4w">2.9 Synthèse</h3>
+							<ul class="checklist" aria-label="Synthèse : le texte">
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Utiliser une police lisible sans empattement (Marianne pour les agents publics, Verdana, Arial).</li>
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Taille minimale : 16 px pour le corps de texte, zoom à 200 % sans perte d'information.</li>
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Maximum 2 polices (titres / corps).</li>
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Aligner le texte à gauche — ne jamais justifier.</li>
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Hiérarchiser les titres de <code>&lt;h1&gt;</code> à <code>&lt;h6&gt;</code> selon la structure, pas selon l'apparence.</li>
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Contraste minimum 4,5:1 pour le texte courant, 3:1 pour les grands titres, avec les tokens de couleur du DSFR plutôt que des valeurs fixes.</li>
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Ne pas transmettre une information par la couleur seule.</li>
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Soulignement réservé aux liens uniquement.</li>
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Interlignage 1,2 à 1,5, paragraphes courts et aérés.</li>
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Tailles en <code>rem</code>, zoom à 200 % et affichage à 320 px de large sans perte de contenu.</li>
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Langue de la page et des passages en langue étrangère déclarée avec <code>lang</code>.</li>
+							</ul>
+						</section>
+
+						<!-- ═══════════════════════════════════
+								3. MULTIMÉDIA
+						═══════════════════════════════════ -->
+						<section class="content-section" id="multimedia" aria-labelledby="multimedia-title">
+							<p class="chapter-label">Chapitre 3</p>
+							<h2 id="multimedia-title" class="fr-h2">Multimédia</h2>
+							<p>Cette section réunit les bonnes pratiques pour rendre accessibles tous les contenus visuels et sonores. Objectif : garantir que chaque information reste percevable, compréhensible et exploitable pour toutes les personnes, y compris celles qui sont aveugles, malvoyantes, sourdes, malentendantes ou ayant des difficultés cognitives.</p>
+
+							<h3 id="multimedia-1" class="fr-h3 fr-mt-4w">3.1 Images et illustrations</h3>
+							<h4 class="h3-sub">A. Images informatives vs images décoratives</h4>
+							<ul class="fr-list">
+								<li><strong>Image décorative</strong> : elle n'apporte pas d'information. Attribut <code>alt=""</code> vide obligatoire — le lecteur d'écran l'ignorera.</li>
+								<li><strong>Image informative</strong> : elle transmet une information indispensable. Attribut <code>alt</code> obligatoire, décrivant l'essentiel du <em>message</em>.</li>
+							</ul>
+							<div class="example-block">
+								<div class="example-header"><span class="ex-dot ex-dot-bad" aria-hidden="true"></span>Mauvais attribut alt</div>
+								<div class="example-body"><code>alt="image_graphique_003.png"</code> — n'apporte aucune information</div>
+							</div>
+							<div class="example-block">
+								<div class="example-header"><span class="ex-dot ex-dot-good" aria-hidden="true"></span>Bon attribut alt</div>
+								<div class="example-body"><code>alt="Graphique montrant une hausse de 30 % des dépôts de dossiers en ligne entre 2023 et 2025"</code></div>
+							</div>
+							<div class="notice-block notice-info">
+								<p class="notice-title fr-icon-info-line fr-icon--sm">Règle de rédaction</p>
+								<p>Demandez-vous : « Que perdrait un utilisateur aveugle s'il ne voyait pas cette image ? » La réponse est votre texte alternatif.</p>
+							</div>
+
+							<h4 class="h3-sub">B. Simplicité visuelle</h4>
+							<p>Les images véhiculant une information doivent rester simples, non stylisées, sans surcharge graphique. Pour les graphiques, prévoir toujours un tableau de données en alternative.</p>
+
+							<h4 class="h3-sub">C. Cohérence et sobriété</h4>
+							<ul class="fr-list">
+								<li>Style visuel cohérent dans tout le document ;</li>
+								<li>Éviter la multiplication d'images décoratives sans lien avec le contenu ;</li>
+								<li>Prioriser la lisibilité plutôt que l'effet visuel.</li>
+							</ul>
+
+							<h3 id="multimedia-2" class="fr-h3 fr-mt-4w">3.2 Pictogrammes</h3>
+							<ul class="fr-list">
+								<li>Ne jamais transmettre une information par un pictogramme seul — il <strong>renforce</strong> une information, il ne la porte pas ;</li>
+								<li>Associer systématiquement un texte clair au pictogramme ;</li>
+								<li>Utiliser les pictogrammes avec parcimonie pour éviter la surcharge visuelle.</li>
+							</ul>
+							<div class="notice-block notice-warning">
+								<p class="notice-title fr-icon-warning-line fr-icon--sm">Pictogrammes LSF : usages encadrés</p>
+								<p>Les icônes représentant des signes de Langue des Signes Française ne doivent pas être utilisées comme décoration. Elles renvoient à une langue et une culture spécifiques : usage uniquement si un interprète LSF réel est présent ou si le contenu concerne directement la LSF.</p>
+							</div>
+
+							<h3 id="multimedia-3" class="fr-h3 fr-mt-4w">3.3 Couleurs</h3>
+							<div class="example-block">
+								<div class="example-header"><span class="ex-dot ex-dot-bad" aria-hidden="true"></span>À éviter — couleur seule</div>
+								<div class="example-body">
+									<p class="fr-m-0" role="img" aria-label="Exemple inaccessible : statuts indiqués uniquement par la couleur">
+										<span style="color:var(--text-default-success);font-weight:600">● Validé</span>&ensp;
+										<span style="color:var(--text-default-error);font-weight:600">● Erreur</span>&ensp;
+										<span style="color:var(--text-default-warning);font-weight:600">● En attente</span>
+									</p>
+									<div style="font-size:1rem;color:var(--text-mention-grey);margin-top:6px">→ Inaccessible pour 8 % des hommes daltoniens.</div>
+								</div>
+							</div>
+							<div class="example-block">
+								<div class="example-header"><span class="ex-dot ex-dot-good" aria-hidden="true"></span>Recommandé — couleur + icône + libellé</div>
+								<div class="example-body">
+									<span style="color:var(--text-default-success);font-weight:600">✓ Validé</span>&ensp;
+									<span style="color:var(--text-default-error);font-weight:600">✗ Erreur</span>&ensp;
+									<span style="color:var(--text-default-warning);font-weight:600">⏳ En attente</span>
+									<div style="font-size:1rem;color:var(--text-mention-grey);margin-top:6px">→ Accessible même sans perception des couleurs.</div>
+								</div>
+							</div>
+
+							<h3 id="multimedia-4" class="fr-h3 fr-mt-4w">3.4 Contenus audio</h3>
+							<p>Le son ne doit <strong>jamais</strong> se lancer sans action explicite de l'utilisateur. Les utilisateurs doivent toujours pouvoir : régler le volume, mettre en pause, avancer ou reculer, accélérer ou ralentir la lecture.</p>
+							<div class="notice-block notice-warning">
+								<p class="notice-title fr-icon-warning-line fr-icon--sm">Règle fondamentale</p>
+								<p>Toute information transmise <strong>uniquement par le son</strong> doit être disponible sous une autre forme (texte ou visuelle).</p>
+							</div>
+
+							<h3 id="multimedia-5" class="fr-h3 fr-mt-4w">3.5 Contenus vidéo</h3>
+							<p>Toute vidéo doit proposer : des sous-titres synchronisés, idéalement des sous-titres enrichis (bruits importants, ambiance, identification du locuteur), et une transcription textuelle complète.</p>
+							<div class="notice-block notice-success">
+								<p class="notice-title fr-icon-success-line fr-icon--sm">Bénéfice universel</p>
+								<p>Les sous-titres bénéficient aux personnes sourdes/malentendantes, mais aussi à la <strong>majorité des internautes</strong> qui regardent les vidéos en sourdine sur mobile.</p>
+							</div>
+							<p>Si la vidéo contient des informations visuelles indispensables (gestes, graphiques, textes à l'écran), prévoir une version avec audiodescription ou une transcription textuelle adaptée.</p>
+
+							<h3 id="multimedia-6" class="fr-h3 fr-mt-4w">3.6 Animations et mouvements</h3>
+							<ul class="fr-list">
+								<li>tout contenu qui bouge, défile ou clignote automatiquement doit pouvoir être mis en pause ou arrêté : carrousels, bandeaux défilants, animations décoratives (RGAA 13.8) ;</li>
+								<li>aucun flash de plus de trois fois par seconde : il peut déclencher des crises chez les personnes épileptiques photosensibles (RGAA 13.7) ;</li>
+								<li>respecter la préférence « réduire les animations » du système d'exploitation, avec la requête média <code>prefers-reduced-motion</code>.</li>
+							</ul>
+							<pre class="code-block"><code><span class="c-tag">@media</span> (<span class="c-attr">prefers-reduced-motion</span>: <span class="c-val">reduce</span>) {
+  <span class="c-tag">*, *::before, *::after</span> {
+    <span class="c-attr">animation-duration</span>: <span class="c-val">0.01ms !important</span>;
+    <span class="c-attr">animation-iteration-count</span>: <span class="c-val">1 !important</span>;
+    <span class="c-attr">transition-duration</span>: <span class="c-val">0.01ms !important</span>;
+    <span class="c-attr">scroll-behavior</span>: <span class="c-val">auto !important</span>;
+  }
+}</code></pre>
+
+							<h3 id="multimedia-7" class="fr-h3 fr-mt-4w">3.7 Synthèse</h3>
+							<ul class="checklist" aria-label="Synthèse : multimédia">
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Ajouter un attribut <code>alt</code> pertinent à toute image informative.</li>
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Mettre <code>alt=""</code> pour les images purement décoratives.</li>
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Favoriser des visuels simples, cohérents et sobres.</li>
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Utiliser les pictogrammes avec modération, toujours accompagnés de texte.</li>
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Ne jamais détourner les pictogrammes LSF de leur usage.</li>
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Ne jamais transmettre une information par la couleur seule.</li>
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Garantir des contrastes suffisants sur tous les visuels.</li>
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Interdire la lecture automatique des médias audio et vidéo.</li>
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Permettre le contrôle complet des lecteurs audio (pause, volume, vitesse).</li>
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Sous-titrer toutes les vidéos avec des sous-titres enrichis.</li>
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Fournir une transcription textuelle pour chaque vidéo.</li>
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Prévoir une audiodescription pour les vidéos à contenu visuel essentiel.</li>
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Animations : mise en pause possible, aucun flash, préférence <code>prefers-reduced-motion</code> respectée.</li>
+							</ul>
+						</section>
+
+						<!-- ═══════════════════════════════════
+								4. INTERFACE ET NAVIGATION
+						═══════════════════════════════════ -->
+						<section class="content-section" id="interface" aria-labelledby="interface-title">
+							<p class="chapter-label">Chapitre 4</p>
+							<h2 id="interface-title" class="fr-h2">Interface et navigation</h2>
+							<p>Cette section porte sur la structure technique et fonctionnelle des interfaces numériques. Une interface accessible doit permettre à toute personne — avec ou sans technologie d'assistance — de comprendre la structure de la page, de se repérer et de naviguer efficacement.</p>
+
+							<h3 id="interface-1" class="fr-h3 fr-mt-4w">4.1 Sémantique HTML</h3>
+							<p>Les pages web reposent sur une structure invisible mais essentielle : la <strong>sémantique HTML</strong>. Cette structure indique au navigateur et aux technologies d'assistance le rôle de chaque élément.</p>
+							<pre class="code-block"><code><span class="c-tag">&lt;header&gt;</span> <span class="c-cmt">&lt;!-- En-tête de page --&gt;</span>
+  <span class="c-tag">&lt;nav&gt;</span><span class="c-cmt">&lt;!-- Navigation principale --&gt;</span><span class="c-tag">&lt;/nav&gt;</span>
+<span class="c-tag">&lt;/header&gt;</span>
+<span class="c-tag">&lt;main&gt;</span> <span class="c-cmt">&lt;!-- Contenu principal (unique par page) --&gt;</span>
+  <span class="c-tag">&lt;article&gt;&lt;section&gt;</span><span class="c-cmt">&lt;!-- Zone thématique --&gt;</span><span class="c-tag">&lt;/section&gt;&lt;/article&gt;</span>
+  <span class="c-tag">&lt;aside&gt;</span><span class="c-cmt">&lt;!-- Contenu complémentaire --&gt;</span><span class="c-tag">&lt;/aside&gt;</span>
+<span class="c-tag">&lt;/main&gt;</span>
+<span class="c-tag">&lt;footer&gt;</span><span class="c-cmt">&lt;!-- Pied de page --&gt;</span><span class="c-tag">&lt;/footer&gt;</span></code></pre>
+							<div class="notice-block notice-warning">
+								<p class="notice-title fr-icon-warning-line fr-icon--sm">Erreur fréquente</p>
+								<p>Une page visuellement lisible peut être totalement incompréhensible pour un lecteur d'écran si sa structure repose uniquement sur des <code>&lt;div&gt;</code> sans rôle explicite.</p>
+							</div>
+
+							<h3 id="interface-2" class="fr-h3 fr-mt-4w">4.2 Hiérarchie des titres</h3>
+							<ul class="fr-list">
+								<li>Un seul titre <code>&lt;h1&gt;</code> par page ;</li>
+								<li>Puis des <code>&lt;h2&gt;</code>, puis des <code>&lt;h3&gt;</code> si nécessaire ;</li>
+								<li>Ne jamais choisir un niveau de titre pour son apparence visuelle — uniquement pour son rôle structurel.</li>
+							</ul>
+							<div class="example-block">
+								<div class="example-header"><span class="ex-dot ex-dot-good" aria-hidden="true"></span>Structure correcte</div>
+								<div class="example-body" style="font-size:1rem;line-height:1.8">
+									h1 : Guide d'accessibilité numérique<br>
+									&nbsp;&nbsp;h2 : Le texte<br>
+									&nbsp;&nbsp;&nbsp;&nbsp;h3 : Choix de la police<br>
+									&nbsp;&nbsp;h2 : Multimédia<br>
+									&nbsp;&nbsp;&nbsp;&nbsp;h3 : Images et illustrations
+								</div>
+							</div>
+							<div class="example-block">
+								<div class="example-header"><span class="ex-dot ex-dot-bad" aria-hidden="true"></span>Structure incorrecte — sauts de niveaux</div>
+								<div class="example-body" style="font-size:1rem;line-height:1.8;color:var(--text-default-error)">
+									h1 : Guide d'accessibilité numérique<br>
+									&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;h4 : Le texte ← saut h1→h4<br>
+									&nbsp;&nbsp;h2 : Choix de la police ← ordre incohérent
+								</div>
+							</div>
+
+							<h3 id="interface-3" class="fr-h3 fr-mt-4w">4.3 Mise en forme des liens</h3>
+							<div class="example-block">
+								<div class="example-header"><span class="ex-dot ex-dot-bad" aria-hidden="true"></span>À éviter — libellés non descriptifs</div>
+								<div class="example-body">Pour plus d'informations <span class="example-link">cliquez ici</span>. Consultez notre guide en <span class="example-link">cliquant ici</span>.</div>
+							</div>
+							<div class="example-block">
+								<div class="example-header"><span class="ex-dot ex-dot-good" aria-hidden="true"></span>Recommandé — libellés explicites</div>
+								<div class="example-body">
+									<span class="example-link">Télécharger le guide d'accessibilité numérique (PDF, 2,4 Mo)</span><br>
+									<span class="example-link">Consulter la méthode RGAA sur le site de la DINUM</span>
+								</div>
+							</div>
+							<div class="notice-block notice-info">
+								<p class="notice-title fr-icon-info-line fr-icon--sm">Pourquoi c'est crucial</p>
+								<p>Les utilisateurs de lecteurs d'écran peuvent afficher uniquement la liste de tous les liens d'une page. Si tous sont intitulés « cliquez ici », ils deviennent totalement inutilisables.</p>
+							</div>
+
+							<h3 id="interface-4" class="fr-h3 fr-mt-4w">4.4 Navigation au clavier</h3>
+							<ul class="fr-list">
+								<li><kbd class="kbd">Tab</kbd> — naviguer vers l'élément focusable suivant ;</li>
+								<li><kbd class="kbd">Shift</kbd> + <kbd class="kbd">Tab</kbd> — revenir à l'élément précédent ;</li>
+								<li><kbd class="kbd">Entrée</kbd> — activer un lien ou un bouton ;</li>
+								<li><kbd class="kbd">Espace</kbd> — cocher/décocher, activer un bouton ;</li>
+								<li><kbd class="kbd"><span aria-hidden="true">↑</span><span class="fr-sr-only">Flèche haut</span></kbd> <kbd class="kbd"><span aria-hidden="true">↓</span><span class="fr-sr-only">Flèche bas</span></kbd> — naviguer dans un menu ou groupe de boutons radio ;</li>
+								<li><kbd class="kbd">Échap</kbd> — fermer une fenêtre modale ou un menu.</li>
+							</ul>
+							<div class="notice-block notice-success">
+								<p class="notice-title fr-icon-success-line fr-icon--sm">Test simple et efficace</p>
+								<p>Débranchez la souris et essayez d'accomplir toutes les tâches de la page au clavier uniquement. Chaque obstacle rencontré est un obstacle pour vos utilisateurs.</p>
+							</div>
+							<p>Problèmes fréquents à corriger : éléments interactifs ne recevant pas le focus, indicateur de focus supprimé (<code>outline:none</code> sans alternative), menus déroulants inutilisables au clavier, focus qui ne revient pas à l'élément déclencheur à la fermeture d'une modale.</p>
+
+							<h3 id="interface-5" class="fr-h3 fr-mt-4w">4.5 Formulaires</h3>
+							<ul class="fr-list">
+								<li>Chaque champ doit avoir un <strong>label associé</strong> via <code>for</code>/<code>id</code> ou <code>aria-label</code> ;</li>
+								<li>Les champs obligatoires doivent être indiqués textuellement ;</li>
+								<li>Les messages d'erreur doivent être explicites, visibles et accessibles aux lecteurs d'écran.</li>
+							</ul>
+							<div class="example-block">
+								<div class="example-header"><span class="ex-dot ex-dot-bad" aria-hidden="true"></span>Gestion d'erreur inaccessible</div>
+								<div class="example-body">Le champ « Email » devient encadré en rouge. Aucun texte d'erreur n'est affiché. → Inaccessible aux daltoniens et aux lecteurs d'écran.</div>
+							</div>
+							<div class="example-block">
+								<div class="example-header"><span class="ex-dot ex-dot-good" aria-hidden="true"></span>Gestion d'erreur accessible — composant DSFR</div>
+								<div class="example-body">
+									<div class="fr-input-group fr-input-group--error" style="max-width:320px">
+										<label class="fr-label" for="ex-email-dsfr">
+											Adresse email <span class="fr-hint-text">Obligatoire</span>
+										</label>
+										<input class="fr-input fr-input--error" type="email" id="ex-email-dsfr" autocomplete="email" value="invalide@" aria-describedby="ex-email-dsfr-error" aria-invalid="true">
+										<p id="ex-email-dsfr-error" class="fr-error-text">Ce champ doit contenir une adresse valide (ex. : nom@domaine.fr).</p>
+									</div>
+								</div>
+							</div>
+
+							<h3 id="interface-6" class="fr-h3 fr-mt-4w">4.6 Tableaux</h3>
+							<p>Un tableau doit être utilisé pour présenter des <strong>données structurées</strong>, jamais pour la mise en page visuelle.</p>
+							<pre class="code-block"><code><span class="c-tag">&lt;table&gt;</span>
+  <span class="c-tag">&lt;caption&gt;</span><span class="c-txt">Résultats par région — 2025</span><span class="c-tag">&lt;/caption&gt;</span>
+  <span class="c-tag">&lt;thead&gt;&lt;tr&gt;</span>
+    <span class="c-tag">&lt;th</span> <span class="c-attr">scope</span>=<span class="c-val">"col"</span><span class="c-tag">&gt;</span><span class="c-txt">Région</span><span class="c-tag">&lt;/th&gt;</span>
+    <span class="c-tag">&lt;th</span> <span class="c-attr">scope</span>=<span class="c-val">"col"</span><span class="c-tag">&gt;</span><span class="c-txt">Score</span><span class="c-tag">&lt;/th&gt;</span>
+  <span class="c-tag">&lt;/tr&gt;&lt;/thead&gt;</span>
+  <span class="c-tag">&lt;tbody&gt;&lt;tr&gt;</span>
+    <span class="c-tag">&lt;th</span> <span class="c-attr">scope</span>=<span class="c-val">"row"</span><span class="c-tag">&gt;</span><span class="c-txt">Île-de-France</span><span class="c-tag">&lt;/th&gt;</span>
+    <span class="c-tag">&lt;td&gt;</span><span class="c-txt">87 %</span><span class="c-tag">&lt;/td&gt;</span>
+  <span class="c-tag">&lt;/tr&gt;&lt;/tbody&gt;</span>
+<span class="c-tag">&lt;/table&gt;</span></code></pre>
+							<ul class="fr-list">
+								<li>Toujours utiliser <code>&lt;th scope="col"&gt;</code> pour les en-têtes de colonnes et <code>&lt;th scope="row"&gt;</code> pour les en-têtes de lignes ;</li>
+								<li>Ajouter un <code>&lt;caption&gt;</code> décrivant le contenu du tableau ;</li>
+								<li>Éviter les cellules fusionnées complexes ;</li>
+								<li>Ne jamais utiliser un tableau pour aligner des images ou du texte.</li>
+							</ul>
+
+							<h3 id="interface-7" class="fr-h3 fr-mt-4w">4.7 ARIA : quand et comment</h3>
+							<p>ARIA (<span lang="en">Accessible Rich Internet Applications</span>) est un ensemble d'attributs qui précisent le rôle, l'état et les propriétés d'un élément pour les technologies d'assistance. C'est un outil puissant, mais il ne change ni l'apparence ni le comportement : <code>role="button"</code> ne rend pas un <code>&lt;div&gt;</code> activable au clavier.</p>
+							<div class="notice-block notice-warning">
+								<p class="notice-title fr-icon-warning-line fr-icon--sm">Première règle d'ARIA</p>
+								<p>Si un élément HTML natif a déjà la sémantique et le comportement voulus, l'utiliser plutôt que d'ajouter ARIA. Un ARIA mal utilisé est pire que pas d'ARIA du tout.</p>
+							</div>
+							<div class="example-block">
+								<div class="example-header"><span class="ex-dot ex-dot-bad" aria-hidden="true"></span>À éviter — un div qui imite un bouton</div>
+								<div class="example-body"><code>&lt;div class="btn" role="button" onclick="envoyer()"&gt;Envoyer&lt;/div&gt;</code><br>Pas de focus clavier, pas d'activation avec <kbd class="kbd">Entrée</kbd> ou <kbd class="kbd">Espace</kbd> sans code supplémentaire.</div>
+							</div>
+							<div class="example-block">
+								<div class="example-header"><span class="ex-dot ex-dot-good" aria-hidden="true"></span>Recommandé — l'élément natif</div>
+								<div class="example-body"><code>&lt;button type="button" onclick="envoyer()"&gt;Envoyer&lt;/button&gt;</code><br>Focus, activation au clavier et rôle annoncé, sans rien ajouter.</div>
+							</div>
+							<p>ARIA reste utile pour ce que le HTML ne sait pas exprimer :</p>
+							<ul class="fr-list">
+								<li>nommer un élément sans texte visible : <code>aria-label</code> sur un bouton qui ne contient qu'une icône ;</li>
+								<li>relier un champ à son aide ou à son message d'erreur : <code>aria-describedby</code> ;</li>
+								<li>indiquer un état : <code>aria-expanded</code> sur le bouton d'un menu déroulant, <code>aria-current</code> sur la page en cours ;</li>
+								<li>masquer un élément décoratif aux lecteurs d'écran : <code>aria-hidden="true"</code>, jamais sur un élément qui peut recevoir le focus.</li>
+							</ul>
+
+							<h3 id="interface-8" class="fr-h3 fr-mt-4w">4.8 Gestion du focus</h3>
+							<p>Le focus clavier doit toujours être visible et rester là où l'usager l'attend. Les interfaces dynamiques le déplacent souvent sans le vouloir.</p>
+							<h4 class="h3-sub">A. Les fenêtres modales</h4>
+							<ul class="fr-list">
+								<li>placer le focus dans la modale à l'ouverture, et l'y garder tant qu'elle est ouverte ;</li>
+								<li>la fermer avec <kbd class="kbd">Échap</kbd> ;</li>
+								<li>rendre le focus à l'élément qui l'a ouverte, à la fermeture.</li>
+							</ul>
+							<p>Le composant Modale du DSFR gère ces comportements ; l'élément HTML <code>&lt;dialog&gt;</code>, ouvert avec <code>showModal()</code>, rend le reste de la page inactif.</p>
+							<h4 class="h3-sub">B. Les applications à page unique</h4>
+							<p>Quand le contenu change sans rechargement de la page, le lecteur d'écran n'est pas prévenu. À chaque changement de vue :</p>
+							<ul class="fr-list">
+								<li>mettre à jour le titre du document (<code>document.title</code>) ;</li>
+								<li>déplacer le focus sur le titre principal du nouveau contenu, rendu focalisable avec <code>tabindex="-1"</code>, ou annoncer le changement dans une région live (voir 4.10).</li>
+							</ul>
+							<pre class="code-block"><code><span class="c-cmt">// Après l'affichage d'une nouvelle vue</span>
+document.title = <span class="c-val">'Mes démarches — Mon service'</span>;
+<span class="c-tag">const</span> titre = document.querySelector(<span class="c-val">'main h1'</span>);
+titre.setAttribute(<span class="c-val">'tabindex'</span>, <span class="c-val">'-1'</span>);
+titre.focus();</code></pre>
+							<h4 class="h3-sub">C. L'indicateur de focus</h4>
+							<p>Ne jamais supprimer l'indicateur de focus sans le remplacer par un indicateur au moins aussi visible (RGAA 10.7). La pseudo-classe <code>:focus-visible</code> l'affiche au clavier sans gêner les clics à la souris.</p>
+							<pre class="code-block"><code><span class="c-cmt">/* À éviter */</span>
+<span class="c-tag">:focus</span> { <span class="c-attr">outline</span>: <span class="c-val">none</span>; }
+
+<span class="c-cmt">/* Recommandé */</span>
+<span class="c-tag">:focus-visible</span> { <span class="c-attr">outline</span>: <span class="c-val">2px solid currentColor</span>; <span class="c-attr">outline-offset</span>: <span class="c-val">2px</span>; }</code></pre>
+
+							<h3 id="interface-9" class="fr-h3 fr-mt-4w">4.9 Composants interactifs</h3>
+							<p>Onglets, accordéons, menus déroulants, fenêtres modales : ces composants ont des comportements attendus au clavier, décrits par le W3C dans le <a href="https://www.w3.org/WAI/ARIA/apg/patterns/" target="_blank" rel="noopener"><span lang="en">ARIA Authoring Practices Guide</span> <span class="fr-sr-only">(nouvel onglet)</span></a>.</p>
+							<div class="fr-table fr-mt-2w">
+								<table>
+									<caption>Comportement clavier attendu des composants courants</caption>
+									<thead>
+										<tr>
+											<th scope="col">Composant</th>
+											<th scope="col">Clavier attendu</th>
+										</tr>
+									</thead>
+									<tbody>
+										<tr><td>Accordéon</td><td><kbd class="kbd">Entrée</kbd> ou <kbd class="kbd">Espace</kbd> ouvre et ferme la section ; le bouton porte <code>aria-expanded</code></td></tr>
+										<tr><td>Onglets</td><td>Les flèches <kbd class="kbd">←</kbd> <kbd class="kbd">→</kbd> passent d'un onglet à l'autre ; <kbd class="kbd">Tab</kbd> entre dans le panneau</td></tr>
+										<tr><td>Menu déroulant</td><td><kbd class="kbd">Entrée</kbd> ou <kbd class="kbd">Espace</kbd> l'ouvre ; <kbd class="kbd">Échap</kbd> le ferme et rend le focus au bouton</td></tr>
+										<tr><td>Fenêtre modale</td><td><kbd class="kbd">Tab</kbd> reste dans la modale ; <kbd class="kbd">Échap</kbd> la ferme</td></tr>
+									</tbody>
+								</table>
+							</div>
+							<div class="notice-block notice-success">
+								<p class="notice-title fr-icon-success-line fr-icon--sm">Partir du DSFR</p>
+								<p>Le DSFR fournit ces composants (accordéon, onglets, modale, navigation…) avec leur comportement clavier et leurs attributs ARIA. Les utiliser tels quels évite de les réécrire, à condition de ne pas modifier leur structure.</p>
+							</div>
+
+							<h3 id="interface-10" class="fr-h3 fr-mt-4w">4.10 Messages dynamiques</h3>
+							<p>Un message qui apparaît sans rechargement — confirmation d'envoi, nombre de résultats, erreur — n'est pas annoncé par défaut. Une région live le fait lire par le lecteur d'écran (RGAA 7.5, messages de statut) :</p>
+							<ul class="fr-list">
+								<li><code>role="status"</code> (ou <code>aria-live="polite"</code>) pour une information, lue sans interrompre l'usager ;</li>
+								<li><code>role="alert"</code> pour une erreur urgente, lue immédiatement ;</li>
+								<li>la région doit exister dans la page avant qu'on y insère le message.</li>
+							</ul>
+							<pre class="code-block"><code><span class="c-cmt">&lt;!-- Présente dès le chargement, vide au départ --&gt;</span>
+<span class="c-tag">&lt;p</span> <span class="c-attr">id</span>=<span class="c-val">"resultats"</span> <span class="c-attr">role</span>=<span class="c-val">"status"</span><span class="c-tag">&gt;&lt;/p&gt;</span>
+
+<span class="c-cmt">// Plus tard, après la recherche</span>
+document.getElementById(<span class="c-val">'resultats'</span>).textContent = <span class="c-val">'12 résultats trouvés'</span>;</code></pre>
+
+							<h3 id="interface-11" class="fr-h3 fr-mt-4w">4.11 Taille des zones cliquables</h3>
+							<p>Les cibles trop petites ou trop proches gênent les personnes qui ont des difficultés motrices, et tout le monde sur écran tactile.</p>
+							<ul class="fr-list">
+								<li>au moins 24 × 24 px par cible, ou un espacement équivalent autour : c'est le minimum des WCAG 2.2 (critère 2.5.8, niveau AA), que le RGAA 5 doit intégrer ;</li>
+								<li>viser 44 × 44 px pour les actions principales (critère 2.5.5 des WCAG, niveau AAA) ;</li>
+								<li>agrandir la zone cliquable avec une marge intérieure plutôt que la taille de l'icône.</li>
+							</ul>
+
+							<h3 id="interface-12" class="fr-h3 fr-mt-4w">4.12 Synthèse</h3>
+							<ul class="checklist" aria-label="Synthèse : interface et navigation">
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Structure en éléments sémantiques (<code>header</code>, <code>nav</code>, <code>main</code>, <code>footer</code>), un seul <code>h1</code>, des titres sans saut de niveau.</li>
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Liens et boutons aux intitulés explicites : un bouton pour une action, un lien pour une navigation.</li>
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Tout est utilisable au clavier, avec un indicateur de focus toujours visible.</li>
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Chaque champ a une étiquette associée ; les erreurs sont signalées en texte.</li>
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Tableaux de données avec <code>caption</code> et en-têtes <code>th scope</code>.</li>
+								<li><span class="cl-icon" aria-hidden="true">✓</span>ARIA seulement quand le HTML natif ne suffit pas, et jamais <code>aria-hidden</code> sur un élément focalisable.</li>
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Focus géré dans les modales et à chaque changement de vue d'une application à page unique.</li>
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Composants interactifs du DSFR, ou comportement clavier conforme au guide du W3C.</li>
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Messages dynamiques annoncés avec <code>role="status"</code> ou <code>role="alert"</code>.</li>
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Zones cliquables d'au moins 24 × 24 px.</li>
+							</ul>
+						</section>
+
+						<!-- ═══════════════════════════════════
+								5. DOCUMENTS ET FICHIERS
+						═══════════════════════════════════ -->
+						<section class="content-section" id="documents" aria-labelledby="documents-title">
+							<p class="chapter-label">Chapitre 5</p>
+							<h2 id="documents-title" class="fr-h2">Documents et fichiers</h2>
+							<p>Les fichiers proposés en téléchargement ou générés par une application (PDF, exports, documents bureautiques) sont soumis aux mêmes exigences d'accessibilité que les pages web : le RGAA demande qu'ils soient accessibles ou qu'une version accessible équivalente soit proposée (critères 13.3 et 13.4). Côté développement, l'enjeu est double : bien signaler ces fichiers dans l'interface, et produire des fichiers accessibles quand c'est l'application qui les génère.</p>
+
+							<h3 id="documents-1" class="fr-h3 fr-mt-4w">5.1 Liens vers des fichiers</h3>
+							<ul class="fr-list">
+								<li>Indiquer dans l'intitulé du lien le <strong>format</strong> et le <strong>poids</strong> du fichier, ainsi que sa langue si elle diffère de celle de la page ;</li>
+								<li>Utiliser le composant <strong>lien de téléchargement</strong> du DSFR (<code>fr-link--download</code>), qui affiche ces informations sous l'intitulé tout en les incluant dans le nom du lien ;</li>
+								<li>Si le document n'est pas accessible, proposer à côté une <strong>version accessible</strong> contenant la même information, de préférence en HTML.</li>
+							</ul>
+							<pre class="code-block"><code><span class="c-tag">&lt;a</span> <span class="c-attr">class</span>=<span class="c-val">"fr-link fr-link--download"</span> <span class="c-attr">href</span>=<span class="c-val">"/documents/rapport-2025.pdf"</span> <span class="c-attr">download</span><span class="c-tag">&gt;</span>
+  <span class="c-txt">Télécharger le rapport d'activité 2025</span>
+  <span class="c-tag">&lt;span</span> <span class="c-attr">class</span>=<span class="c-val">"fr-link__detail"</span><span class="c-tag">&gt;</span><span class="c-txt">PDF – 1,2 Mo</span><span class="c-tag">&lt;/span&gt;</span>
+<span class="c-tag">&lt;/a&gt;</span></code></pre>
+							<div class="example-block">
+								<div class="example-header"><span class="ex-dot ex-dot-bad" aria-hidden="true"></span>À éviter — format et poids absents</div>
+								<div class="example-body"><span class="example-link">Rapport d'activité</span> · <span class="example-link">Télécharger</span></div>
+							</div>
+							<div class="example-block">
+								<div class="example-header"><span class="ex-dot ex-dot-good" aria-hidden="true"></span>Recommandé — l'utilisateur sait ce qu'il va ouvrir</div>
+								<div class="example-body"><span class="example-link">Télécharger le rapport d'activité 2025 (PDF, 1,2 Mo)</span></div>
+							</div>
+
+							<h3 id="documents-2" class="fr-h3 fr-mt-4w">5.2 Générer des PDF accessibles</h3>
+							<p>Quand l'application produit des PDF (attestations, récapitulatifs, factures…), le plus fiable est de partir d'une <strong>page HTML accessible</strong> et de la convertir avec un moteur qui produit un <strong>PDF balisé</strong> : la structure (titres, listes, tableaux, textes alternatifs, ordre de lecture) est alors transmise au document.</p>
+							<ul class="fr-list">
+								<li>Renseigner <code>&lt;html lang="fr"&gt;</code> et un <code>&lt;title&gt;</code> explicite : un PDF accessible doit déclarer sa langue et son titre, et les moteurs de conversion les reprennent de la page ;</li>
+								<li>Activer le balisage : option <code>tagged</code> de <code>page.pdf()</code> dans Playwright (désactivée par défaut, disponible depuis la version 1.42) ou Puppeteer (activée par défaut), variante <code>--pdf-variant pdf/ua-1</code> dans WeasyPrint ;</li>
+								<li>Générer les <strong>signets</strong> à partir des titres (option <code>outline</code>) pour faciliter la navigation dans les documents longs ;</li>
+								<li>Contrôler le résultat avec <a href="https://pac.pdf-accessibility.org/" target="_blank" rel="noopener noreferrer" class="fr-link">PAC <span class="fr-sr-only">(nouvel onglet)</span></a> (vérificateur gratuit pour Windows) et <a href="https://verapdf.org/" target="_blank" rel="noopener noreferrer" class="fr-link">veraPDF <span class="fr-sr-only">(nouvel onglet)</span></a>, qui valide la conformité PDF/UA en ligne de commande et s'intègre dans une chaîne CI.</li>
+							</ul>
+							<pre class="code-block"><code><span class="c-cmt">// Playwright 1.42+ (Chromium)</span>
+<span class="c-tag">await</span> page.pdf({
+  <span class="c-attr">path</span>: <span class="c-val">'attestation.pdf'</span>,
+  <span class="c-attr">format</span>: <span class="c-val">'A4'</span>,
+  <span class="c-attr">tagged</span>: <span class="c-tag">true</span>,   <span class="c-cmt">// PDF balisé, lisible par les lecteurs d'écran</span>
+  <span class="c-attr">outline</span>: <span class="c-tag">true</span>,  <span class="c-cmt">// signets générés à partir des titres</span>
+});</code></pre>
+							<div class="notice-block notice-warning">
+								<p class="notice-title fr-icon-warning-line fr-icon--sm">À éviter : les PDF « capturés »</p>
+								<p>Les solutions qui convertissent la page en image avant de l'insérer dans un PDF (capture <code>html2canvas</code> insérée avec <code>jsPDF.addImage()</code>, par exemple) produisent un PDF image : le texte n'y est ni lisible par un lecteur d'écran, ni sélectionnable, ni agrandissable sans perte.</p>
+							</div>
+
+							<h3 id="documents-3" class="fr-h3 fr-mt-4w">5.3 Exports de données (CSV, tableurs)</h3>
+							<p>Un export est souvent la seule façon de retravailler des données hors de l'application. Il doit rester exploitable avec un lecteur d'écran ou une plage braille, qui le parcourent cellule par cellule.</p>
+							<ul class="fr-list">
+								<li>Une seule ligne d'en-têtes, en première ligne, avec des intitulés explicites (« Date de dépôt » plutôt que « dt_dep ») ;</li>
+								<li>Pas de lignes de titre, de cellules fusionnées ni de lignes vides servant à la mise en page ;</li>
+								<li>Aucune information portée uniquement par la couleur ou la mise en forme d'une cellule : ajouter plutôt une colonne « Statut » ;</li>
+								<li>Dans un classeur, nommer chaque onglet de façon explicite et supprimer les feuilles vides ;</li>
+								<li>Encoder les CSV en UTF-8 pour conserver les accents (avec BOM si le fichier est destiné à Excel).</li>
+							</ul>
+
+							<h3 id="documents-4" class="fr-h3 fr-mt-4w">5.4 Formats de documents et accessibilité</h3>
+							<div class="fr-table fr-mt-2w">
+								<table>
+									<caption>Niveau d'accessibilité selon le format de fichier</caption>
+									<thead>
+										<tr>
+											<th scope="col">Format</th>
+											<th scope="col">Niveau d'accessibilité</th>
+											<th scope="col">Conditions</th>
+										</tr>
+									</thead>
+									<tbody>
+										<tr><td><strong>HTML</strong></td><td><span class="fr-badge fr-badge--success">Excellent</span></td><td>Si balises sémantiques correctement utilisées</td></tr>
+										<tr><td><strong>DOCX / ODT</strong></td><td><span class="fr-badge fr-badge--success">Bon</span></td><td>Si styles natifs utilisés (titres, listes…)</td></tr>
+										<tr><td><strong>CSV</strong></td><td><span class="fr-badge fr-badge--success">Bon</span></td><td>Si une seule ligne d'en-têtes explicites, sans mise en forme porteuse de sens</td></tr>
+										<tr><td><strong>PDF balisé (PDF/UA)</strong></td><td><span class="fr-badge fr-badge--warning">Variable</span></td><td>Nécessite balises, titres, ordre de lecture, alternatives. À contrôler avec PAC ou veraPDF.</td></tr>
+										<tr><td><strong>PDF image (scan, capture)</strong></td><td><span class="fr-badge fr-badge--error">Inaccessible</span></td><td>Aucun texte sélectionnable — un lecteur d'écran ne peut rien lire</td></tr>
+										<tr><td><strong>JPEG/PNG avec texte</strong></td><td><span class="fr-badge fr-badge--error">Inaccessible</span></td><td>Texte non extractible — à éviter pour tout contenu informatif</td></tr>
+									</tbody>
+								</table>
+							</div>
+							<div class="notice-block notice-info">
+								<p class="notice-title fr-icon-info-line fr-icon--sm">Préférer le HTML</p>
+								<p>Une page web bien structurée est plus accessible, plus légère et plus simple à maintenir qu'un PDF. Ne générer un PDF que s'il répond à un vrai besoin : document à conserver, à imprimer ou à signer.</p>
+							</div>
+
+							<h3 id="documents-5" class="fr-h3 fr-mt-4w">5.5 Synthèse</h3>
+							<ul class="checklist" aria-label="Synthèse : documents et fichiers">
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Indiquer le format, le poids et, si besoin, la langue d'un fichier dans l'intitulé du lien.</li>
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Préférer le HTML ; générer les PDF à partir d'un HTML accessible, sous forme de PDF balisé.</li>
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Contrôler les PDF avec PAC ou veraPDF ; ne jamais produire de PDF image.</li>
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Exports : une seule ligne d'en-têtes explicites, aucune information portée par la mise en forme, encodage UTF-8.</li>
+							</ul>
+						</section>
+
+						<!-- ═══════════════════════════════════
+								6. LES PIÈGES CLASSIQUES
+						═══════════════════════════════════ -->
+						<section class="content-section" id="pieges" aria-labelledby="pieges-title">
+							<p class="chapter-label">Chapitre 6</p>
+							<h2 id="pieges-title" class="fr-h2">Les pièges classiques</h2>
+							<div class="pieges-list">
+								<div class="piege">
+									<p class="piege__title">« Le DSFR garantit l'accessibilité. »</p>
+									<p>Les composants du DSFR sont conçus pour être accessibles, mais leur assemblage, le contenu qui les remplit, les intitulés et toute modification de leur structure restent de votre responsabilité. Un service construit avec le DSFR peut être non conforme.</p>
+								</div>
+								<div class="piege">
+									<p class="piege__title">« Lighthouse affiche 100, donc c'est accessible. »</p>
+									<p>Les outils automatiques ne vérifient qu'une petite partie des critères (voir 1.1). Un score parfait signifie seulement qu'aucune erreur détectable automatiquement n'a été trouvée.</p>
+								</div>
+								<div class="piege">
+									<p class="piege__title">« J'ajoute ARIA pour être sûr. »</p>
+									<p>Un ARIA mal utilisé crée des erreurs que le HTML natif n'aurait pas faites : rôle contradictoire, état jamais mis à jour, contenu masqué aux lecteurs d'écran. D'abord le HTML natif (voir 4.7).</p>
+								</div>
+								<div class="piege">
+									<p class="piege__title">« Un div cliquable fera l'affaire. »</p>
+									<p>Sans élément <code>&lt;button&gt;</code> ou <code>&lt;a&gt;</code>, pas de focus clavier, pas d'activation avec <kbd class="kbd">Entrée</kbd> ou <kbd class="kbd">Espace</kbd>, pas de rôle annoncé. Tout recréer à la main est long et fragile.</p>
+								</div>
+								<div class="piege">
+									<p class="piege__title">« outline: none, on verra plus tard. »</p>
+									<p>Sans indicateur de focus, la navigation au clavier devient impossible (RGAA 10.7). On le remplace, on ne le supprime jamais (voir 4.8).</p>
+								</div>
+								<div class="piege">
+									<p class="piege__title">« Le placeholder sert d'étiquette. »</p>
+									<p>Il disparaît dès la saisie, son contraste est souvent insuffisant et il n'est pas toujours restitué. Chaque champ a besoin d'une vraie étiquette (voir 4.5).</p>
+								</div>
+								<div class="piege">
+									<p class="piege__title">« Un widget d'accessibilité corrigera le reste. »</p>
+									<p>Les surcouches qui promettent l'accessibilité en un clic ne corrigent pas le code et peuvent gêner les lecteurs d'écran. Elles ne remplacent ni un audit ni des corrections.</p>
+								</div>
+								<div class="piege">
+									<p class="piege__title">« On testera l'accessibilité à la fin. »</p>
+									<p>Corriger après développement coûte bien plus cher qu'intégrer les règles dès la première ligne de code, et certaines corrections imposent de revoir des composants entiers.</p>
+								</div>
+							</div>
+						</section>
+
+						<!-- ═══════════════════════════════════
+								7. RESSOURCES ET CONTACTS
+						═══════════════════════════════════ -->
+						<section class="content-section" id="ressources" aria-labelledby="ressources-title">
+							<p class="chapter-label">Chapitre 7</p>
+							<h2 id="ressources-title" class="fr-h2">Ressources et contacts</h2>
+
+							<h3 id="ressources-1" class="fr-h3 fr-mt-4w">7.1 Références officielles</h3>
+							<ul class="fr-list">
+								<li><strong>RGAA 4.1.2 — Critères et tests :</strong> <a href="https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/" target="_blank" rel="noopener noreferrer" class="fr-link">accessibilite.numerique.gouv.fr <span class="fr-sr-only">(nouvel onglet)</span></a></li>
+								<li><strong>WCAG 2.1 (W3C) :</strong> <a href="https://www.w3.org/TR/WCAG21/" target="_blank" rel="noopener noreferrer" class="fr-link">w3.org/TR/WCAG21 <span class="fr-sr-only">(nouvel onglet)</span></a></li>
+								<li><strong>Déclaration d'accessibilité :</strong> <a href="https://accessibilite.numerique.gouv.fr/obligations/declaration-accessibilite/" target="_blank" rel="noopener noreferrer" class="fr-link">contenu attendu <span class="fr-sr-only">(nouvel onglet)</span></a> et <a href="https://accessibilite.numerique.gouv.fr/ressources/modele-de-declaration/" target="_blank" rel="noopener noreferrer" class="fr-link">exemple de déclaration <span class="fr-sr-only">(nouvel onglet)</span></a></li>
+								<li><strong>Design System de l'État (DSFR) :</strong> <a href="https://www.systeme-de-design.gouv.fr/" target="_blank" rel="noopener noreferrer" class="fr-link">systeme-de-design.gouv.fr <span class="fr-sr-only">(nouvel onglet)</span></a></li>
+								<li><strong>ARIA Authoring Practices Guide (W3C) :</strong> <a href="https://www.w3.org/WAI/ARIA/apg/" target="_blank" rel="noopener" class="fr-link">w3.org/WAI/ARIA/apg <span class="fr-sr-only">(nouvel onglet)</span></a></li>
+							</ul>
+
+							<h3 id="ressources-2" class="fr-h3 fr-mt-4w">7.2 Outils de test</h3>
+							<ul class="fr-list">
+								<li><a href="https://www.tanaguru.com/" target="_blank" rel="noopener noreferrer" class="fr-link">Tanaguru <span class="fr-sr-only">(nouvel onglet)</span></a> — Audit automatisé RGAA</li>
+								<li><a href="https://wave.webaim.org/" target="_blank" rel="noopener noreferrer" class="fr-link">Wave (WebAIM) <span class="fr-sr-only">(nouvel onglet)</span></a> — Extension navigateur</li>
+								<li><a href="https://developer.chrome.com/docs/lighthouse/" target="_blank" rel="noopener noreferrer" class="fr-link">Lighthouse <span class="fr-sr-only">(nouvel onglet)</span></a> — Intégré à Chrome DevTools</li>
+								<li><a href="https://ara.numerique.gouv.fr/" target="_blank" rel="noopener noreferrer" class="fr-link">Ara <span class="fr-sr-only">(nouvel onglet)</span></a> — Outil d'audit RGAA manuel (DINUM)</li>
+								<li><a href="https://www.nvaccess.org/" target="_blank" rel="noopener noreferrer" class="fr-link">NVDA <span class="fr-sr-only">(nouvel onglet)</span></a> — Lecteur d'écran gratuit (Windows)</li>
+								<li><a href="https://www.tpgi.com/color-contrast-checker/" target="_blank" rel="noopener noreferrer" class="fr-link">Colour Contrast Analyser <span class="fr-sr-only">(nouvel onglet)</span></a> — Vérification des contrastes</li>
+								<li><a href="https://pac.pdf-accessibility.org/" target="_blank" rel="noopener noreferrer" class="fr-link">PAC <span class="fr-sr-only">(nouvel onglet)</span></a> — Vérification de l'accessibilité des PDF (Windows)</li>
+								<li><a href="https://verapdf.org/" target="_blank" rel="noopener noreferrer" class="fr-link">veraPDF <span class="fr-sr-only">(nouvel onglet)</span></a> — Validation PDF/UA, intégrable en CI</li>
+								<li><a href="https://pa11y.org/" target="_blank" rel="noopener" class="fr-link">pa11y <span class="fr-sr-only">(nouvel onglet)</span></a> — Tests automatiques en ligne de commande, intégrables en CI</li>
+								<li><a href="https://github.com/dequelabs/axe-core" target="_blank" rel="noopener" class="fr-link">axe-core <span class="fr-sr-only">(nouvel onglet)</span></a> — Moteur de tests automatiques, utilisable avec Playwright</li>
+							</ul>
+
+							<h3 id="ressources-3" class="fr-h3 fr-mt-4w">7.3 Formations et accompagnement</h3>
+							<ul class="fr-list">
+								<li><a href="https://accessibilite.numerique.gouv.fr/" target="_blank" rel="noopener noreferrer" class="fr-link">Accompagnement DINUM <span class="fr-sr-only">(nouvel onglet)</span></a> — ressources, formations, accompagnement pour les équipes de l'État</li>
+								<li><strong>MOOC Accessibilité numérique</strong> (AccessiPro) — formation gratuite en ligne</li>
+								<li><strong>Référents accessibilité</strong> — chaque ministère dispose d'un référent RGAA identifié</li>
+							</ul>
+
+							<h3 id="ressources-4" class="fr-h3 fr-mt-4w">7.4 Contacts</h3>
+							<p>Pour une question sur un projet en cours — test à mener, correction à prioriser, composant à valider —, les interlocuteurs du ministère (communauté des référents accessibilité, référents de proximité) sont présentés dans le <a href="../chefs-de-projet/#ressources-3">guide chefs de projet (6.3)</a>.</p>
+
+							<div class="notice-block notice-info">
+								<p class="notice-title fr-icon-info-line fr-icon--sm">Référence centrale RGAA</p>
+								<p>Pour consulter l'intégralité des critères et tests du RGAA :</p>
+								<a href="https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/" target="_blank" rel="noopener noreferrer" class="fr-btn fr-btn--secondary">
+									Accéder aux critères RGAA 4.1.2 <span class="fr-sr-only">(nouvel onglet)</span>
+								</a>
+							</div>
+						</section>
+
+						<!-- ═══════════════════════════════════
+								GLOSSAIRE
+						═══════════════════════════════════ -->
+						<section class="content-section" id="glossaire" aria-labelledby="glossaire-title">
+							<p class="chapter-label">Glossaire</p>
+							<h2 id="glossaire-title" class="fr-h2">Termes clés</h2>
+							<dl class="glossary">
+								<dt>Arbre d'accessibilité</dt>
+								<dd>Représentation de la page que le navigateur construit à partir du code et transmet aux technologies d'assistance : rôle, nom et état de chaque élément.</dd>
+								<dt>ARIA</dt>
+								<dd>Ensemble d'attributs (<code>role</code>, <code>aria-*</code>) défini par le W3C pour décrire aux technologies d'assistance le rôle, l'état et les propriétés d'un élément, quand le HTML natif ne suffit pas.</dd>
+								<dt>Focus</dt>
+								<dd>Élément actuellement actif lors d'une navigation au clavier ; l'indicateur de focus le rend visible.</dd>
+								<dt>Lecteur d'écran</dt>
+								<dd>Logiciel qui restitue le contenu de l'écran par synthèse vocale ou en braille (NVDA, JAWS, VoiceOver, TalkBack) ; il parcourt la page en suivant son code, pas sa présentation.</dd>
+								<dt>Nom accessible</dt>
+								<dd>Texte par lequel une technologie d'assistance désigne un élément : contenu d'un lien ou d'un bouton, étiquette d'un champ, <code>aria-label</code>…</dd>
+								<dt>Région (<span lang="en">landmark</span>)</dt>
+								<dd>Zone principale de la page — en-tête, navigation, contenu principal, pied de page — signalée par un élément HTML ou un rôle ARIA ; les lecteurs d'écran permettent de passer de l'une à l'autre.</dd>
+								<dt>Région live</dt>
+								<dd>Zone dont les changements sont annoncés automatiquement par les lecteurs d'écran (<code>role="status"</code>, <code>role="alert"</code>, <code>aria-live</code>).</dd>
+								<dt>RGAA</dt>
+								<dd>Référentiel général d'amélioration de l'accessibilité : méthode officielle de vérification de l'accessibilité en France, avec 106 critères en 13 thématiques dans sa version 4.1.2 (voir <a href="#introduction-4">La référence : le RGAA</a>).</dd>
+								<dt>Sémantique</dt>
+								<dd>Signification d'un élément HTML (titre, liste, bouton, lien…), indépendante de son apparence ; c'est elle qu'utilisent les technologies d'assistance.</dd>
+								<dt>Technologie d'assistance</dt>
+								<dd>Logiciel ou matériel qui aide une personne handicapée à utiliser un ordinateur : lecteur d'écran, plage braille, logiciel d'agrandissement, commande vocale, contacteur.</dd>
+								<dt>WCAG</dt>
+								<dd>Règles internationales d'accessibilité publiées par le W3C, base de la norme européenne EN 301 549 et donc du RGAA ; le RGAA 4.1.2 s'appuie sur la version 2.1, le RGAA 5 doit intégrer la version 2.2.</dd>
+							</dl>
+						</section>
+
+						<!-- ═══════════════════════════════════
+								POUR ALLER PLUS LOIN
+						═══════════════════════════════════ -->
+						<section class="content-section" id="aller-plus-loin" aria-labelledby="aller-plus-loin-title">
+							<p class="chapter-label">Pour aller plus loin</p>
+							<h2 id="aller-plus-loin-title" class="fr-h2">Mieux comprendre le contexte de l'accessibilité numérique</h2>
+							<p>Ce guide contient ce qu'il faut savoir pour agir. Pour comprendre d'où viennent ces règles, une page complémentaire approfondit l'aspect théorique :</p>
+							<ul class="fr-list">
+								<li><a href="../contexte/#handicap">penser le handicap</a> : du modèle médical au modèle social, la définition de la loi de 2005, la Convention des Nations unies ;</li>
+								<li><a href="../contexte/#numerique">comprendre l'accessibilité numérique</a> : conception universelle, besoins des usagers, technologies d'assistance ;</li>
+								<li><a href="../contexte/#cadre">le cadre légal</a> : l'histoire des textes, les organismes concernés, le contrôle, les contenus exemptés ;</li>
+								<li><a href="../contexte/#normes">d'où viennent les règles</a> : du W3C aux WCAG, à la norme européenne EN 301 549 et au RGAA ;</li>
+								<li><a href="../contexte/#rgaa">le RGAA en détail</a> : mesure de la conformité, déclaration, schéma pluriannuel, RGAA 5 ;</li>
+								<li><a href="../contexte/#rediger">rédiger un contenu accessible</a> : documents bureautiques, langage clair, FALC, réunions.</li>
+							</ul>
+							<p><a class="fr-btn fr-btn--secondary" href="../contexte/">Lire « Mieux comprendre le contexte de l'accessibilité numérique »</a></p>
+						</section>
+					</div>
+
+				</div>
+			</div>
+		</main>
+
+		<!-- ══ PIED DE PAGE ══ -->
+		<footer role="contentinfo" class="fr-footer fr-mt-6w">
+			<div class="fr-container">
+				<div class="fr-footer__body">
+					<div class="fr-footer__brand fr-enlarge-link">
+						<p class="fr-logo" title="Ministère de l'Intérieur">Ministère<br>de l'Intérieur</p>
+					</div>
+					<div class="fr-footer__content">
+						<p class="fr-footer__content-desc">
+							Guide accessibilité numérique — version développeurs. Mise à jour : novembre 2026.<br>
+							Référentiel applicable : <a class="fr-footer__content-link" href="https://accessibilite.numerique.gouv.fr/" target="_blank" rel="noopener">RGAA 4.1.2 <span class="fr-sr-only">(nouvel onglet)</span></a>, en application de l'article 47 de la loi n° 2005-102 du 11 février 2005 et du décret n° 2019-768 du 24 juillet 2019.
+						</p>
+						<ul class="fr-footer__content-list">
+							<li class="fr-footer__content-item">
+								<a class="fr-footer__content-link" href="https://ara.numerique.gouv.fr" target="_blank" rel="noopener">ARA <span class="fr-sr-only">(nouvel onglet)</span></a>
+							</li>
+							<li class="fr-footer__content-item">
+								<a class="fr-footer__content-link" href="https://www.systeme-de-design.gouv.fr" target="_blank" rel="noopener">DSFR <span class="fr-sr-only">(nouvel onglet)</span></a>
+							</li>
+							<li class="fr-footer__content-item">
+								<a class="fr-footer__content-link" href="https://a11y-guidelines.orange.com/fr/" target="_blank" rel="noopener">a11y-guidelines Orange <span class="fr-sr-only">(nouvel onglet)</span></a>
+							</li>
+						</ul>
+					</div>
+				</div>
+				<div class="fr-footer__bottom">
+					<ul class="fr-footer__bottom-list">
+						<li class="fr-footer__bottom-item">
+							<a class="fr-footer__bottom-link" href="../accessibilite/">Accessibilité : non conforme</a>
+						</li>
+					</ul>
+				</div>
+			</div>
+		</footer>
+
+		<!-- DSFR JS -->
+		<script type="module" src="https://unpkg.com/@gouvfr/dsfr@1.12.1/dist/dsfr.module.min.js" integrity="sha384-u2jmVYmkh3dbE4Xycyj4ITYM3lpXGlyP4pGN8ixf2b7QOK8d+68seKnMXZzAp7f7" crossorigin="anonymous"></script>
+		<script nomodule defer src="https://unpkg.com/@gouvfr/dsfr@1.12.1/dist/dsfr.nomodule.min.js" integrity="sha384-9FnFmGjOeQAjdOxiJApu4F/nowV4J07MyZRnXe264TEAr5jq8bJZDxbfFGg1QnOr" crossorigin="anonymous"></script>
+
+		<script src="../theme.js"></script>
+		<script>
+			(function () {
+				'use strict';
+
+				/* Met en évidence dans le sommaire la section en cours de lecture
+				   (aria-current, que le DSFR stylise sur les liens et les boutons)
+				   et n'ouvre que le chapitre correspondant via l'API collapse du DSFR.
+				   La section courante est le dernier titre passé sous le haut de la
+				   fenêtre : un IntersectionObserver retenait le dernier titre visible,
+				   donc la section suivante après un saut d'ancre. */
+				var OFFSET = 120;
+
+				var links = Array.prototype.slice.call(document.querySelectorAll('.fr-sidemenu__link[href^="#"]'));
+				var groups = Array.prototype.slice.call(document.querySelectorAll('.fr-sidemenu__list .fr-sidemenu__btn'));
+				var targets = links.map(function (link) {
+					return { link: link, el: document.getElementById(link.getAttribute('href').slice(1)) };
+				}).filter(function (t) { return t.el; });
+
+				var MAX_RETRIES = 10;
+
+				var currentLink = null;
+				var retries = 0;
+				var ticking = false;
+
+				function setCurrent(el, isCurrent) {
+					if (isCurrent) el.setAttribute('aria-current', 'true');
+					else el.removeAttribute('aria-current');
+				}
+
+				/* Renvoie true quand les chapitres ouverts correspondent déjà à la
+				   section courante. Sinon, demande l'ouverture/fermeture au DSFR, qui
+				   ignore ces appels tant qu'il n'a pas fini de démarrer : l'appelant
+				   revérifie donc un peu plus tard. */
+				function syncGroups(link) {
+					var synced = true;
+					groups.forEach(function (btn) {
+						var group = document.getElementById(btn.getAttribute('aria-controls'));
+						var isCurrent = !!group && group.contains(link);
+						var isExpanded = btn.getAttribute('aria-expanded') === 'true';
+						setCurrent(btn, isCurrent);
+						if (!group || isCurrent === isExpanded) return;
+						synced = false;
+						try {
+							if (isCurrent) window.dsfr(group).collapse.disclose();
+							else window.dsfr(group).collapse.conceal();
+						} catch (e) { /* DSFR pas encore chargé */ }
+					});
+					return synced;
+				}
+
+				function update() {
+					ticking = false;
+					var link = null;
+					targets.forEach(function (t) {
+						if (t.el.getBoundingClientRect().top <= OFFSET) link = t.link;
+					});
+					var root = document.documentElement;
+					if (targets.length && window.innerHeight + window.scrollY >= root.scrollHeight - 2) {
+						link = targets[targets.length - 1].link;
+					}
+					if (link !== currentLink) {
+						currentLink = link;
+						retries = MAX_RETRIES;
+						links.forEach(function (l) { setCurrent(l, l === link); });
+						if (!link) groups.forEach(function (btn) { setCurrent(btn, false); });
+					}
+					if (retries > 0 && link) {
+						retries = syncGroups(link) ? 0 : retries - 1;
+						if (retries > 0) window.setTimeout(requestUpdate, 200);
+					}
+				}
+
+				function requestUpdate() {
+					if (ticking) return;
+					ticking = true;
+					window.requestAnimationFrame(update);
+				}
+
+				window.addEventListener('scroll', requestUpdate, { passive: true });
+				window.addEventListener('resize', requestUpdate);
+				window.addEventListener('load', requestUpdate);
+			})();
+
+			(function () {
+				'use strict';
+
+				/* Sur petit écran, le DSFR fait défiler horizontalement les tableaux
+				   trop larges. Une zone qui défile doit pouvoir recevoir le focus pour
+				   être parcourue au clavier : on rend le tableau focalisable (son nom
+				   accessible vient de <caption>) uniquement quand il déborde. */
+				var tables = Array.prototype.slice.call(document.querySelectorAll('.guide-content .fr-table table'));
+
+				function updateTables() {
+					tables.forEach(function (table) {
+						if (table.scrollWidth > table.clientWidth + 1) table.setAttribute('tabindex', '0');
+						else table.removeAttribute('tabindex');
+					});
+				}
+
+				window.addEventListener('resize', updateTables);
+				window.addEventListener('load', updateTables);
+			})();
+		</script>
+	</body>
+</html>

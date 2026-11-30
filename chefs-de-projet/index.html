@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<!--
+	Guide accessibilité numérique — version chefs de projet et référents.
+	Adapté du guide de dnum-mi/a11y-toolkit (https://github.com/dnum-mi/a11y-toolkit,
+	commit d76265d), auteurs : Henri Gauffriau, mogador26.
+	Licence : GNU GPL v2 (voir ../LICENCE-GPL-2.0.txt).
+	Modifié en octobre et novembre 2026 pour leo-a11y-mi : voir l'historique Git du dépôt.
+-->
+<html lang="fr" data-fr-scheme="system">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+		<title>Guide accessibilité numérique — Chefs de projet · Ministère de l'Intérieur</title>
+
+		<!-- DSFR -->
+		<link rel="stylesheet" href="https://unpkg.com/@gouvfr/dsfr@1.12.1/dist/dsfr.min.css" integrity="sha384-4XIE+JpMlV67X0ShTIo8c4eE1R9JSQAbDf/nkFfa7XgUY+Tp1qXhq8QKhGv2cYcW" crossorigin="anonymous">
+		<link rel="stylesheet" href="https://unpkg.com/@gouvfr/dsfr@1.12.1/dist/utility/icons/icons.min.css" integrity="sha384-9XiAQTV9X3oegGjiifYadK7WYTRNklIky/o92k7VGo8d3zL+cG7P24qxjWzCwDMz" crossorigin="anonymous">
+		<link rel="stylesheet" href="../commun.css">
+		<link rel="stylesheet" href="../guide.css">
+	</head>
+	<body>
+
+		<!-- ══ LIEN D'ÉVITEMENT ══ -->
+		<div class="fr-skiplinks">
+			<nav class="fr-container" role="navigation" aria-label="Accès rapide">
+				<ul class="fr-skiplinks__list">
+					<li><a class="fr-link" href="#main">Contenu</a></li>
+					<li><a class="fr-link" href="#sommaire">Sommaire</a></li>
+				</ul>
+			</nav>
+		</div>
+
+		<!-- ══ EN-TÊTE ══ -->
+		<header role="banner" class="fr-header">
+			<div class="fr-header__body">
+				<div class="fr-container">
+					<div class="fr-header__body-row">
+						<div class="fr-header__brand fr-enlarge-link">
+							<div class="fr-header__brand-top">
+								<div class="fr-header__logo">
+									<p class="fr-logo">Ministère<br>de l'Intérieur</p>
+								</div>
+								<div class="fr-header__navbar">
+									<button data-fr-opened="false" aria-controls="fr-header-menu-modal" id="fr-header-menu-btn" title="Menu" class="fr-btn--menu fr-btn">Menu</button>
+								</div>
+							</div>
+							<div class="fr-header__service">
+								<p class="fr-header__service-title">Guide accessibilité numérique</p>
+								<p class="fr-header__service-tagline">Version chefs de projet et référents</p>
+							</div>
+						</div>
+						<div class="fr-header__tools">
+							<div class="fr-header__tools-links">
+								<ul class="fr-btns-group">
+									<li>
+										<button type="button" class="fr-btn fr-btn--tertiary-no-outline fr-icon-printer-line fr-btn--icon-left js-print-btn">
+											Imprimer / PDF
+										</button>
+									</li>
+									<li>
+										<button class="fr-btn fr-btn--tertiary-no-outline fr-icon-moon-line fr-btn--icon-left js-theme-btn" aria-label="Activer le mode sombre">
+											Mode sombre
+										</button>
+									</li>
+								</ul>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="fr-header__menu fr-modal" id="fr-header-menu-modal" aria-labelledby="fr-header-menu-btn">
+				<div class="fr-container">
+					<button aria-controls="fr-header-menu-modal" id="fr-header-menu-close-btn" title="Fermer" class="fr-btn--close fr-btn">Fermer</button>
+					<div class="fr-header__menu-links"></div>
+				</div>
+			</div>
+		</header>
+
+		<!-- ══ CONTENU PRINCIPAL ══ -->
+		<main id="main" role="main" tabindex="-1">
+			<div class="fr-container fr-pb-8w">
+				<!-- Fil d'Ariane : retour vers l'accueil du site (2e système de navigation, RGAA 12.1) -->
+				<nav role="navigation" class="fr-breadcrumb" aria-label="vous êtes ici :">
+					<button class="fr-breadcrumb__button" aria-expanded="false" aria-controls="fil-ariane">Voir le fil d'Ariane</button>
+					<div class="fr-collapse" id="fil-ariane">
+						<ol class="fr-breadcrumb__list">
+							<li><a class="fr-breadcrumb__link" href="../">Accueil</a></li>
+							<li><a class="fr-breadcrumb__link" aria-current="page">Guide chefs de projet</a></li>
+						</ol>
+					</div>
+				</nav>
+
+				<div class="fr-grid-row fr-grid-row--gutters">
+
+					<div class="fr-col-12 fr-col-md-4 fr-col-lg-3 no-print">
+						<nav class="fr-sidemenu fr-sidemenu--sticky-full-height" id="sommaire" role="navigation" aria-labelledby="sommaire-titre">
+							<div class="fr-sidemenu__inner">
+								<button class="fr-sidemenu__btn" aria-controls="sommaire-contenu" aria-expanded="false">Sommaire</button>
+								<div class="fr-collapse" id="sommaire-contenu">
+									<div class="fr-sidemenu__title" id="sommaire-titre">Sommaire</div>
+									<ul class="fr-sidemenu__list">
+										<li class="fr-sidemenu__item">
+											<button class="fr-sidemenu__btn" aria-expanded="true" aria-controls="sommaire-introduction">Introduction</button>
+											<div class="fr-collapse" id="sommaire-introduction">
+												<ul class="fr-sidemenu__list">
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#introduction-1" target="_self">Handicap et accessibilité</a></li>
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#introduction-2" target="_self">Les quatre principes</a></li>
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#introduction-3" target="_self">Ce que dit la loi</a></li>
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#introduction-4" target="_self">La référence : le RGAA</a></li>
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#introduction-5" target="_self">L'essentiel en bref</a></li>
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#introduction-6" target="_self">Contenu du guide</a></li>
+												</ul>
+											</div>
+										</li>
+										<li class="fr-sidemenu__item">
+											<button class="fr-sidemenu__btn" aria-expanded="false" aria-controls="sommaire-obligations">1. L'obligation légale</button>
+											<div class="fr-collapse" id="sommaire-obligations">
+												<ul class="fr-sidemenu__list">
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#obligations-1" target="_self">Le cadre légal</a></li>
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#obligations-2" target="_self">Ce qui est obligatoire</a></li>
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#obligations-3" target="_self">En cas de manquement</a></li>
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#obligations-4" target="_self">Synthèse</a></li>
+												</ul>
+											</div>
+										</li>
+										<li class="fr-sidemenu__item">
+											<button class="fr-sidemenu__btn" aria-expanded="false" aria-controls="sommaire-rgaa">2. Le RGAA</button>
+											<div class="fr-collapse" id="sommaire-rgaa">
+												<ul class="fr-sidemenu__list">
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#rgaa-1" target="_self">Structure du référentiel</a></li>
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#rgaa-2" target="_self">Les grandes familles</a></li>
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#rgaa-3" target="_self">Les niveaux de conformité</a></li>
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#rgaa-4" target="_self">Synthèse</a></li>
+												</ul>
+											</div>
+										</li>
+										<li class="fr-sidemenu__item">
+											<button class="fr-sidemenu__btn" aria-expanded="false" aria-controls="sommaire-projet">3. Pour un projet</button>
+											<div class="fr-collapse" id="sommaire-projet">
+												<ul class="fr-sidemenu__list">
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#projet-1" target="_self">Qui est concerné</a></li>
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#projet-2" target="_self">À quel moment agir</a></li>
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#projet-3" target="_self">Intervenir tôt</a></li>
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#projet-4" target="_self">Le rôle de chacun</a></li>
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#projet-5" target="_self">Formats de documents</a></li>
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#projet-6" target="_self">Check-lists par phase</a></li>
+												</ul>
+											</div>
+										</li>
+										<li class="fr-sidemenu__item">
+											<button class="fr-sidemenu__btn" aria-expanded="false" aria-controls="sommaire-pilotage">4. Piloter la conformité</button>
+											<div class="fr-collapse" id="sommaire-pilotage">
+												<ul class="fr-sidemenu__list">
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#pilotage-1" target="_self">L'audit RGAA</a></li>
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#pilotage-2" target="_self">Lire un rapport d'audit</a></li>
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#pilotage-3" target="_self">Les user stories</a></li>
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#pilotage-4" target="_self">Cahier des charges</a></li>
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#pilotage-5" target="_self">Les indicateurs à suivre</a></li>
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#pilotage-6" target="_self">La déclaration</a></li>
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#pilotage-7" target="_self">Le schéma pluriannuel</a></li>
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#pilotage-8" target="_self">Rituels agiles</a></li>
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#pilotage-9" target="_self">Le budget</a></li>
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#pilotage-10" target="_self">Synthèse</a></li>
+												</ul>
+											</div>
+										</li>
+										<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#pieges" target="_self">5. Les pièges classiques</a></li>
+										<li class="fr-sidemenu__item">
+											<button class="fr-sidemenu__btn" aria-expanded="false" aria-controls="sommaire-ressources">6. Ressources et contacts</button>
+											<div class="fr-collapse" id="sommaire-ressources">
+												<ul class="fr-sidemenu__list">
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#ressources-1" target="_self">Outils</a></li>
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#ressources-2" target="_self">Ressources externes</a></li>
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#ressources-3" target="_self">Les interlocuteurs internes</a></li>
+													<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#ressources-4" target="_self">Signalement usager</a></li>
+												</ul>
+											</div>
+										</li>
+										<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#glossaire" target="_self">Glossaire</a></li>
+										<li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#aller-plus-loin" target="_self">Pour aller plus loin</a></li>
+									</ul>
+								</div>
+							</div>
+						</nav>
+					</div>
+
+					<div class="fr-col-12 fr-col-md-8 fr-col-lg-9 guide-content print-full">
+						<div class="fr-mb-6w guide-chapeau">
+							<h1 class="fr-h1">Guide pratique de l'accessibilité numérique</h1>
+							<p class="fr-text--lead">Les repères pour piloter l'accessibilité d'un projet numérique : ce que la loi exige, ce que le RGAA vérifie, et comment s'organiser pour livrer un service conforme.</p>
+							<p class="guide-public">Pour : les chefs de projet, product owners et référents accessibilité du Ministère de l'Intérieur. Aucune compétence technique n'est requise : ce guide parle de projets, de responsabilités et d'usagers.</p>
+							<ul class="fr-tags-group">
+								<li><p class="fr-tag">Mise à jour : novembre 2026</p></li>
+								<li><p class="fr-tag">RGAA 4.1.2</p></li>
+							</ul>
+							<p class="guide-liens">À lire aussi : <a href="../developpeurs/">la version développeurs</a></p>
+						</div>
+
+					<!-- ── INTRODUCTION ── -->
+					<section class="content-section" id="introduction" aria-labelledby="introduction-title">
+						<p class="chapter-label">Introduction</p>
+						<h2 id="introduction-title" class="fr-h2">Pourquoi ce guide existe</h2>
+
+						<p>L'accessibilité numérique n'est pas une contrainte technique réservée aux développeurs. C'est une exigence légale qui s'impose à votre organisation, et une condition pour que vos services fonctionnent réellement pour tous vos usagers.</p>
+
+						<p>Ce guide s'adresse aux chefs de projet, product owners et référents accessibilité qui pilotent des projets numériques au Ministère de l'Intérieur. Il ne demande aucune connaissance technique préalable. Il ne parle pas de code. Il parle de projets, de délais, de responsabilités et d'usagers.</p>
+
+						<p>Cette introduction rassemble l'essentiel à savoir sur l'accessibilité numérique : ce qu'elle est, ce que dit la loi et comment on la vérifie. Les chapitres 1 et 2 reprennent ensuite la loi et le RGAA du point de vue du projet.</p>
+
+						<h3 id="introduction-1" class="fr-h3 fr-mt-4w">Handicap et accessibilité</h3>
+						<p>Le handicap n'est pas seulement une caractéristique de la personne : il naît de la rencontre entre une personne et un environnement qui ne tient pas compte de ses besoins. C'est l'approche retenue par la loi du 11 février 2005. Un usager aveugle peut faire sa démarche en ligne si le service a été bien conçu ; il est en situation de handicap si le formulaire ne fonctionne pas avec son lecteur d'écran.</p>
+						<p>Rendre un service accessible, c'est donc adapter le service, et non demander à l'usager de s'adapter. Selon la DINUM, 12 à 15 millions de personnes sont handicapées en France. Leurs besoins sont variés :</p>
+						<ul class="fr-list">
+							<li><strong>visuels</strong> : cécité, malvoyance, daltonisme ;</li>
+							<li><strong>auditifs</strong> : surdité, malentendance ;</li>
+							<li><strong>moteurs</strong> : impossibilité ou difficulté à utiliser une souris ou un écran tactile ;</li>
+							<li><strong>cognitifs et psychiques</strong> : dyslexie, troubles de l'attention ou de la mémoire, difficultés de compréhension.</li>
+						</ul>
+						<p>Usagers comme agents du ministère utilisent pour cela des <strong>technologies d'assistance</strong> : lecteur d'écran, logiciel d'agrandissement, commande vocale, navigation au clavier seul. Un service doit fonctionner avec ces outils : c'est ce que vérifie un audit.</p>
+						<p>Un service accessible fonctionne aussi mieux pour tout le monde : une personne âgée dont la vue a baissé, un usager avec un bras dans le plâtre, un écran consulté en plein soleil, une vidéo regardée sans le son.</p>
+
+						<h3 id="introduction-2" class="fr-h3 fr-mt-4w">Les quatre principes</h3>
+						<p>Les règles internationales d'accessibilité (WCAG), et donc le RGAA, s'organisent autour de quatre principes :</p>
+						<ul class="fr-list">
+							<li><strong>perceptible</strong> : chaque information peut être perçue autrement que par un seul sens (alternatives des images, sous-titres, contrastes) ;</li>
+							<li><strong>utilisable</strong> : tout le service s'utilise sans souris ;</li>
+							<li><strong>compréhensible</strong> : contenus, intitulés et messages d'erreur sont clairs ;</li>
+							<li><strong>robuste</strong> : le service fonctionne avec les technologies d'assistance.</li>
+						</ul>
+						<p>Ce que chacun implique pour un projet est détaillé en <a href="#rgaa-2">2.2</a>.</p>
+
+						<h3 id="introduction-3" class="fr-h3 fr-mt-4w">Ce que dit la loi</h3>
+						<p>L'accessibilité numérique n'est pas une démarche volontaire : c'est une obligation légale. L'article 47 de la loi du 11 février 2005, précisé par le décret du 24 juillet 2019, s'applique à tous les services numériques du ministère, y compris aux outils destinés aux agents. Chaque service doit être accessible, publier une déclaration d'accessibilité, afficher son état de conformité et répondre sous une semaine aux usagers qui signalent un défaut. Le ministère publie un schéma pluriannuel de mise en accessibilité.</p>
+						<p>L'<strong>Arcom</strong> contrôle ces obligations et peut sanctionner : jusqu'à 50 000 € pour le non-respect des exigences d'accessibilité, 25 000 € pour les autres obligations. Le <a href="#obligations">chapitre 1</a> détaille ces obligations et leurs conséquences pour votre projet.</p>
+
+						<h3 id="introduction-4" class="fr-h3 fr-mt-4w">La référence qui s'applique à vous : le RGAA</h3>
+						<p>En France, les administrations publiques sont soumises au Référentiel Général d'Amélioration de l'Accessibilité — le RGAA. C'est ce référentiel qui définit ce que signifie un service numérique accessible, comment le vérifier, et ce qui doit être publié. Tout ce guide est structuré autour de lui.</p>
+						<p>Maintenu par la DINUM, le RGAA 4.1.2 compte <strong>106 critères</strong> répartis en <strong>13 thématiques</strong>. Seul un <strong>audit</strong> permet d'afficher un état de conformité : totalement conforme, partiellement conforme (au moins 50 % des critères applicables respectés) ou non conforme. Un service jamais audité est « non conforme ». Le <a href="#rgaa">chapitre 2</a> explique le référentiel et ses niveaux.</p>
+						<div class="notice-block notice-info">
+							<p class="notice-title fr-icon-info-line fr-icon--sm">WCAG ou RGAA ?</p>
+							<p>Les WCAG (<span lang="en">Web Content Accessibility Guidelines</span>) sont les règles internationales publiées par le W3C. Le RGAA reprend les mêmes exigences, reformulées en critères vérifiables. Si un audit ou un prestataire parle des WCAG, il s'agit des mêmes exigences de fond ; ce qui s'applique au ministère, c'est le RGAA.</p>
+						</div>
+						<div class="notice-block notice-info">
+							<p class="notice-title fr-icon-info-line fr-icon--sm">Le RGAA 4.1.2 reste la version en vigueur</p>
+							<p>Le RGAA 5 est attendu fin 2026. Ses critères préciseront ceux du RGAA 4.1.2 sans les contredire : la DINUM demande de ne pas suspendre ni reporter les travaux de mise en accessibilité.</p>
+						</div>
+
+						<h3 id="introduction-5" class="fr-h3 fr-mt-4w">L'essentiel en bref</h3>
+						<ul class="checklist" aria-label="L'essentiel en bref">
+							<li><span class="cl-icon" aria-hidden="true">✓</span>Le handicap naît d'un environnement inadapté : rendre un service accessible, c'est adapter le service.</li>
+							<li><span class="cl-icon" aria-hidden="true">✓</span>L'accessibilité profite à tous les usagers, pas seulement aux personnes handicapées.</li>
+							<li><span class="cl-icon" aria-hidden="true">✓</span>Quatre principes structurent les règles : perceptible, utilisable, compréhensible, robuste.</li>
+							<li><span class="cl-icon" aria-hidden="true">✓</span>Tous les services du ministère sont concernés, outils internes compris ; l'Arcom contrôle et peut sanctionner.</li>
+							<li><span class="cl-icon" aria-hidden="true">✓</span>Le RGAA 4.1.2 et ses 106 critères sont la référence ; seul un audit permet d'afficher un état de conformité.</li>
+						</ul>
+
+						<h3 id="introduction-6" class="fr-h3 fr-mt-4w">Ce que vous trouverez dans ce guide</h3>
+						<p>Ce guide vous explique ce que le RGAA exige, ce que cela implique dans la conduite d'un projet, et comment piloter la conformité sans être expert technique. Chaque chapitre est autonome : vous pouvez le consulter dans l'ordre ou aller directement à ce dont vous avez besoin.</p>
+						<p>Ce guide ne remplace pas un audit, une formation ou l'accompagnement d'un expert. Il vous donne les repères pour poser les bonnes questions, prendre les bonnes décisions, et ne pas vous retrouver en difficulté en fin de projet. Pour comprendre d'où viennent ces règles — histoire du handicap, droit, normes —, voir <a href="#aller-plus-loin">Pour aller plus loin</a>, à la fin du guide.</p>
+					</section>
+
+					<!-- ── CHAPITRE 1 ── -->
+					<section class="content-section" id="obligations" aria-labelledby="obligations-title">
+						<p class="chapter-label">Chapitre 1</p>
+						<h2 id="obligations-title" class="fr-h2">L'obligation légale en clair</h2>
+
+						<p>L'accessibilité numérique n'est pas une démarche volontaire. C'est une obligation légale, en vigueur depuis plusieurs années, qui s'applique à l'ensemble des services numériques du Ministère de l'Intérieur.</p>
+
+						<h3 id="obligations-1" class="fr-h3 fr-mt-4w">1.1 Le cadre légal</h3>
+						<p>L'article 47 de la loi du 11 février 2005, précisé par le décret du 24 juillet 2019, impose l'accessibilité à tous les services numériques du ministère : sites internet, intranets, extranets, applications mobiles, progiciels utilisés dans un navigateur — en résumé, à tout service numérique mis à disposition d'usagers ou d'agents.</p>
+						<p>Les étapes clés, en bref :</p>
+						<div class="timeline" role="list">
+							<div class="tl-item" role="listitem">
+								<div class="tl-dot" aria-hidden="true"></div>
+								<p class="tl-year">2005</p>
+								<div class="tl-text"><strong>Loi du 11 février 2005, article 47</strong><small>Les services en ligne des organismes publics doivent être accessibles.</small></div>
+							</div>
+							<div class="tl-item" role="listitem">
+								<div class="tl-dot" aria-hidden="true"></div>
+								<p class="tl-year">2019</p>
+								<div class="tl-text"><strong>Décret du 24 juillet 2019 et RGAA 4</strong><small>Le décret précise les obligations : déclaration d'accessibilité, mention de conformité, schéma pluriannuel.</small></div>
+							</div>
+							<div class="tl-item" role="listitem">
+								<div class="tl-dot" aria-hidden="true"></div>
+								<p class="tl-year">2023</p>
+								<div class="tl-text"><strong>Ordonnance du 6 septembre 2023</strong><small>Renforce les sanctions et confie le contrôle à l'Arcom.</small></div>
+							</div>
+							<div class="tl-item highlight" role="listitem">
+								<div class="tl-dot" aria-hidden="true"></div>
+								<p class="tl-year">Fin 2026</p>
+								<div class="tl-text"><strong>Publication prévue du RGAA 5</strong><small>Vos prochains audits et déclarations devront le suivre.</small></div>
+							</div>
+						</div>
+						<p>La frise complète et l'histoire de ces textes sont présentées dans la page signalée en <a href="#aller-plus-loin">Pour aller plus loin</a>.</p>
+
+						<h3 id="obligations-2" class="fr-h3 fr-mt-4w">1.2 Ce qui est obligatoire</h3>
+						<p>Trois obligations s'imposent à votre organisation.</p>
+						<p>La
+							<strong>mise en accessibilité</strong> des services numériques selon les critères du RGAA. Ce n'est pas une obligation de résultat immédiat — une mise en conformité progressive est admise — mais c'est une obligation de moyens documentée et publique.
+						</p>
+						<p>La
+							<strong>déclaration d'accessibilité</strong>, à publier sur chaque site ou application. Ce document indique l'état de conformité du service, liste les contenus non accessibles et leurs raisons, et précise les moyens de contact pour les usagers en difficulté. Elle doit être mise à jour à chaque audit ou évolution significative.
+						</p>
+						<p>Le
+							<strong>schéma pluriannuel de mise en accessibilité</strong>, accompagné de plans d'action annuels. Ce document décrit la stratégie de l'organisme pour progresser vers la conformité sur plusieurs années. Il est publié par l'organisme — à l'échelle du ministère — pour trois ans au plus.
+						</p>
+							<p>S'y ajoutent trois obligations d'affichage et de contact : la mention « Accessibilité : totalement conforme », « partiellement conforme » ou « non conforme » sur la page d'accueil ; une page « Accessibilité », accessible depuis toutes les pages, qui contient la déclaration, le schéma pluriannuel et le plan d'action de l'année ; un moyen pour les usagers de signaler un défaut d'accessibilité.</p>
+							<p>Certains contenus échappent à l'obligation, notamment les archives (contenus ni nécessaires à une démarche administrative, ni mis à jour depuis le 23 septembre 2019), les contenus de tiers que l'organisme ne finance ni ne contrôle, les vidéos préenregistrées publiées avant le 23 septembre 2020 et les contenus diffusés en direct. Une dérogation pour <strong>charge disproportionnée</strong> peut aussi être invoquée, temporairement, à condition d'être justifiée dans la déclaration d'accessibilité. La liste complète figure dans le <a href="https://accessibilite.numerique.gouv.fr/obligations/champ-application/" target="_blank" rel="noopener">rappel du champ d'application, sur le site du RGAA <span class="fr-sr-only">(nouvel onglet)</span></a>.</p>
+
+						<h3 id="obligations-3" class="fr-h3 fr-mt-4w">1.3 Ce qui se passe en cas de manquement</h3>
+						<p>Un usager qui ne peut pas accéder à un service numérique peut signaler le problème : l'organisme doit lui répondre <strong>dans un délai d'une semaine</strong>. Sans réponse ou sans solution, il peut saisir le Défenseur des droits. Par ailleurs, l'<strong>Arcom</strong> contrôle le respect des obligations : après une mise en demeure restée sans effet, elle peut prononcer une sanction pouvant aller jusqu'à <strong>50 000 €</strong> pour le non-respect des exigences d'accessibilité et <strong>25 000 €</strong> pour les autres obligations (déclaration, mention, schéma…), renouvelable si le manquement persiste plus de six mois. Ces montants sont modulés selon la nature, la gravité et la durée du manquement.</p>
+						<p>Au-delà de la sanction financière, un manquement documenté et public — via une déclaration absente, inexacte ou périmée — expose l'organisme à un risque réputationnel et à des recours contentieux d'usagers ou d'associations.</p>
+
+						<div class="notice-block notice-warning">
+							<p class="notice-title fr-icon-warning-line fr-icon--sm">Ce que ça signifie pour votre projet</p>
+							<p>Si vous lancez ou refondez un service numérique, l'accessibilité n'est pas une option à arbitrer en fin de projet. L'absence de prise en compte dès la conception vous expose à des coûts de correction bien plus élevés en phase de recette ou après mise en production — et à l'impossibilité légale de livrer un service non conforme sans déclaration publique qui l'indique explicitement.</p>
+						</div>
+
+							<h3 id="obligations-4" class="fr-h3 fr-mt-4w">1.4 Synthèse</h3>
+							<ul class="checklist" aria-label="Synthèse : l'obligation légale">
+								<li><span class="cl-icon" aria-hidden="true">✓</span>L'accessibilité est une obligation légale pour tous les services numériques du ministère, y compris les outils internes.</li>
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Chaque service publie une déclaration d'accessibilité, affiche sa mention de conformité et propose un moyen de contact.</li>
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Un signalement d'usager appelle une réponse sous une semaine.</li>
+								<li><span class="cl-icon" aria-hidden="true">✓</span>L'Arcom contrôle et peut sanctionner ; une déclaration absente ou inexacte est aussi un risque pour l'image du ministère.</li>
+							</ul>
+					</section>
+
+					<!-- ── CHAPITRE 2 ── -->
+					<section class="content-section" id="rgaa" aria-labelledby="rgaa-title">
+						<p class="chapter-label">Chapitre 2</p>
+						<h2 id="rgaa-title" class="fr-h2">Le RGAA — ce que c'est, ce qu'il exige</h2>
+
+						<h3 id="rgaa-1" class="fr-h3 fr-mt-4w">2.1 Structure du référentiel</h3>
+						<p>Le RGAA est organisé en 13 thèmes, qui regroupent 106 critères de vérification. Chaque critère correspond à une question précise : est-ce que cette image a une alternative textuelle ? Est-ce que ce formulaire est utilisable au clavier ? Est-ce que ce contraste de couleurs est suffisant ?</p>
+						<p>Ces 106 critères ne sont pas tous applicables à tous les projets. Un site sans vidéo n'est pas concerné par les critères multimédia. Un service sans formulaire ne sera pas évalué sur les critères de saisie. L'audit s'applique sur un échantillon de pages représentatives, avec uniquement les critères pertinents.</p>
+
+						<h3 id="rgaa-2" class="fr-h3 fr-mt-4w">2.2 Les grandes familles, traduites en impact usager</h3>
+						<p>Les 106 critères découlent de quatre principes, communs au RGAA et aux WCAG. Voici ce que chacun implique pour un projet.</p>
+						<div class="principles-grid">
+							<div class="principle-card">
+								<div class="principle-icon" aria-hidden="true">👁️</div>
+								<p class="principle-title">Perceptible</p>
+								<p>Chaque information peut être perçue autrement que par un seul sens. Pour le projet : alternatives des images, sous-titres des vidéos, contrastes vérifiés dès les maquettes.</p>
+							</div>
+							<div class="principle-card">
+								<div class="principle-icon" aria-hidden="true">🖱️</div>
+								<p class="principle-title">Utilisable</p>
+								<p>Tout le service s'utilise sans souris. Pour le projet : parcours principaux testés au clavier à chaque recette.</p>
+							</div>
+							<div class="principle-card">
+								<div class="principle-icon" aria-hidden="true">🧠</div>
+								<p class="principle-title">Compréhensible</p>
+								<p>Contenus, intitulés et messages d'erreur sont clairs. Pour le projet : textes et messages d'erreur relus avant la mise en ligne.</p>
+							</div>
+							<div class="principle-card">
+								<div class="principle-icon" aria-hidden="true">🔧</div>
+								<p class="principle-title">Robuste</p>
+								<p>Le service fonctionne avec les technologies d'assistance. Pour le projet : tests au lecteur d'écran et code valide, exigés dans le cahier des charges.</p>
+							</div>
+						</div>
+						<p>En pratique, ces principes se traduisent par de grandes familles de critères.</p>
+
+						<h4 class="h3-sub">Les images</h4>
+						<p>Chaque image qui apporte une information doit avoir une alternative textuelle — un texte décrivant ce qu'elle montre. Sans cela, un usager qui utilise un lecteur d'écran ne perçoit pas l'information. À l'inverse, une image purement décorative ne doit pas avoir d'alternative, pour ne pas polluer la lecture vocale.</p>
+						<div class="example-block">
+							<div class="example-header"><span class="ex-dot ex-dot-bad" aria-hidden="true"></span>À éviter</div>
+							<div class="example-body">Un graphique sur l'évolution d'un budget, publié seul : un usager de lecteur d'écran n'en perçoit rien.</div>
+						</div>
+						<div class="example-block">
+							<div class="example-header"><span class="ex-dot ex-dot-good" aria-hidden="true"></span>Recommandé</div>
+							<div class="example-body">Le graphique est suivi d'une phrase qui en donne l'essentiel (la tendance, les chiffres clés) ou d'un tableau des données. La photo d'illustration de l'en-tête, purement décorative, n'a pas d'alternative.</div>
+						</div>
+
+						<h4 class="h3-sub">Les couleurs</h4>
+						<p>La couleur ne peut pas être le seul moyen de transmettre une information. Le contraste entre le texte et son fond doit être suffisamment élevé pour rester lisible dans des conditions variées : écran mal calibré, lumière ambiante forte, déficience visuelle légère ou daltonisme.</p>
+						<div class="example-block">
+							<div class="example-header"><span class="ex-dot ex-dot-bad" aria-hidden="true"></span>À éviter</div>
+							<div class="example-body">Un champ en erreur signalé seulement par une bordure rouge.</div>
+						</div>
+						<div class="example-block">
+							<div class="example-header"><span class="ex-dot ex-dot-good" aria-hidden="true"></span>Recommandé</div>
+							<div class="example-body">La bordure rouge est accompagnée d'un message : « Le numéro de téléphone doit comporter 10 chiffres. »</div>
+						</div>
+
+						<h4 class="h3-sub">Les formulaires</h4>
+						<p>Chaque champ de saisie doit avoir un intitulé visible et associé techniquement au champ. Les messages d'erreur doivent être explicites et localisés. Le formulaire doit être utilisable au clavier seul.</p>
+						<div class="example-block">
+							<div class="example-header"><span class="ex-dot ex-dot-bad" aria-hidden="true"></span>À éviter</div>
+							<div class="example-body">Un intitulé « Adresse électronique » affiché à côté du champ, mais pas relié à lui dans le code : le lecteur d'écran annonce seulement « zone d'édition ».</div>
+						</div>
+						<div class="example-block">
+							<div class="example-header"><span class="ex-dot ex-dot-good" aria-hidden="true"></span>Recommandé</div>
+							<div class="example-body">L'intitulé est relié au champ : le lecteur d'écran annonce « Adresse électronique, zone d'édition ». Vérifiable en recette sans outil : un clic sur l'intitulé place le curseur dans le champ.</div>
+						</div>
+
+						<h4 class="h3-sub">La navigation et les liens</h4>
+						<p>Le service doit pouvoir être utilisé entièrement au clavier, sans souris. L'ordre de navigation doit être logique. Chaque lien doit être compréhensible hors contexte — son intitulé doit indiquer où il mène, pas seulement "cliquez ici" ou "en savoir plus".</p>
+						<div class="example-block">
+							<div class="example-header"><span class="ex-dot ex-dot-bad" aria-hidden="true"></span>À éviter</div>
+							<div class="example-body">Dix liens « Lire la suite » sur une même page : hors contexte, rien ne les distingue.</div>
+						</div>
+						<div class="example-block">
+							<div class="example-header"><span class="ex-dot ex-dot-good" aria-hidden="true"></span>Recommandé</div>
+							<div class="example-body">Des liens qui disent où ils mènent : « Lire l'article sur l'ouverture du service de prise de rendez-vous ».</div>
+						</div>
+
+						<h4 class="h3-sub">La structuration du contenu</h4>
+						<p>Les titres, listes et tableaux doivent être correctement balisés dans le code — pas seulement mis en forme pour ressembler à des titres ou des tableaux. Cette structuration est invisible visuellement mais essentielle pour les lecteurs d'écran, qui s'en servent pour naviguer dans la page.</p>
+						<div class="example-block">
+							<div class="example-header"><span class="ex-dot ex-dot-bad" aria-hidden="true"></span>À éviter</div>
+							<div class="example-body">Un texte mis en gras et agrandi pour « faire » titre : pour un lecteur d'écran, ce n'est pas un titre.</div>
+						</div>
+						<div class="example-block">
+							<div class="example-header"><span class="ex-dot ex-dot-good" aria-hidden="true"></span>Recommandé</div>
+							<div class="example-body">Un vrai titre, choisi dans les styles de l'éditeur (Titre 2, Titre 3…), sans sauter de niveau.</div>
+						</div>
+
+						<h4 class="h3-sub">Le multimédia</h4>
+						<p>Les vidéos doivent avoir des sous-titres synchronisés. Les contenus audio ou vidéo informatifs doivent avoir une transcription textuelle. Les contenus diffusés en direct relèvent d'obligations spécifiques.</p>
+						<div class="example-block">
+							<div class="example-header"><span class="ex-dot ex-dot-bad" aria-hidden="true"></span>À éviter</div>
+							<div class="example-body">Une vidéo de présentation sans sous-titres : elle exclut les usagers sourds ou malentendants, et tous ceux qui la regardent sans le son.</div>
+						</div>
+						<div class="example-block">
+							<div class="example-header"><span class="ex-dot ex-dot-good" aria-hidden="true"></span>Recommandé</div>
+							<div class="example-body">Des sous-titres synchronisés et une transcription publiée sous la vidéo, prévus dès la commande de la vidéo : les ajouter après coup coûte plus cher.</div>
+						</div>
+
+						<h3 id="rgaa-3" class="fr-h3 fr-mt-4w">2.3 Les niveaux de conformité</h3>
+						<p>À l'issue d'un audit RGAA, le service reçoit l'un de ces trois statuts.</p>
+						<ul class="fr-mt-1w">
+							<li>
+								<strong>Totalement conforme</strong> : 100 % des critères applicables sont respectés sur l'ensemble des pages auditées. C'est rare en première évaluation.
+							</li>
+							<li>
+								<strong>Partiellement conforme</strong> : au moins 50 % des critères applicables sont respectés. C'est le statut le plus courant sur des projets qui ont intégré l'accessibilité sans l'avoir traitée de façon exhaustive.
+							</li>
+							<li>
+								<strong>Non conforme</strong> : moins de 50 % des critères applicables sont respectés, ou aucun audit en cours de validité n'existe. Ce statut doit figurer dans la déclaration d'accessibilité publiée sur le service.
+							</li>
+						</ul>
+						<p>Le taux de conformité est le nombre de critères respectés divisé par le nombre de critères applicables, sur l'ensemble de l'échantillon : un critère non respecté sur une seule page — un formulaire, par exemple — compte comme non respecté. L'échantillon et le déroulement d'un audit sont décrits en <a href="#pilotage-1">4.1</a>.</p>
+
+						<div class="notice-block notice-warning">
+							<p class="notice-title fr-icon-warning-line fr-icon--sm">Ce que le statut "partiellement conforme" signifie dans la pratique</p>
+							<p>Il ne signifie pas "presque conforme" ni "suffisamment conforme". Il signifie que des usagers rencontrent des obstacles réels à l'utilisation du service. La déclaration doit lister ces obstacles et les délais de correction prévus. Sans plan de correction documenté, le statut "partiellement conforme" est difficilement défendable en cas de signalement ou de contrôle.</p>
+						</div>
+
+							<h3 id="rgaa-4" class="fr-h3 fr-mt-4w">2.4 Synthèse</h3>
+							<ul class="checklist" aria-label="Synthèse : le RGAA">
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Le RGAA compte 106 critères en 13 thèmes, appliqués selon les contenus du service.</li>
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Chaque famille de critères correspond à un obstacle concret pour des usagers.</li>
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Le statut dépend du taux de critères respectés : 100 %, au moins 50 %, moins de 50 % ou aucun audit.</li>
+								<li><span class="cl-icon" aria-hidden="true">✓</span>« Partiellement conforme » signifie que des usagers rencontrent des obstacles réels, à corriger selon un plan daté.</li>
+							</ul>
+					</section>
+
+					<!-- ── CHAPITRE 3 ── -->
+					<section class="content-section" id="projet" aria-labelledby="projet-title">
+						<p class="chapter-label">Chapitre 3</p>
+						<h2 id="projet-title" class="fr-h2">Ce que ça veut dire pour un projet</h2>
+
+						<h3 id="projet-1" class="fr-h3 fr-mt-4w">3.1 Qui est concerné par l'accessibilité numérique</h3>
+						<p>On associe spontanément l'accessibilité numérique aux personnes aveugles ou malentendantes. C'est une vision trop étroite — et elle mène à sous-estimer l'enjeu.</p>
+						<p>Les personnes directement concernées incluent les usagers avec une déficience visuelle (cécité, malvoyance, daltonisme), auditive, motrice (impossibilité ou difficulté à utiliser une souris), ou cognitive (dyslexie, troubles de l'attention, difficultés de compréhension). Selon la DINUM, 12 à 15 millions de personnes sont handicapées en France.</p>
+						<p>Mais l'accessibilité bénéficie bien au-delà de ce périmètre. Un service accessible fonctionne aussi pour un usager qui navigue au clavier parce qu'il a le bras en écharpe ; pour un agent qui consulte sur un écran mal calibré dans un open space ; pour un usager âgé dont la vision a baissé ; pour quelqu'un qui remplit un formulaire dans les transports, sur un écran de téléphone en pleine lumière. Ce que le RGAA exige améliore l'expérience pour tous.</p>
+
+						<h3 id="projet-2" class="fr-h3 fr-mt-4w">3.2 À quel moment agir dans un projet</h3>
+						<p>L'accessibilité n'est pas une étape de projet. C'est une dimension transversale, présente de la définition du besoin à la maintenance.</p>
+
+						<div class="fr-table fr-table--bordered fr-mt-2w">
+							<table>
+								<caption class="fr-sr-only">Actions par phase de projet</caption>
+								<thead>
+								<tr>
+									<th scope="col">Phase</th>
+									<th scope="col">Ce qu'on fait</th>
+								</tr>
+								</thead>
+								<tbody>
+								<tr>
+									<td><strong>Cadrage</strong></td>
+									<td>Intégrer l'accessibilité comme exigence dans le cahier des charges. Identifier un référent accessibilité. Prévoir un budget pour les tests et l'audit.</td>
+								</tr>
+								<tr>
+									<td><strong>Conception</strong></td>
+									<td>Vérifier les contrastes, la taille des zones cliquables, la lisibilité des intitulés. S'assurer que les maquettes sont navigables sans souris. Valider la structuration des pages avant développement.</td>
+								</tr>
+								<tr>
+									<td><strong>Développement</strong></td>
+									<td>Coder selon les bonnes pratiques RGAA : balises sémantiques, attributs d'alternative, gestion du focus clavier, messages d'erreur explicites (voir le <a href="../developpeurs/#conformite-7">guide développeurs, 1.7</a>).</td>
+								</tr>
+								<tr>
+									<td><strong>Recette</strong></td>
+									<td>Tester avec un lecteur d'écran et au clavier. Vérifier les critères RGAA applicables sur un échantillon de pages. Corriger avant mise en production.</td>
+								</tr>
+								<tr>
+									<td><strong>Mise en production</strong></td>
+									<td>Publier la déclaration d'accessibilité. S'assurer que le mécanisme de signalement usager fonctionne.</td>
+								</tr>
+								<tr>
+									<td><strong>Maintenance</strong></td>
+									<td>Mettre à jour la déclaration à chaque évolution significative. Inclure l'accessibilité dans les critères de recette des nouvelles fonctionnalités.</td>
+								</tr>
+								</tbody>
+							</table>
+						</div>
+
+						<h3 id="projet-3" class="fr-h3 fr-mt-4w">3.3 Pourquoi intervenir tôt coûte moins cher</h3>
+						<p>Corriger un problème d'accessibilité au moment de la conception — par exemple, revoir la palette de couleurs ou reformuler un intitulé de bouton — prend quelques minutes et ne coûte rien. Corriger le même problème après développement implique de modifier du code, de retester, de revalider. Corriger après mise en production ajoute un cycle de livraison, potentiellement un avenant au contrat, et une mise en demeure si l'usager a signalé le problème entre-temps.</p>
+						<p>La règle est simple : plus on traite l'accessibilité tôt dans le projet, moins elle coûte. Plus on la reporte, plus elle est coûteuse — et plus le risque de ne pas pouvoir la traiter dans les délais est élevé.</p>
+
+						<h3 id="projet-4" class="fr-h3 fr-mt-4w">3.4 Ce que chaque rôle doit faire</h3>
+						<p>
+							<strong>Chef de projet</strong> — L'accessibilité doit figurer dans le planning dès le cadrage, dans les contrats avec les prestataires, et dans les jalons de recette. Le chef de projet est garant que les obligations ne sont pas reportées à la dernière étape.
+						</p>
+						<p>
+							<strong>Product owner</strong> — Les critères d'accessibilité s'intègrent dans les user stories et les critères d'acceptation. Une fonctionnalité n'est pas "done" si elle n'est pas accessible. C'est au PO de formaliser cette exigence dans le backlog.
+						</p>
+						<p>
+							<strong>Designer</strong> — Contraste des couleurs, taille des zones interactives, lisibilité des intitulés, structuration visuelle des pages : ces choix se font à la conception. Un designer qui intègre ces contraintes dès les maquettes évite l'essentiel des corrections ultérieures.
+						</p>
+						<p>
+							<strong>Développeur</strong> — La conformité RGAA se joue dans le code. Balises sémantiques, attributs d'accessibilité, gestion du focus clavier, messages d'erreur : ce sont des gestes de développement, pas des ajouts en fin de projet. Le <a href="../developpeurs/#conformite-7">guide développeurs (1.7)</a> détaille sa place dans le projet.
+						</p>
+						<p>
+							<strong>Rédacteur et contributeur</strong> — Les alternatives textuelles des images, les intitulés de liens, les titres de page, les légendes de formulaires : tout contenu éditorial a une dimension accessibilité. Un contributeur qui publie sur un CMS participe à la conformité — ou à la dégradation — du service. Les règles pour les documents bureautiques sont en <a href="#projet-5">3.5</a> ; le langage clair et le FALC sont présentés dans la page signalée en <a href="#aller-plus-loin">Pour aller plus loin</a>.
+						</p>
+
+							<h3 id="projet-5" class="fr-h3 fr-mt-4w">3.5 Choisir le format des documents</h3>
+							<p>Comptes rendus, formulaires à remplir, rapports : le format d'un document se décide souvent au niveau du projet, et il décide de son accessibilité. Les documents à télécharger sur un service entrent dans le périmètre du RGAA (critère 13.3) : ils doivent être accessibles, ou proposés dans une version accessible.</p>
+							<div class="fr-table fr-table--bordered fr-mt-2w">
+								<table>
+									<caption>Accessibilité des documents selon leur format</caption>
+									<thead>
+									<tr>
+										<th scope="col">Format</th>
+										<th scope="col">Accessibilité</th>
+										<th scope="col">Ce qu'il faut demander</th>
+									</tr>
+									</thead>
+									<tbody>
+									<tr>
+										<td><strong>Page web (HTML)</strong></td>
+										<td><span class="fr-badge fr-badge--success">Excellente</span></td>
+										<td>Le format à privilégier : le plus accessible, le plus léger et le plus simple à tenir à jour.</td>
+									</tr>
+									<tr>
+										<td><strong>Traitement de texte (DOCX, ODT)</strong></td>
+										<td><span class="fr-badge fr-badge--success">Bonne</span></td>
+										<td>Un document rédigé avec les styles de l'éditeur : titres, listes, alternatives des images (voir ci-dessous).</td>
+									</tr>
+									<tr>
+										<td><strong>Données (CSV)</strong></td>
+										<td><span class="fr-badge fr-badge--success">Bonne</span></td>
+										<td>Une seule ligne d'en-têtes explicites, et aucune information portée par la couleur ou la mise en forme.</td>
+									</tr>
+									<tr>
+										<td><strong>PDF balisé</strong></td>
+										<td><span class="fr-badge fr-badge--warning">Variable</span></td>
+										<td>Seulement s'il répond à un vrai besoin (document à conserver, à imprimer ou à signer), et contrôlé avant publication (voir le <a href="../developpeurs/#documents-2">guide développeurs, 5.2</a>).</td>
+									</tr>
+									<tr>
+										<td><strong>PDF image (scan)</strong></td>
+										<td><span class="fr-badge fr-badge--error">Inaccessible</span></td>
+										<td>À proscrire : un lecteur d'écran ne peut rien en lire.</td>
+									</tr>
+									<tr>
+										<td><strong>Image contenant du texte (JPEG, PNG)</strong></td>
+										<td><span class="fr-badge fr-badge--error">Inaccessible</span></td>
+										<td>À proscrire pour un contenu informatif (affiche, infographie), sauf si le même contenu est donné en texte.</td>
+									</tr>
+									</tbody>
+								</table>
+							</div>
+							<h4 class="h3-sub">Rédiger un document bureautique accessible</h4>
+							<p>Un document bien construit dans un traitement de texte reste accessible une fois publié. Les règles à demander à chaque rédacteur :</p>
+							<ul class="fr-list">
+								<li>utiliser les <strong>styles de titres</strong> de l'éditeur (Titre 1, Titre 2…), jamais un texte agrandi et mis en gras à la main ;</li>
+								<li>utiliser les listes à puces ou numérotées de l'éditeur pour les énumérations ;</li>
+								<li>écrire en <strong>12 pt au minimum</strong>, avec une police sans empattement (Marianne, Arial, Verdana), un texte aligné à gauche et un interligne de 1,2 à 1,5 ;</li>
+								<li>ajouter un texte alternatif aux images qui portent une information, et écrire des intitulés de liens explicites ;</li>
+								<li>préférer des phrases courtes et des mots courants, et expliquer les termes techniques ;</li>
+								<li>lancer le vérificateur d'accessibilité intégré avant de diffuser (dans Microsoft 365 : Révision, puis Vérifier l'accessibilité) ;</li>
+								<li>exporter en PDF depuis l'éditeur, en conservant la structure du document, jamais par une impression en PDF.</li>
+							</ul>
+							<div class="notice-block notice-success">
+								<p class="notice-title fr-icon-success-line fr-icon--sm">Bonne pratique</p>
+								<p>Avant de commander un PDF, demandez-vous si une page web ne ferait pas mieux l'affaire. Si le PDF est nécessaire, inscrivez son accessibilité dans la commande, comme pour le service lui-même (voir 4.4).</p>
+							</div>
+
+							<h3 id="projet-6" class="fr-h3 fr-mt-4w">3.6 Synthèse : check-lists par phase</h3>
+							<p>Ces check-lists reprennent le tableau de la section 3.2 sous une forme à cocher, à imprimer ou à copier dans vos outils de suivi.</p>
+							<h4 class="h3-sub">A. Cadrage</h4>
+							<ul class="checklist" aria-label="Check-list : cadrage">
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Exigence de conformité au RGAA inscrite dans le cahier des charges (voir 4.4).</li>
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Référent accessibilité du projet nommé.</li>
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Budget prévu pour l'audit, les corrections et la formation de l'équipe (voir 4.9).</li>
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Audit inscrit au planning avant la mise en ligne.</li>
+							</ul>
+							<h4 class="h3-sub">B. Conception</h4>
+							<ul class="checklist" aria-label="Check-list : conception">
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Contrastes et tailles de texte vérifiés sur les maquettes.</li>
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Parcours pensés pour être réalisables au clavier seul.</li>
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Structure des pages (titres, régions, intitulés) validée avant le développement.</li>
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Composants du DSFR privilégiés.</li>
+							</ul>
+							<h4 class="h3-sub">C. Développement</h4>
+							<ul class="checklist" aria-label="Check-list : développement">
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Critères d'accessibilité dans les user stories et dans la définition de « terminé » (voir 4.3 et 4.8).</li>
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Tests automatiques d'accessibilité dans la chaîne d'intégration continue.</li>
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Règles du <a href="../developpeurs/">guide développeurs</a> appliquées.</li>
+							</ul>
+							<h4 class="h3-sub">D. Recette</h4>
+							<ul class="checklist" aria-label="Check-list : recette">
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Easy checks passés sur chaque version livrée.</li>
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Parcours principaux testés au clavier et au lecteur d'écran.</li>
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Non-conformités bloquantes corrigées avant la mise en production.</li>
+							</ul>
+							<h4 class="h3-sub">E. Mise en production</h4>
+							<ul class="checklist" aria-label="Check-list : mise en production">
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Audit réalisé et déclaration d'accessibilité publiée (voir 4.6).</li>
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Mention de conformité affichée et page « Accessibilité » accessible depuis toutes les pages.</li>
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Moyen de contact pour les usagers opérationnel.</li>
+							</ul>
+							<h4 class="h3-sub">F. Maintenance</h4>
+							<ul class="checklist" aria-label="Check-list : maintenance">
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Nouvelles fonctionnalités recettées avec les mêmes critères.</li>
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Déclaration mise à jour à chaque évolution significative, et au moins tous les trois ans.</li>
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Signalements d'usagers traités sous une semaine.</li>
+							</ul>
+					</section>
+
+					<!-- ── CHAPITRE 4 ── -->
+					<section class="content-section" id="pilotage" aria-labelledby="pilotage-title">
+						<p class="chapter-label">Chapitre 4</p>
+						<h2 id="pilotage-title" class="fr-h2">Piloter la conformité RGAA</h2>
+
+						<h3 id="pilotage-1" class="fr-h3 fr-mt-4w">4.1 Comment se déroule un audit RGAA</h3>
+						<p>Un audit RGAA est une évaluation structurée d'un service numérique selon les 106 critères du référentiel. Il est réalisé par un auditeur formé — interne à l'organisation ou prestataire externe — et produit un rapport détaillé.</p>
+						<p>L'audit porte sur un échantillon représentatif défini par le RGAA : pages types (accueil, contact, mentions légales, accessibilité, plan du site, aide, authentification), une page par type de service, les processus complets comme un formulaire en plusieurs étapes, et des pages tirées au hasard, à hauteur d'au moins 10 % de l'échantillon. Pour chaque page, l'auditeur vérifie les critères applicables, note les non-conformités et les documente.</p>
+						<p>Le résultat est un taux de conformité global et un statut, accompagnés d'une liste de non-conformités classées par critère et par page. C'est ce rapport qui sert de base à la déclaration d'accessibilité et au plan de correction.</p>
+						<p>Sa durée dépend surtout de la taille de l'échantillon, du nombre de parcours et de la complexité des contenus (formulaires, documents, multimédia) : demandez une estimation avant de planifier. Il existe aussi des audits rapides ("flash") qui donnent une vision partielle en quelques heures — utiles pour cadrer un projet ou prioriser des corrections, mais insuffisants pour produire une déclaration.</p>
+						<div class="notice-block notice-warning">
+							<p class="notice-title fr-icon-warning-line fr-icon--sm">Un outil automatique ne remplace pas un audit</p>
+							<p>On estime généralement que les outils de test automatiques ne vérifient que <strong>20 à 30 % des règles d'accessibilité</strong>, et souvent en partie seulement : ils détectent une image sans alternative, pas une alternative qui ne veut rien dire. Un score de 100 % dans un outil ne signifie donc pas « conforme ». Prévoyez au budget des tests manuels et un audit réalisé par une personne formée (voir 4.9).</p>
+						</div>
+						<p>L'outil de référence pour réaliser et documenter un audit RGAA au sein des administrations est
+							<strong>ARA</strong>, mis à disposition par la DINUM.</p>
+
+						<h3 id="pilotage-2" class="fr-h3 fr-mt-4w">4.2 Lire un rapport d'audit</h3>
+						<p>Vous n'avez pas besoin de comprendre chaque critère pour exploiter un rapport d'audit. Voici ce qu'il faut regarder en priorité.</p>
+						<p>Le
+							<strong>taux de conformité global</strong> indique où en est le service. En dessous de 50 %, le service est non conforme au sens légal. Entre 50 % et 100 %, il est partiellement conforme. Mais un taux de 75 % peut masquer des non-conformités bloquantes.
+						</p>
+						<p>Les
+							<strong>non-conformités bloquantes</strong> sont celles qui rendent une fonctionnalité inutilisable pour un usager en situation de handicap. Un formulaire de demande inaccessible au clavier, un document téléchargeable sans alternative textuelle, un mécanisme d'authentification incompatible avec les lecteurs d'écran : ce sont des priorités de correction absolues, indépendamment du taux global.
+						</p>
+						<p>Les
+							<strong>dérogations</strong> listées dans le rapport indiquent les contenus que l'organisme déclare ne pas pouvoir rendre accessibles pour des raisons techniques documentées ou parce qu'ils sont exemptés par la réglementation. Ces dérogations doivent figurer dans la déclaration et être justifiées.
+						</p>
+						<p>Pour l'équipe technique, le passage d'une non-conformité à un correctif est expliqué dans le <a href="../developpeurs/#conformite-8">guide développeurs, 1.8</a>.</p>
+
+						<h3 id="pilotage-3" class="fr-h3 fr-mt-4w">4.3 Intégrer l'accessibilité dans les user stories</h3>
+						<p>L'accessibilité s’intègre dans le backlog de deux façons.</p>
+						<p>La première est d’ajouter des
+							<strong>critères d'acceptation accessibilité</strong> aux user stories existantes. Une user story "En tant qu'usager, je peux soumettre une demande via le formulaire de contact" inclut : le formulaire est utilisable au clavier, les champs ont des étiquettes explicites, les erreurs de saisie sont clairement indiquées et localisées.
+						</p>
+						<p>La seconde est de créer des
+							<strong>user stories dédiées à l'accessibilité</strong> pour les corrections identifiées à l'audit. Elles s'estiment, se priorisent et s'intègrent dans le sprint comme n'importe quelle autre story — avec un critère d'acceptation vérifiable.
+						</p>
+						<p>Une fonctionnalité qui ne passe pas les critères d'accessibilité n'est pas "done". C'est au product owner de formaliser cette règle dans la définition de « terminé » (<span lang="en">definition of done</span>) de l'équipe (voir 4.8).</p>
+
+							<div class="example-block">
+								<div class="example-header"><span class="ex-dot ex-dot-bad" aria-hidden="true"></span>À éviter — un critère invérifiable</div>
+								<div class="example-body">« La page est accessible. »</div>
+							</div>
+							<div class="example-block">
+								<div class="example-header"><span class="ex-dot ex-dot-good" aria-hidden="true"></span>Recommandé — des critères vérifiables</div>
+								<div class="example-body">« Le formulaire est utilisable au clavier seul. Chaque champ a une étiquette visible. Une erreur de saisie affiche un message texte qui indique comment la corriger. Les Easy checks ne relèvent aucun problème. »</div>
+							</div>
+							<div class="example-block">
+								<div class="example-header"><span class="ex-dot ex-dot-bad" aria-hidden="true"></span>À éviter — une story de correction trop vague</div>
+								<div class="example-body">« Corriger l'accessibilité du formulaire de contact. »</div>
+							</div>
+							<div class="example-block">
+								<div class="example-header"><span class="ex-dot ex-dot-good" aria-hidden="true"></span>Recommandé — une story précise, avec son critère d'acceptation</div>
+								<div class="example-body">« En tant qu'usager qui navigue au clavier, je peux atteindre et activer le bouton “Envoyer” du formulaire de contact, pour transmettre ma demande sans souris. » Critère d'acceptation : le bouton reçoit le focus avec la touche Tab, le focus est visible, et la touche Entrée envoie le formulaire.</div>
+							</div>
+
+						<h3 id="pilotage-4" class="fr-h3 fr-mt-4w">4.4 Cahier des charges et marchés publics</h3>
+						<p>Un cahier des charges ou un appel d’offres doit mentionner explicitement l'accessibilité comme exigence, pas comme option. Les points à inclure, dans l'ordre du modèle de clauses du ministère (voir l'encadré plus bas) :</p>
+						<ul>
+							<li>Le référentiel applicable : le RGAA dans sa dernière version en vigueur pour ce qui s'utilise dans un navigateur, le RAAM pour les applications mobiles, et à défaut la norme européenne EN 301 549</li>
+							<li>Un niveau de conformité de 100 % pour tout ce que livre le prestataire (développements, contenus, fonctionnalités), y compris la capacité des outils d'édition à produire des contenus conformes ; les contenus produits par vos équipes et les dérogations que vous avez validées ne sont pas concernés</li>
+							<li>Le droit de faire vérifier la conformité, par des audits ou en recette, à toutes les phases du projet et à chaque livraison</li>
+							<li>Des corrections à la charge du prestataire quand le niveau exigé n'est pas atteint : avant la réception définitive, ou selon un plan de correction daté, et sans surcoût pendant la période de garantie</li>
+							<li>La remise d'un rapport d'audit réalisé avec ARA, sur l'échantillon défini par le RGAA, et des éléments nécessaires à la déclaration d'accessibilité</li>
+							<li>La possibilité, pour vous, de recourir à un expert externe en accessibilité, qui devient alors l'interlocuteur technique du prestataire</li>
+							<li>Dans l'offre : la méthode, les moyens et les contrôles prévus (phases, outils, livrables), les qualifications et formations de l'équipe, et les technologies difficiles à rendre accessibles, avec les solutions de remplacement proposées</li>
+							<li>La formation des agents qui publieront des contenus avec l'outil livré</li>
+							<li>L'utilisation du DSFR si le service relève du périmètre du Système de Design de l'État</li>
+						</ul>
+						<p>Sans ces clauses, le prestataire n'est pas contractuellement tenu de livrer un service conforme. L'accessibilité devient alors une négociation en fin de projet — au moment où les leviers sont les plus limités et les coûts les plus élevés.</p>
+						<p>Dans la grille d'évaluation des offres, le modèle du ministère donne à l'accessibilité un <strong>poids de 10 %</strong>. DesignGouv recommande d'en faire un <strong>critère éliminatoire</strong> : une offre qui ignore l'accessibilité ne peut alors pas l'emporter grâce à un prix plus bas.</p>
+
+							<div class="example-block">
+								<div class="example-header"><span class="ex-dot ex-dot-bad" aria-hidden="true"></span>À éviter — une clause floue</div>
+								<div class="example-body">« Le prestataire veillera à l'accessibilité du site. »</div>
+							</div>
+							<div class="example-block">
+								<div class="example-header"><span class="ex-dot ex-dot-good" aria-hidden="true"></span>Recommandé — une clause vérifiable, d'après le modèle du ministère</div>
+								<div class="example-body">« Le titulaire du marché s'assure que les développements, contenus et fonctionnalités présentent un niveau de conformité égal à 100 % au RGAA dans sa dernière version en vigueur. En deçà de ce niveau, une défaillance du prestataire pourra être constatée. Les actions correctives nécessaires sont à sa charge. »</div>
+							</div>
+							<div class="example-block">
+								<div class="example-header"><span class="ex-dot ex-dot-bad" aria-hidden="true"></span>À éviter — une garantie muette sur l'accessibilité</div>
+								<div class="example-body">« Les anomalies signalées pendant la période de garantie sont corrigées selon leur criticité. »</div>
+							</div>
+							<div class="example-block">
+								<div class="example-header"><span class="ex-dot ex-dot-good" aria-hidden="true"></span>Recommandé — une garantie qui couvre l'accessibilité</div>
+								<div class="example-body">« Les défauts d'accessibilité relevés pendant la période de garantie, y compris lors d'un audit, sont des anomalies : le titulaire les corrige sans surcoût. »</div>
+							</div>
+							<h4 class="h3-sub">Analyser les offres</h4>
+							<p>Pour comparer les offres, vérifiez que :</p>
+							<ul class="fr-list">
+								<li>l'accessibilité couvre toutes les étapes du projet : spécifications, maquettes, développement, documentation et vidéos, tests ;</li>
+								<li>pour les briques sur étagère (CMS, progiciel), l'offre indique leur niveau d'accessibilité, les corrections prévues et le niveau atteint ensuite ;</li>
+								<li>aucune surcouche d'accessibilité (« overlay ») n'est proposée comme solution (voir le chapitre 5) ;</li>
+								<li>les outils de contribution sont accessibles, et permettent de produire un contenu accessible ;</li>
+								<li>les références sont récentes, réalisées par l'équipe proposée, idéalement sur des sites publics dont vous pouvez lire la déclaration d'accessibilité ;</li>
+								<li>l'équipe a les compétences nécessaires, idéalement avec un référent accessibilité qui n'a pas d'autre rôle ;</li>
+								<li>les tests et la préparation de la déclaration d'accessibilité sont pris en charge ; un audit confié à un cabinet extérieur spécialisé garantit l'indépendance ;</li>
+								<li>la formation des agents qui publieront des contenus est prévue ;</li>
+								<li>si plusieurs entreprises interviennent, toutes respectent l'exigence d'accessibilité, et le périmètre de chacune est précisé.</li>
+							</ul>
+							<p>Ces points reprennent le modèle du ministère et les recommandations de DesignGouv : voir <a href="https://design.numerique.gouv.fr/outils/accessibilite-marche-public/" target="_blank" rel="noopener">l'accessibilité numérique dans les marchés publics <span class="fr-sr-only">(nouvel onglet)</span></a>.</p>
+							<div class="notice-block notice-info">
+								<p class="notice-title fr-icon-info-line fr-icon--sm">Des clauses types pour les marchés publics</p>
+								<p>La DINUM et la direction des affaires juridiques de Bercy ont publié en mai 2026 un guide de clauses et recommandations pour l'accessibilité numérique dans les marchés publics, du sourcing à la réception. Il propose des clauses types pour les progiciels (y compris en mode SaaS), les développements spécifiques et les prestations intellectuelles : voir l'<a href="https://www.numerique.gouv.fr/actualites/publication-guide-accessibilite-numerique-acheteurs-publics/" target="_blank" rel="noopener">annonce de la DINUM <span class="fr-sr-only">(nouvel onglet)</span></a>. Selon cette même annonce, seulement 9 % des démarches administratives essentielles de l'État étaient alors entièrement conformes au RGAA.</p>
+								<p>Le ministère de l'Intérieur a aussi rédigé un <strong>modèle de clauses d'accessibilité numérique</strong> pour ses appels d'offres : sites internet et intranet, applications mobiles, mobilier connecté. Il couvre le référentiel applicable, l'exigence de 100 % de conformité, la vérification par audit, les corrections à la charge du titulaire, le recours à un expert, les éléments de réponse attendus des candidats et les technologies difficiles à rendre accessibles. Il suffit d'y remplacer le nom du titulaire et celui de votre service, puis de l'adapter à vos besoins et à vos contraintes. DesignGouv le propose en téléchargement sur sa page <a href="https://design.numerique.gouv.fr/outils/accessibilite-marche-public/" target="_blank" rel="noopener">l'accessibilité numérique dans les marchés publics <span class="fr-sr-only">(nouvel onglet)</span></a>.</p>
+							</div>
+
+						<h3 id="pilotage-5" class="fr-h3 fr-mt-4w">4.5 Les indicateurs à suivre</h3>
+						<p>Quatre indicateurs suffisent pour piloter l'accessibilité d'un projet sans entrer dans le détail technique.</p>
+						<p>
+							<strong>Le taux de conformité RGAA</strong> — issu du dernier audit. À suivre à chaque audit, avec la date et la version du référentiel utilisée.
+						</p>
+						<p>
+							<strong>Le nombre de non-conformités bloquantes</strong> — les obstacles qui empêchent une tâche essentielle. Cet indicateur est plus parlant que le taux global pour prioriser les corrections.
+						</p>
+						<p>
+							<strong>L'état de la déclaration d'accessibilité</strong> — publiée ou non, à jour ou périmée. Une déclaration non mise à jour après une évolution significative du service est un manquement en soi.
+						</p>
+						<p>
+							<strong>Le délai de traitement des signalements usagers</strong> — le mécanisme de contact doit fonctionner et les réponses doivent être apportées dans le délai réglementaire d'une semaine.
+						</p>
+
+							<h3 id="pilotage-6" class="fr-h3 fr-mt-4w">4.6 La déclaration d'accessibilité du service</h3>
+							<p>La déclaration est le document public qui engage le service. Elle suit un <a href="https://accessibilite.numerique.gouv.fr/obligations/declaration-accessibilite/" target="_blank" rel="noopener">modèle obligatoire <span class="fr-sr-only">(nouvel onglet)</span></a> et indique l'état de conformité, les contenus non accessibles (non-conformités, dérogations justifiées, contenus exemptés) avec les alternatives proposées, un moyen de contact accessible et la possibilité de saisir le Défenseur des droits. Côté projet, l'essentiel est de savoir qui la prépare et quand la mettre à jour :</p>
+							<ul class="fr-list">
+								<li>prévoir l'audit dans le planning, pour publier la déclaration dès l'ouverture du service ;</li>
+								<li>la rédiger à partir du rapport d'audit : ARA la génère au bon format ;</li>
+								<li>la publier sur la page « Accessibilité », accessible depuis toutes les pages, avec la mention de conformité en pied de page ;</li>
+								<li>la mettre à jour à chaque refonte ou modification substantielle, au moins tous les trois ans, et dans les 18 mois qui suivent la publication d'une nouvelle version du RGAA ;</li>
+								<li>vérifier que le moyen de contact qu'elle indique fonctionne, et que les réponses partent sous une semaine.</li>
+							</ul>
+							<p class="guide-note">Exemple : ce site publie sa propre <a href="../accessibilite/">déclaration d'accessibilité</a>, « non conforme » tant qu'aucun audit n'a été réalisé.</p>
+
+							<h3 id="pilotage-7" class="fr-h3 fr-mt-4w">4.7 Le schéma pluriannuel et votre projet</h3>
+							<p>Le schéma pluriannuel est porté par le ministère, et non par chaque projet : établi pour trois ans au plus, il décrit la politique d'accessibilité et les travaux prévus, et se décline en plans d'action annuels publiés en ligne. Chaque projet y contribue :</p>
+							<ul class="fr-list">
+								<li>vérifier que le service figure dans le plan d'action de l'année : audit prévu, corrections planifiées ;</li>
+								<li>transmettre au référent accessibilité les audits réalisés, les non-conformités et les échéances de correction ;</li>
+								<li>s'appuyer sur le schéma pour justifier les moyens demandés : budget d'audit, formation de l'équipe.</li>
+							</ul>
+
+							<h3 id="pilotage-8" class="fr-h3 fr-mt-4w">4.8 L'accessibilité dans les rituels agiles</h3>
+							<ul class="fr-list">
+								<li><strong>Affinage du backlog</strong> : ajouter les critères d'acceptation d'accessibilité aux user stories avant qu'elles entrent dans un sprint ;</li>
+								<li><strong>Définition de « terminé »</strong> : une story n'est terminée que si ses critères d'accessibilité sont vérifiés ;</li>
+								<li><strong>Démonstration de fin de sprint</strong> : montrer au moins une fonctionnalité au clavier seul, sans souris ;</li>
+								<li><strong>Rétrospective</strong> : faire le point sur les défauts d'accessibilité trouvés et sur leur origine ;</li>
+								<li><strong>Recette</strong> : passer les Easy checks à chaque version, et tester les parcours principaux au lecteur d'écran (voir le <a href="../developpeurs/#conformite-5">guide développeurs, 1.5</a>).</li>
+							</ul>
+							<div class="notice-block notice-success">
+								<p class="notice-title fr-icon-success-line fr-icon--sm">Bonne pratique</p>
+								<p>Désigner dans l'équipe une personne référente pour l'accessibilité, chargée de relire les critères d'acceptation et de suivre les corrections.</p>
+							</div>
+
+							<h3 id="pilotage-9" class="fr-h3 fr-mt-4w">4.9 Le budget</h3>
+							<p>L'accessibilité coûte peu quand elle est prévue, et cher quand elle est rattrapée (voir 3.3). À inscrire au budget dès le cadrage :</p>
+							<ul class="fr-list">
+								<li>un audit avant la mise en ligne, puis à chaque refonte ou modification substantielle ;</li>
+								<li>du temps de correction après chaque audit ;</li>
+								<li>la formation de l'équipe : conception, développement, contribution ;</li>
+								<li>des tests avec des usagers en situation de handicap, quand c'est possible ;</li>
+								<li>la maintenance : nouvelles fonctionnalités, nouveaux contenus.</li>
+							</ul>
+							<div class="notice-block notice-info">
+								<p class="notice-title fr-icon-info-line fr-icon--sm">Des ordres de grandeur</p>
+								<p>Selon DesignGouv (DINUM), un <strong>audit de conformité au RGAA coûte entre 2 000 et 5 000 € HT</strong>, selon la complexité du service : nombre de pages différentes, types de composants, technologies. Côté formation, une sensibilisation dure de deux heures à une journée, une formation à la gestion de projet web accessible d'un à trois jours, et une formation au développement accessible au moins trois jours.</p>
+								<p>Ces repères sont anciens (la page renvoie à un accord-cadre terminé en 2021) : faites établir un devis, ou demandez une estimation au référent accessibilité, avant d'arbitrer. Source : <a href="https://design.numerique.gouv.fr/accessibilite-numerique/prestations-accessibilite-numerique/" target="_blank" rel="noopener">prestations accessibilité numérique, DesignGouv <span class="fr-sr-only">(nouvel onglet)</span></a>.</p>
+							</div>
+							<p>Le <strong>FIPHFP</strong> (Fonds pour l'insertion des personnes handicapées dans la fonction publique) peut financer une partie des pré-audits, des audits, de l'accompagnement et des formations : voir son <a href="https://www.fiphfp.fr/employeurs/nos-aides-financieres/catalogue-des-interventions" target="_blank" rel="noopener">catalogue des interventions <span class="fr-sr-only">(nouvel onglet)</span></a>.</p>
+
+							<h3 id="pilotage-10" class="fr-h3 fr-mt-4w">4.10 Synthèse</h3>
+							<ul class="checklist" aria-label="Synthèse : piloter la conformité">
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Un audit sur l'échantillon défini par le RGAA, avant la mise en ligne et après chaque refonte.</li>
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Les non-conformités bloquantes corrigées en priorité, quel que soit le taux global.</li>
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Des critères d'accessibilité vérifiables dans les user stories et dans la définition de « terminé ».</li>
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Des clauses vérifiables dans le cahier des charges : conformité au RGAA, rapport d'audit, corrections avant réception.</li>
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Une déclaration publiée à l'ouverture du service et tenue à jour.</li>
+								<li><span class="cl-icon" aria-hidden="true">✓</span>Un budget qui prévoit l'audit, les corrections, la formation et la maintenance.</li>
+							</ul>
+					</section>
+
+					<!-- ── CHAPITRE 5 ── -->
+					<section class="content-section" id="pieges" aria-labelledby="pieges-title">
+						<p class="chapter-label">Chapitre 5</p>
+						<h2 id="pieges-title" class="fr-h2">Les pièges classiques</h2>
+
+						<div class="pieges-list">
+							<div class="piege">
+								<p class="piege__title">"On fera l'accessibilité à la fin."</p>
+								<p>C'est le piège le plus courant et le plus coûteux. L'accessibilité traitée en fin de projet, c'est de l'accessibilité qui ne sera pas traitée — faute de temps, de budget ou de marge de manœuvre technique. Les choix structurants sont faits depuis longtemps. Intégrer l'accessibilité dès la conception coûte une fraction de ce que coûte une correction après développement.</p>
+							</div>
+
+							<div class="piege">
+								<p class="piege__title">"Notre prestataire s'en occupe."</p>
+								<p>Si le contrat ne le mentionne pas explicitement, le prestataire ne s'en occupe pas — ou le fait à sa discrétion, sans engagement de résultat. L'accessibilité doit figurer dans les critères d'acceptation du contrat, avec une obligation de livraison d'un rapport d'audit. Sans clause contractuelle, l'organisme reste seul responsable de la conformité du service livré.</p>
+							</div>
+
+							<div class="piege">
+								<p class="piege__title">"On a une déclaration d'accessibilité, donc on est conformes."</p>
+								<p>La déclaration n'est pas une attestation de conformité. C'est un document qui indique l'état réel du service — y compris s'il est non conforme. Publier une déclaration "non conforme" est une obligation légale, pas un aveu à éviter. Ce qui pose problème, c'est l'absence de déclaration, une déclaration périmée, ou une déclaration qui affiche "conforme" sans être étayée par un audit.</p>
+							</div>
+
+							<div class="piege">
+								<p class="piege__title">"Ça ne concerne que les aveugles."</p>
+								<p>Un service inaccessible exclut les usagers avec une déficience visuelle — mais aussi les usagers avec une déficience motrice qui naviguent au clavier, les usagers malentendants pour les contenus audio et vidéo, les usagers avec des troubles cognitifs pour les contenus mal structurés, et une part non négligeable d'usagers sans déficience déclarée. L'accessibilité est une qualité générale du service, pas une fonctionnalité pour un segment marginal.</p>
+							</div>
+
+							<div class="piege">
+								<p class="piege__title">"Le DSFR garantit l'accessibilité."</p>
+								<p>Le Système de Design de l'État fournit des composants conçus pour être accessibles — c'est un point de départ solide. Mais le DSFR ne garantit pas la conformité d'un service. La façon dont les composants sont assemblés, le contenu qui les remplit, la structure des pages, les textes alternatifs des images, les intitulés des liens : tout cela relève de l'équipe projet. Un service construit avec le DSFR peut parfaitement être non conforme si ces éléments ne sont pas traités.</p>
+							</div>
+
+							<div class="piege">
+								<p class="piege__title">"On a déjà fait un audit il y a deux ans."</p>
+								<p>Un audit est une photographie à un instant donné. Dès qu'un service évolue — nouvelle fonctionnalité, refonte d'un parcours, changement de CMS, ajout de contenus — le taux de conformité peut changer. La déclaration d'accessibilité doit être mise à jour à chaque évolution significative. Un audit vieux de deux ans sur un service qui a changé n'est plus représentatif et n'est plus défendable.</p>
+							</div>
+
+							<div class="piege">
+								<p class="piege__title">"On a installé un widget d'accessibilité."</p>
+								<p>Les surcouches d'accessibilité — ces boutons "A+" qui promettent de rendre un site accessible en un clic — ne résolvent pas les problèmes de conformité RGAA. Elles agissent sur la présentation mais ne corrigent pas les manquements structurels : balises manquantes, formulaires mal codés, navigation clavier défaillante. Elles peuvent même créer des conflits avec les lecteurs d'écran. Elles ne remplacent pas un audit ni une démarche de mise en conformité.</p>
+							</div>
+						</div>
+					</section>
+
+					<!-- ── CHAPITRE 6 ── -->
+					<section class="content-section" id="ressources" aria-labelledby="ressources-title">
+						<p class="chapter-label">Chapitre 6</p>
+						<h2 id="ressources-title" class="fr-h2">Ressources et contacts</h2>
+
+						<div class="notice-block notice-success">
+							<p class="notice-title fr-icon-success-line fr-icon--sm">Vous n'avez pas besoin d'être un expert pour agir</p>
+							<p>L'accessibilité numérique est une exigence légale, mais elle n'est pas réservée aux experts. Pour commencer, les <strong>Easy checks</strong> : un outil pas à pas, conçu pour les profils non techniques du ministère, qui propose 10 vérifications rapides sur n'importe quel service numérique, sans logiciel spécialisé. Ils servent à chaque recette (voir 3.6 et 4.8).</p>
+							<p><a class="fr-btn" href="https://dnum-mi.github.io/a11y-toolkit/easy-checks-dsfr.html">Faire les Easy checks</a></p>
+						</div>
+
+						<h3 id="ressources-1" class="fr-h3 fr-mt-4w">6.1 Les autres outils à votre disposition</h3>
+						<p>Chaque outil de test a son usage et son public. Ce tableau vous aide à savoir quoi demander, et à qui.</p>
+						<div class="fr-table fr-table--bordered fr-mt-2w">
+							<table>
+								<caption>Outils de test : qui les utilise, et ce que vous pouvez en attendre</caption>
+								<thead>
+								<tr>
+									<th scope="col">Outil</th>
+									<th scope="col">Type</th>
+									<th scope="col">Qui l'utilise</th>
+									<th scope="col">Ce que vous pouvez en attendre</th>
+								</tr>
+								</thead>
+								<tbody>
+								<tr>
+									<td><strong>Easy checks</strong></td>
+									<td><span class="fr-badge fr-badge--yellow-moutarde">Manuel</span></td>
+									<td>Chef de projet, product owner, testeur</td>
+									<td>Un premier contrôle à chaque version, sans compétence technique.</td>
+								</tr>
+								<tr>
+									<td><strong>pa11y, axe-core, Lighthouse, Wave</strong></td>
+									<td><span class="fr-badge fr-badge--blue-ecume">Automatique</span></td>
+									<td>Développeurs, dans la chaîne d'intégration continue</td>
+									<td>Des erreurs repérées à chaque livraison, sur une partie des règles seulement (voir 4.1).</td>
+								</tr>
+								<tr>
+									<td><strong>Colour Contrast Analyser</strong></td>
+									<td><span class="fr-badge fr-badge--yellow-moutarde">Manuel</span></td>
+									<td>Designers, testeurs</td>
+									<td>Des contrastes vérifiés dès les maquettes.</td>
+								</tr>
+								<tr>
+									<td><strong>NVDA, VoiceOver</strong></td>
+									<td><span class="fr-badge fr-badge--green-tilleul-verveine">Lecteur d'écran</span></td>
+									<td>Développeurs, testeurs, référent accessibilité</td>
+									<td>Les parcours principaux testés comme les vit un usager aveugle.</td>
+								</tr>
+								<tr>
+									<td><strong>ARA</strong></td>
+									<td><span class="fr-badge fr-badge--yellow-moutarde">Audit manuel</span></td>
+									<td>Auditeur formé, interne ou prestataire</td>
+									<td>Le rapport d'audit et la déclaration d'accessibilité au bon format.</td>
+								</tr>
+								</tbody>
+							</table>
+						</div>
+						<p>Le détail de ces outils, côté technique, est dans le <a href="../developpeurs/#conformite-3">guide développeurs, 1.3</a>. Trois ressources officielles complètent ces outils :</p>
+
+						<p>
+							<strong>ARA — l'outil d'audit RGAA de la DINUM</strong><br> ARA (Audit RGAA Assisté) est l'outil officiel pour réaliser et documenter des audits RGAA. Il structure la saisie des résultats et génère automatiquement la déclaration d'accessibilité au bon format.<br> →
+							<a href="https://ara.numerique.gouv.fr" target="_blank" rel="noopener">ara.numerique.gouv.fr <span class="fr-sr-only">(nouvel onglet)</span></a>
+						</p>
+
+						<p>
+							<strong>Le DSFR — Système de Design de l'État Français</strong><br> Le DSFR fournit des composants d'interface conçus pour être conformes aux exigences RGAA. Son utilisation est recommandée pour tout service numérique de l'État.<br> →
+							<a href="https://www.systeme-de-design.gouv.fr" target="_blank" rel="noopener">systeme-de-design.gouv.fr <span class="fr-sr-only">(nouvel onglet)</span></a>
+						</p>
+
+						<p>
+							<strong>Le référentiel RGAA</strong><br> La version officielle du RGAA, maintenue par la DINUM, avec les 106 critères, les tests associés et la méthode technique.<br> →
+							<a href="https://accessibilite.numerique.gouv.fr" target="_blank" rel="noopener">accessibilite.numerique.gouv.fr <span class="fr-sr-only">(nouvel onglet)</span></a>
+						</p>
+
+						<h3 id="ressources-2" class="fr-h3 fr-mt-4w">6.2 Les ressources de référence externes</h3>
+
+							<p>
+								<strong>Guide de clauses et recommandations pour les marchés publics</strong><br> Publié par la DINUM et la direction des affaires juridiques de Bercy en mai 2026 : des clauses types pour intégrer l'accessibilité à chaque étape d'un marché.<br> →
+								<a href="https://www.numerique.gouv.fr/actualites/publication-guide-accessibilite-numerique-acheteurs-publics/" target="_blank" rel="noopener">annonce du guide par la DINUM <span class="fr-sr-only">(nouvel onglet)</span></a>
+							</p>
+
+						<p>
+							<strong>Notices d'accessibilité de la DINUM</strong><br> Des fiches pratiques par profil (développeur, designer, contributeur, gestionnaire de contenu) pour appliquer les critères RGAA dans chaque contexte de travail.<br> →
+							<a href="https://accessibilite.numerique.gouv.fr/ressources/" target="_blank" rel="noopener">accessibilite.numerique.gouv.fr/ressources/ <span class="fr-sr-only">(nouvel onglet)</span></a>
+						</p>
+
+						<p>
+							<strong>a11y-guidelines d'Orange</strong><br> Un guide d'accessibilité numérique complet et maintenu, reconnu dans la communauté française comme une référence de qualité. Disponible en français, couvre les mêmes exigences que le RGAA avec des exemples concrets par type de composant.<br> →
+							<a href="https://a11y-guidelines.orange.com/fr/" target="_blank" rel="noopener">a11y-guidelines.orange.com <span class="fr-sr-only">(nouvel onglet)</span></a>
+						</p>
+
+						<h3 id="ressources-3" class="fr-h3 fr-mt-4w">6.3 Les interlocuteurs internes</h3>
+
+						<p>
+							<strong>La communauté des référents accessibilité numérique du Ministère</strong><br> Réseau des référents désignés dans les directions et services du Ministère. Espace d'échange, de veille et de partage de pratiques. Rendez-vous mensuel, infolettre, canal Tchap dédié.<br> →
+							pour rejoindre la communauté et ses canaux d'échange, contactez l'un des référents de proximité ci-dessous.
+						</p>
+
+						<p>
+							<strong>Votre référent accessibilité de proximité</strong><br> Pour toute question sur un projet en cours — audit à planifier, cahier des charges à compléter, correction à prioriser, déclaration à rédiger.<br> →
+						</p>
+						<ul>
+							<li>Johanna Daniel - BPNM</li>
+							<li>Florian Guigui - BPNM</li>
+							<li>Léo-Téna Gassama N'Diaye - BPNM</li>
+						</ul>
+
+						<h3 id="ressources-4" class="fr-h3 fr-mt-4w">6.4 Signalement usager</h3>
+						<p>Tout service numérique doit proposer un mécanisme de contact pour les usagers qui rencontrent des difficultés d'accessibilité. L'organisme accuse réception et répond dans un délai d'une semaine ; pour une question complexe, il indique un délai motivé.</p>
+						<p>Si un usager ne reçoit pas de réponse satisfaisante, il peut saisir le
+							<strong>Défenseur des droits</strong>, autorité de recours en matière d'accessibilité numérique pour les services publics.
+						</p>
+					</section>
+
+					<!-- ── GLOSSAIRE ── -->
+					<section class="content-section" id="glossaire" aria-labelledby="glossaire-title">
+						<p class="chapter-label">Glossaire</p>
+						<h2 id="glossaire-title" class="fr-h2">Termes clés</h2>
+
+						<dl class="glossary">
+							<dt>ARA</dt>
+							<dd>Outil d'audit RGAA mis à disposition par la DINUM, utilisé pour documenter les résultats d'un audit et générer automatiquement la déclaration d'accessibilité au bon format.</dd>
+								<dt>Arcom</dt>
+								<dd>Autorité de régulation de la communication audiovisuelle et numérique : depuis l'ordonnance du 6 septembre 2023, elle contrôle le respect des obligations d'accessibilité numérique et peut prononcer des sanctions.</dd>
+
+							<dt>Audit RGAA</dt>
+							<dd>Évaluation structurée d'un service numérique par un auditeur formé, qui vérifie les critères du RGAA sur un échantillon de pages et produit un rapport avec un taux de conformité et une liste de non-conformités.</dd>
+
+							<dt>Conformité / taux de conformité</dt>
+							<dd>Mesure du respect des critères RGAA sur un service numérique : nombre de critères respectés divisé par le nombre de critères applicables, exprimé en pourcentage ; en dessous de 50 %, le service est non conforme ; entre 50 % et 100 %, il est partiellement conforme ; à 100 %, il est conforme.</dd>
+
+							<dt>Contraste</dt>
+							<dd>Rapport de luminosité entre un texte et son fond, mesuré sur une échelle de 1:1 (aucune différence) à 21:1 (noir sur blanc) ; le RGAA exige un minimum de 4,5:1 pour le texte courant et de 3:1 pour les grands textes et les composants d'interface.</dd>
+
+							<dt>Critère</dt>
+							<dd>Question précise et vérifiable du RGAA (ex. : "Chaque image porteuse d'information a-t-elle une alternative textuelle ?") ; le référentiel en compte 106, répartis en 13 thèmes.</dd>
+
+							<dt>Déclaration d'accessibilité</dt>
+							<dd>Document obligatoire publié sur chaque site ou application publique, qui indique le statut de conformité du service, liste les contenus non accessibles et leurs justifications, et précise les moyens de contact pour les usagers en difficulté.</dd>
+
+								<dt>Défenseur des droits</dt>
+								<dd>Autorité indépendante que peut saisir un usager qui n'a obtenu ni réponse ni solution après avoir signalé un défaut d'accessibilité.</dd>
+								<dt>Définition de « terminé » (<span lang="en">definition of done</span>)</dt>
+								<dd>Liste des conditions qu'une fonctionnalité doit remplir pour que l'équipe la considère comme terminée ; les critères d'accessibilité doivent y figurer.</dd>
+							<dt>Dérogation</dt>
+							<dd>Contenu déclaré non accessible dans la déclaration d'accessibilité pour une raison justifiée : impossibilité technique avérée, contenu tiers non maîtrisé, ou exemption réglementaire (archives, flux en direct, etc.).</dd>
+
+							<dt>DINUM</dt>
+							<dd>Direction interministérielle du numérique, organisme public qui maintient le RGAA, publie les outils et ressources associés (ARA, DSFR, notices), et définit les règles d'application de l'accessibilité numérique pour les administrations françaises.</dd>
+
+							<dt>DSFR</dt>
+							<dd>Système de Design de l'État Français : bibliothèque de composants d'interface conçus pour respecter les exigences RGAA, dont l'utilisation est recommandée pour les services numériques de l'État.</dd>
+
+							<dt>Easy checks</dt>
+							<dd>Vérifications rapides d'accessibilité, faisables sans compétence technique ni logiciel spécialisé ; elles repèrent les défauts les plus visibles, sans remplacer un audit.</dd>
+
+							<dt>EN 301 549</dt>
+							<dd>Norme européenne d'accessibilité des technologies de l'information et de la communication, qui sert de base à la réglementation européenne en la matière ; le RGAA s'y conforme pour ce qui concerne les contenus web.</dd>
+
+							<dt>FALC — Facile À Lire et à Comprendre</dt>
+							<dd>Méthode de rédaction et de mise en forme conçue pour rendre les contenus accessibles aux personnes ayant des difficultés de lecture ou de compréhension ; elle repose sur des phrases courtes, un vocabulaire simple et un accompagnement par des pictogrammes.</dd>
+
+							<dt>Focus / indicateur de focus</dt>
+							<dd>Encadré visible qui signale quel élément d'une page est actuellement actif lors d'une navigation au clavier ; son absence ou son invisibilité est une non-conformité RGAA et rend la navigation impossible pour les usagers qui n'utilisent pas de souris.</dd>
+
+							<dt>Lecteur d'écran</dt>
+							<dd>Logiciel qui vocalise le contenu d'un écran pour les usagers aveugles ou malvoyants (ex. : NVDA, JAWS sur Windows ; VoiceOver sur Mac et iOS) ; il navigue dans la page en suivant la structure du code, pas la présentation visuelle.</dd>
+
+							<dt>Placeholder</dt>
+							<dd>Texte d'exemple affiché en gris dans un champ de formulaire vide, qui disparaît dès que l'usager commence à saisir ; il ne remplace pas une étiquette de champ et ne peut pas être utilisé seul comme indication.</dd>
+
+								<dt>Plan d'action annuel</dt>
+								<dd>Déclinaison annuelle du schéma pluriannuel : actions prévues dans l'année (audits, corrections, formations), publiées avec le bilan des actions de l'année précédente.</dd>
+								<dt>RAAM — Référentiel d'évaluation de l'accessibilité des applications mobiles</dt>
+							<dd>Méthode publiée par le Luxembourg pour vérifier qu'une application mobile respecte la norme européenne EN 301 549 ; le modèle de clauses du ministère s'y réfère pour les applications mobiles.</dd>
+
+							<dt>Référent accessibilité</dt>
+								<dd>Personne chargée de piloter l'accessibilité numérique dans une organisation ou un projet ; le schéma pluriannuel précise sa place et ses missions.</dd>
+							<dt>RGAA — Référentiel Général d'Amélioration de l'Accessibilité</dt>
+							<dd>Référentiel officiel français qui définit les règles d'accessibilité numérique applicables aux administrations publiques, composé de 106 critères répartis en 13 thèmes, maintenu par la DINUM et basé sur les WCAG du W3C.</dd>
+
+							<dt>Schéma pluriannuel de mise en accessibilité</dt>
+							<dd>Document stratégique que publie chaque organisme soumis à l'obligation d'accessibilité, pour trois ans au plus : il décrit la trajectoire de mise en conformité et se décline en plans d'action annuels.</dd>
+
+							<dt>Test automatique</dt>
+							<dd>Contrôle réalisé par un outil, sans intervention humaine ; il ne vérifie qu'une partie des règles d'accessibilité, et souvent en partie seulement.</dd>
+
+							<dt>Texte alternatif</dt>
+							<dd>Description textuelle associée à une image dans le code, lue par les lecteurs d'écran à la place de l'image ; son contenu doit décrire l'information portée par l'image, pas simplement son apparence.</dd>
+
+							<dt>Thème</dt>
+							<dd>Regroupement de critères RGAA par domaine fonctionnel (images, couleurs, formulaires, navigation, multimédia, etc.) ; le RGAA en compte 13, qui correspondent aux grandes familles de composants d'un service numérique.</dd>
+
+							<dt>W3C — World Wide Web Consortium</dt>
+							<dd>Organisme international qui standardise les technologies du web et publie les WCAG ; ses recommandations servent de base aux réglementations nationales d'accessibilité numérique, dont le RGAA en France.</dd>
+
+							<dt>WCAG — Web Content Accessibility Guidelines</dt>
+							<dd>Normes internationales d'accessibilité numérique publiées par le W3C, sur lesquelles le RGAA est directement fondé ; elles sont organisées en quatre principes (perceptible, utilisable, compréhensible, robuste) et définissent des niveaux de conformité A, AA et AAA.</dd>
+						</dl>
+					</section>
+
+					<!-- ═══════════════════════════════════
+							POUR ALLER PLUS LOIN
+					═══════════════════════════════════ -->
+					<section class="content-section" id="aller-plus-loin" aria-labelledby="aller-plus-loin-title">
+						<p class="chapter-label">Pour aller plus loin</p>
+						<h2 id="aller-plus-loin-title" class="fr-h2">Mieux comprendre le contexte de l'accessibilité numérique</h2>
+						<p>Ce guide contient ce qu'il faut savoir pour agir. Pour comprendre d'où viennent ces règles, une page complémentaire approfondit l'aspect théorique :</p>
+						<ul class="fr-list">
+							<li><a href="../contexte/#handicap">penser le handicap</a> : du modèle médical au modèle social, la définition de la loi de 2005, la Convention des Nations unies ;</li>
+							<li><a href="../contexte/#numerique">comprendre l'accessibilité numérique</a> : conception universelle, besoins des usagers, technologies d'assistance ;</li>
+							<li><a href="../contexte/#cadre">le cadre légal</a> : l'histoire des textes, les organismes concernés, le contrôle, les contenus exemptés ;</li>
+							<li><a href="../contexte/#normes">d'où viennent les règles</a> : du W3C aux WCAG, à la norme européenne EN 301 549 et au RGAA ;</li>
+							<li><a href="../contexte/#rgaa">le RGAA en détail</a> : mesure de la conformité, déclaration, schéma pluriannuel, RGAA 5 ;</li>
+							<li><a href="../contexte/#rediger">rédiger un contenu accessible</a> : documents bureautiques, langage clair, FALC, réunions.</li>
+						</ul>
+						<p><a class="fr-btn fr-btn--secondary" href="../contexte/">Lire « Mieux comprendre le contexte de l'accessibilité numérique »</a></p>
+					</section>
+
+					</div>
+
+				</div>
+			</div>
+		</main>
+
+		<!-- ══ PIED DE PAGE ══ -->
+		<footer role="contentinfo" class="fr-footer fr-mt-6w">
+			<div class="fr-container">
+				<div class="fr-footer__body">
+					<div class="fr-footer__brand fr-enlarge-link">
+						<p class="fr-logo" title="Ministère de l'Intérieur">Ministère<br>de l'Intérieur</p>
+					</div>
+					<div class="fr-footer__content">
+						<p class="fr-footer__content-desc">
+							Guide accessibilité numérique — version chefs de projet et référents. Mise à jour : novembre 2026.<br>
+							Référentiel applicable : <a class="fr-footer__content-link" href="https://accessibilite.numerique.gouv.fr/" target="_blank" rel="noopener">RGAA 4.1.2 <span class="fr-sr-only">(nouvel onglet)</span></a>, en application de l'article 47 de la loi n° 2005-102 du 11 février 2005 et du décret n° 2019-768 du 24 juillet 2019.
+						</p>
+						<ul class="fr-footer__content-list">
+							<li class="fr-footer__content-item">
+								<a class="fr-footer__content-link" href="https://ara.numerique.gouv.fr" target="_blank" rel="noopener">ARA <span class="fr-sr-only">(nouvel onglet)</span></a>
+							</li>
+							<li class="fr-footer__content-item">
+								<a class="fr-footer__content-link" href="https://www.systeme-de-design.gouv.fr" target="_blank" rel="noopener">DSFR <span class="fr-sr-only">(nouvel onglet)</span></a>
+							</li>
+							<li class="fr-footer__content-item">
+								<a class="fr-footer__content-link" href="https://a11y-guidelines.orange.com/fr/" target="_blank" rel="noopener">a11y-guidelines Orange <span class="fr-sr-only">(nouvel onglet)</span></a>
+							</li>
+						</ul>
+					</div>
+				</div>
+				<div class="fr-footer__bottom">
+					<ul class="fr-footer__bottom-list">
+						<li class="fr-footer__bottom-item">
+							<a class="fr-footer__bottom-link" href="../accessibilite/">Accessibilité : non conforme</a>
+						</li>
+						<li class="fr-footer__bottom-item">
+							<a class="fr-footer__bottom-link" href="https://github.com/dnum-mi/a11y-toolkit">Adapté du guide de dnum-mi/a11y-toolkit</a>
+						</li>
+						<li class="fr-footer__bottom-item">
+							<a class="fr-footer__bottom-link" href="../LICENCE-GPL-2.0.txt" target="_blank" rel="noopener">Licence <span class="fr-sr-only">(nouvel onglet)</span></a>
+						</li>
+					</ul>
+				</div>
+			</div>
+		</footer>
+
+		<!-- DSFR JS -->
+		<script type="module" src="https://unpkg.com/@gouvfr/dsfr@1.12.1/dist/dsfr.module.min.js" integrity="sha384-u2jmVYmkh3dbE4Xycyj4ITYM3lpXGlyP4pGN8ixf2b7QOK8d+68seKnMXZzAp7f7" crossorigin="anonymous"></script>
+		<script nomodule defer src="https://unpkg.com/@gouvfr/dsfr@1.12.1/dist/dsfr.nomodule.min.js" integrity="sha384-9FnFmGjOeQAjdOxiJApu4F/nowV4J07MyZRnXe264TEAr5jq8bJZDxbfFGg1QnOr" crossorigin="anonymous"></script>
+
+		<script src="../theme.js"></script>
+		<script>
+			(function () {
+				'use strict';
+
+				/* Met en évidence dans le sommaire la section en cours de lecture
+				   (aria-current, que le DSFR stylise sur les liens et les boutons)
+				   et n'ouvre que le chapitre correspondant via l'API collapse du DSFR.
+				   La section courante est le dernier titre passé sous le haut de la
+				   fenêtre : un IntersectionObserver retenait le dernier titre visible,
+				   donc la section suivante après un saut d'ancre. */
+				var OFFSET = 120;
+
+				var links = Array.prototype.slice.call(document.querySelectorAll('.fr-sidemenu__link[href^="#"]'));
+				var groups = Array.prototype.slice.call(document.querySelectorAll('.fr-sidemenu__list .fr-sidemenu__btn'));
+				var targets = links.map(function (link) {
+					return { link: link, el: document.getElementById(link.getAttribute('href').slice(1)) };
+				}).filter(function (t) { return t.el; });
+
+				var MAX_RETRIES = 10;
+
+				var currentLink = null;
+				var retries = 0;
+				var ticking = false;
+
+				function setCurrent(el, isCurrent) {
+					if (isCurrent) el.setAttribute('aria-current', 'true');
+					else el.removeAttribute('aria-current');
+				}
+
+				/* Renvoie true quand les chapitres ouverts correspondent déjà à la
+				   section courante. Sinon, demande l'ouverture/fermeture au DSFR, qui
+				   ignore ces appels tant qu'il n'a pas fini de démarrer : l'appelant
+				   revérifie donc un peu plus tard. */
+				function syncGroups(link) {
+					var synced = true;
+					groups.forEach(function (btn) {
+						var group = document.getElementById(btn.getAttribute('aria-controls'));
+						var isCurrent = !!group && group.contains(link);
+						var isExpanded = btn.getAttribute('aria-expanded') === 'true';
+						setCurrent(btn, isCurrent);
+						if (!group || isCurrent === isExpanded) return;
+						synced = false;
+						try {
+							if (isCurrent) window.dsfr(group).collapse.disclose();
+							else window.dsfr(group).collapse.conceal();
+						} catch (e) { /* DSFR pas encore chargé */ }
+					});
+					return synced;
+				}
+
+				function update() {
+					ticking = false;
+					var link = null;
+					targets.forEach(function (t) {
+						if (t.el.getBoundingClientRect().top <= OFFSET) link = t.link;
+					});
+					var root = document.documentElement;
+					if (targets.length && window.innerHeight + window.scrollY >= root.scrollHeight - 2) {
+						link = targets[targets.length - 1].link;
+					}
+					if (link !== currentLink) {
+						currentLink = link;
+						retries = MAX_RETRIES;
+						links.forEach(function (l) { setCurrent(l, l === link); });
+						if (!link) groups.forEach(function (btn) { setCurrent(btn, false); });
+					}
+					if (retries > 0 && link) {
+						retries = syncGroups(link) ? 0 : retries - 1;
+						if (retries > 0) window.setTimeout(requestUpdate, 200);
+					}
+				}
+
+				function requestUpdate() {
+					if (ticking) return;
+					ticking = true;
+					window.requestAnimationFrame(update);
+				}
+
+				window.addEventListener('scroll', requestUpdate, { passive: true });
+				window.addEventListener('resize', requestUpdate);
+				window.addEventListener('load', requestUpdate);
+			})();
+
+			(function () {
+				'use strict';
+
+				/* Sur petit écran, le DSFR fait défiler horizontalement les tableaux
+				   trop larges. Une zone qui défile doit pouvoir recevoir le focus pour
+				   être parcourue au clavier : on rend le tableau focalisable (son nom
+				   accessible vient de <caption>) uniquement quand il déborde. */
+				var tables = Array.prototype.slice.call(document.querySelectorAll('.guide-content .fr-table table'));
+
+				function updateTables() {
+					tables.forEach(function (table) {
+						if (table.scrollWidth > table.clientWidth + 1) table.setAttribute('tabindex', '0');
+						else table.removeAttribute('tabindex');
+					});
+				}
+
+				window.addEventListener('resize', updateTables);
+				window.addEventListener('load', updateTables);
+			})();
+		</script>
+	</body>
+</html>

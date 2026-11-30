@@ -1,0 +1,279 @@
+/* Gabarit commun des guides (développeurs, chefs de projet) et de la page de contexte.
+   À charger après le DSFR et commun.css. Tailles : corps de texte à 18 px,
+   aucun texte secondaire sous 14 px ; couleurs : tokens DSFR, lisibles dans
+   les deux thèmes (RGAA 3.2). */
+
+/* ─── Colonne de contenu ───
+   :where() garde une spécificité faible pour que les composants ci-dessous
+   puissent ajuster leur taille. */
+.guide-content { max-width: 52rem; font-size: 1.125rem; line-height: 1.75rem; }
+.guide-content :where(p, li, dt, dd, caption) { font-size: 1.125rem; line-height: 1.75rem; }
+.guide-content .fr-table :is(td, th) { font-size: 1rem; line-height: 1.5rem; }
+.guide-content :is(.fr-hint-text, .fr-error-text) { font-size: 1rem; line-height: 1.5rem; }
+.fr-sidemenu__link, .fr-sidemenu__btn { font-size: 1rem; }
+.content-section { margin-bottom: 3.5rem; }
+h2[id], h3[id], section[id] { scroll-margin-top: 1.5rem; }
+
+/* ─── Chapeau : titre, résumé, public, étiquettes, autres guides ─── */
+.guide-chapeau .guide-public { margin-bottom: 1rem; }
+.guide-chapeau .guide-liens { margin-top: 0.5rem; }
+
+/* ─── Libellé de chapitre (« Chapitre 2 ») ─── */
+.chapter-label {
+	margin-bottom: 0.5rem;
+	font-size: 0.875rem;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--text-mention-grey);
+}
+
+/* ─── Intertitres (h4) ─── */
+.h3-sub {
+	font-size: 1.25rem;
+	line-height: 1.75rem;
+	font-weight: 700;
+	color: var(--text-active-blue-france);
+	margin-top: 2rem;
+	margin-bottom: 0.75rem;
+}
+
+/* ─── Encadrés : un seul système pour tous les guides ───
+   notice-info : à retenir · notice-success : bonne pratique ·
+   notice-warning : attention · notice-error : à proscrire.
+   L'icône vient d'une classe DSFR (fr-icon-…) sur le titre. */
+.notice-block {
+	padding: 1rem 1.25rem;
+	border-radius: 0.25rem;
+	border-left: 4px solid;
+	margin: 1.25rem 0;
+}
+.notice-block .notice-title {
+	font-weight: 700;
+	font-size: 1rem;
+	line-height: 1.5rem;
+	margin-bottom: 0.5rem;
+}
+.notice-block .notice-title::before { margin-right: 0.5rem; vertical-align: -0.1875rem; }
+.notice-block p { margin: 0; }
+.notice-block p + p { margin-top: 0.75rem; }
+.notice-block .fr-btn { margin-top: 1rem; }
+.notice-block blockquote { margin: 0; }
+
+.notice-info    { background-color: var(--background-contrast-info);    border-color: var(--border-plain-info); }
+.notice-info    .notice-title { color: var(--text-default-info); }
+.notice-success { background-color: var(--background-contrast-success); border-color: var(--border-plain-success); }
+.notice-success .notice-title { color: var(--text-default-success); }
+.notice-warning { background-color: var(--background-contrast-warning); border-color: var(--border-plain-warning); }
+.notice-warning .notice-title { color: var(--text-default-warning); }
+.notice-error   { background-color: var(--background-contrast-error);   border-color: var(--border-plain-error); }
+.notice-error   .notice-title { color: var(--text-default-error); }
+
+/* ─── Exemples « À éviter / Recommandé » ─── */
+.example-block {
+	border: 1px solid var(--border-default-grey);
+	border-radius: 0.25rem;
+	overflow: hidden;
+	margin: 0.875rem 0;
+}
+.example-header {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	padding: 0.5rem 1rem;
+	background-color: var(--background-alt-grey);
+	border-bottom: 1px solid var(--border-default-grey);
+	font-size: 0.875rem;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: var(--text-mention-grey);
+}
+/* Lien factice dans un exemple : aspect d'un lien, sans être focalisable. */
+.example-link { color: var(--text-action-high-blue-france); text-decoration: underline; }
+.ex-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.ex-dot-bad  { background-color: var(--background-flat-error); }
+.ex-dot-good { background-color: var(--background-flat-success); }
+.example-body { padding: 1rem; font-size: 1.125rem; line-height: 1.75rem; }
+
+/* ─── Exemple sous un paragraphe (« Exemple : … ») ─── */
+.guide-content .guide-note {
+	font-size: 1rem;
+	line-height: 1.5rem;
+	color: var(--text-mention-grey);
+}
+
+/* ─── Bloc de code ─── */
+.code-block {
+	background-color: #1e293b;
+	color: #e2e8f0;
+	border-radius: 0.25rem;
+	padding: 1.125rem 1.25rem;
+	margin: 1rem 0;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+	font-size: 1rem;
+	line-height: 1.6;
+}
+.code-block code { font: inherit; color: inherit; background: none; padding: 0; }
+.code-block .c-tag  { color: #7dd3fc; }
+.code-block .c-attr { color: #86efac; }
+.code-block .c-val  { color: #fca5a5; }
+.code-block .c-cmt  { color: #a3b1c4; font-style: italic; }
+.code-block .c-txt  { color: #e2e8f0; }
+
+/* ─── Code dans le texte ───
+   Tout est en Marianne : un fond teinté distingue le code du texte. */
+.guide-content :not(pre) > code {
+	padding: 0 0.25rem;
+	border-radius: 0.25rem;
+	background-color: var(--background-alt-grey);
+	box-shadow: inset 0 0 0 1px var(--border-default-grey);
+}
+
+/* ─── Touche clavier ─── */
+.kbd {
+	display: inline-block;
+	font-size: 0.9375rem;
+	background-color: var(--background-alt-grey);
+	border: 1px solid var(--border-default-grey);
+	border-bottom: 2px solid var(--border-default-grey);
+	border-radius: 0.25rem;
+	padding: 0.125rem 0.5rem;
+	white-space: nowrap;
+}
+
+/* ─── Grille des quatre principes ─── */
+.principles-grid {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 0.75rem;
+	margin: 1rem 0;
+}
+.principle-card {
+	background-color: var(--background-alt-grey);
+	border: 1px solid var(--border-default-grey);
+	border-radius: 0.25rem;
+	padding: 1.125rem;
+}
+.principle-icon { font-size: 1.375rem; margin-bottom: 0.5rem; }
+.principle-title {
+	font-size: 1.125rem;
+	font-weight: 700;
+	color: var(--text-title-grey);
+	margin-bottom: 0.375rem;
+}
+.principle-card p { font-size: 1rem; line-height: 1.5rem; color: var(--text-mention-grey); margin: 0; }
+
+/* ─── Frise chronologique ─── */
+.timeline {
+	position: relative;
+	margin: 1.25rem 0;
+	padding-left: 2rem;
+}
+.timeline::before {
+	content: '';
+	position: absolute;
+	left: 0.4375rem;
+	top: 0.5rem;
+	bottom: 0.5rem;
+	width: 2px;
+	background-color: var(--border-default-grey);
+}
+.tl-item {
+	position: relative;
+	margin-bottom: 1.25rem;
+}
+.tl-dot {
+	position: absolute;
+	left: -1.625rem;
+	top: 0.25rem;
+	width: 0.875rem;
+	height: 0.875rem;
+	border-radius: 50%;
+	background-color: var(--background-action-high-blue-france);
+	border: 2px solid var(--background-default-grey);
+	box-shadow: 0 0 0 2px var(--background-action-high-blue-france);
+}
+.tl-item.highlight .tl-dot {
+	background-color: var(--background-flat-error);
+	box-shadow: 0 0 0 2px var(--background-flat-error);
+}
+.tl-year {
+	font-size: 0.875rem;
+	font-weight: 700;
+	color: var(--text-active-blue-france);
+	margin-bottom: 0.125rem;
+}
+.tl-item.highlight .tl-year { color: var(--text-default-error); }
+.tl-text small { display: block; font-size: 1rem; line-height: 1.5rem; color: var(--text-mention-grey); margin-top: 0.125rem; }
+
+/* ─── Check-list de synthèse ─── */
+.checklist {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	background-color: var(--background-alt-grey);
+	border: 1px solid var(--border-default-grey);
+	border-radius: 0.25rem;
+	overflow: hidden;
+}
+/* Pas de flex sur l'item : le texte et le code qu'il contient doivent
+   s'enchaîner et revenir à la ligne normalement (RGAA 10.11). */
+.checklist li {
+	position: relative;
+	padding: 0.625rem 1rem 0.625rem 2.5rem;
+	border-bottom: 1px solid var(--border-default-grey);
+	margin: 0;
+}
+.checklist li:last-child { border-bottom: none; }
+.cl-icon { position: absolute; left: 1rem; color: var(--text-default-success); font-size: 1.125rem; line-height: 1.75rem; }
+
+/* ─── Pièges classiques ─── */
+.pieges-list {
+	display: flex;
+	flex-direction: column;
+	gap: 1.25rem;
+	margin-top: 1rem;
+}
+.piege {
+	border-left: 4px solid var(--border-plain-warning);
+	padding: 1rem 1.25rem;
+	background-color: var(--background-contrast-warning);
+	border-radius: 0 0.25rem 0.25rem 0;
+}
+.piege__title {
+	font-weight: 700;
+	color: var(--text-default-warning);
+	margin: 0 0 0.5rem;
+}
+.piege p { margin: 0; }
+
+/* ─── Glossaire ─── */
+.glossary dt {
+	font-weight: 700;
+	color: var(--text-title-grey);
+	margin-top: 1.5rem;
+}
+.glossary dt:first-child { margin-top: 0; }
+.glossary dd {
+	margin: 0.25rem 0 0;
+	padding-left: 1rem;
+	border-left: 3px solid var(--border-default-grey);
+}
+
+/* ─── Impression : compléments à commun.css ─── */
+@media print {
+	/* Les navigateurs n'impriment pas les fonds : code en noir sur blanc. */
+	.code-block { background: none; color: #000; border: 1px solid #000; }
+	.code-block span { color: #000 !important; }
+	/* Pastilles et encadrés colorés : on force leurs fonds. */
+	.ex-dot, .tl-dot, .piege, .notice-block { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+	.example-block, .notice-block, .principle-card, .checklist li, .tl-item, .piege,
+	.glossary dt, .glossary dd { break-inside: avoid; }
+}
+
+/* ─── Petits écrans ─── */
+@media (max-width: 48em) {
+	.principles-grid { grid-template-columns: 1fr; }
+}
