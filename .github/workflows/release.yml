@@ -1,0 +1,43 @@
+name: Release
+
+# Publie une release GitHub à chaque tag de version poussé (ex. : v1.2.0).
+on:
+  push:
+    tags:
+      - "v*.*.*"
+
+jobs:
+  version:
+    name: Cohérence du numéro de version
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Comparer le tag à version.js
+        run: |
+          version=$(sed -n "s/.*var VERSION = '\(v[^']*\)'.*/\1/p" version.js)
+          if [ "$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error file=version.js::Le tag $GITHUB_REF_NAME ne correspond pas à la version de version.js ($version). Mettez version.js à jour avant de poser le tag."
+            exit 1
+          fi
+          echo "Version $version cohérente avec le tag."
+
+  verifications:
+    name: Vérifications
+    uses: ./.github/workflows/ci.yml
+
+  release:
+    name: Publier la release
+    needs: [version, verifications]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Créer la release avec des notes générées
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "$GITHUB_REF_NAME" \
+            --generate-notes \
+            --verify-tag

@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   pull_request:
+  # Permet au workflow de release de réutiliser ces vérifications.
+  workflow_call:
 
 jobs:
   html-validate:
