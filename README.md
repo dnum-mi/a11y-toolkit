@@ -12,7 +12,12 @@ Les versions suivent le format `vMAJEUR.MINEUR.CORRECTIF` :
 - **MINEUR** : nouveau guide, nouvel outil ou nouvelle section ;
 - **CORRECTIF** : correction de contenu, de lien ou de mise en forme.
 
-Pour publier une version, depuis `main` à jour :
+Le numéro de version affiché dans le pied de page de chaque page est défini dans `version.js`.
+
+Pour publier une version :
+
+1. Mettre à jour `VERSION` dans `version.js` (par exemple `'v1.1.0'`) via une PR, puis la fusionner.
+2. Depuis `main` à jour, poser le tag et le pousser :
 
 ```sh
 git switch main && git pull
@@ -20,7 +25,7 @@ git tag v1.1.0
 git push origin v1.1.0
 ```
 
-Le workflow « Release » relance les vérifications (HTML, liens, accessibilité), puis crée la release GitHub. Ses notes sont générées à partir des PR fusionnées depuis la version précédente et classées selon leur label : `enhancement` (Nouveautés), `bug` (Corrections), `documentation` (Documentation) ; les autres PR vont dans Maintenance.
+Le workflow « Release » vérifie que le tag correspond à `version.js`, relance les vérifications (HTML, liens, accessibilité), puis crée la release GitHub. Ses notes sont générées à partir des PR fusionnées depuis la version précédente et classées selon leur label : `enhancement` (Nouveautés), `bug` (Corrections), `documentation` (Documentation) ; les autres PR vont dans Maintenance.
 
 ## Contacts : 
 
