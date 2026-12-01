@@ -1,0 +1,20 @@
+# Classement des notes de release générées automatiquement, selon les labels des PR.
+changelog:
+  exclude:
+    labels:
+      - duplicate
+      - invalid
+      - wontfix
+  categories:
+    - title: Nouveautés
+      labels:
+        - enhancement
+    - title: Corrections
+      labels:
+        - bug
+    - title: Documentation
+      labels:
+        - documentation
+    - title: Maintenance
+      labels:
+        - "*"

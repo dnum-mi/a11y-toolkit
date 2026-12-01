@@ -1,0 +1,29 @@
+name: Release
+
+# Publie une release GitHub à chaque tag de version poussé (ex. : v1.2.0).
+on:
+  push:
+    tags:
+      - "v*.*.*"
+
+jobs:
+  verifications:
+    name: Vérifications
+    uses: ./.github/workflows/ci.yml
+
+  release:
+    name: Publier la release
+    needs: verifications
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Créer la release avec des notes générées
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "$GITHUB_REF_NAME" \
+            --generate-notes \
+            --verify-tag
