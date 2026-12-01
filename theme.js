@@ -1,6 +1,6 @@
 /* Bascule mode clair / mode sombre et bouton d'impression.
    Adapté de dnum-mi/a11y-toolkit (https://github.com/dnum-mi/a11y-toolkit),
-   licence GNU GPL v2 (voir LICENCE-GPL-2.0.txt). Modifié en octobre 2026 :
+   licence GNU GPL v2 (voir LICENSE). Modifié en octobre 2026 :
    bouton « Imprimer / PDF » et impression en thème clair. */
 (function () {
 	'use strict';
