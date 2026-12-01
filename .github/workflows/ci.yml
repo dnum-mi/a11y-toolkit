@@ -25,7 +25,8 @@ jobs:
       - name: Vérifier les liens
         uses: lycheeverse/lychee-action@v2
         with:
-          args: --no-progress --exclude "systeme-de-design.gouv.fr" "*.html"
+          # Toutes les pages du site, y compris celles des sous-dossiers.
+          args: --no-progress --exclude "systeme-de-design.gouv.fr" "**/*.html"
           fail: true
 
   accessibility:
@@ -43,7 +44,8 @@ jobs:
       - name: Scanner les pages
         run: |
           set -e
-          for f in *.html; do
+          # Toutes les pages du site, y compris celles des sous-dossiers.
+          for f in $(find . -name '*.html' -not -path './.git/*' -not -path './node_modules/*' | sort); do
             echo "== $f =="
             pa11y --standard WCAG2AA "file://$(pwd)/$f"
           done
