@@ -28,7 +28,9 @@ jobs:
         uses: lycheeverse/lychee-action@v2
         with:
           # Toutes les pages du site, y compris celles des sous-dossiers.
-          args: --no-progress --exclude "systeme-de-design.gouv.fr" "**/*.html"
+          # Délai et nouvelles tentatives : certains sites publics (ex. defenseurdesdroits.fr)
+          # répondent parfois lentement, ce qui faisait échouer la CI sans lien cassé.
+          args: --no-progress --max-retries 5 --retry-wait-time 5 --timeout 30 --exclude "systeme-de-design.gouv.fr" "**/*.html"
           fail: true
 
   accessibility:
