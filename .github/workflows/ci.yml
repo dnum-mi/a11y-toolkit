@@ -28,9 +28,10 @@ jobs:
         uses: lycheeverse/lychee-action@v2
         with:
           # Toutes les pages du site, y compris celles des sous-dossiers.
-          # Délai et nouvelles tentatives : certains sites publics (ex. defenseurdesdroits.fr)
-          # répondent parfois lentement, ce qui faisait échouer la CI sans lien cassé.
-          args: --no-progress --max-retries 5 --retry-wait-time 5 --timeout 30 --exclude "systeme-de-design.gouv.fr" "**/*.html"
+          # Sites exclus : ils cessent par moments de répondre aux serveurs de GitHub
+          # (délai dépassé même après plusieurs tentatives), sans que le lien soit cassé.
+          # Leurs liens sont à vérifier à la main.
+          args: --no-progress --exclude "systeme-de-design.gouv.fr" --exclude "defenseurdesdroits.fr" "**/*.html"
           fail: true
 
   accessibility:
