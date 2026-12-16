@@ -27,9 +27,6 @@ git push origin v1.1.0
 
 Le workflow « Release » vérifie que le tag correspond à `version.js`, relance les vérifications (HTML, liens, accessibilité), puis crée la release GitHub. Ses notes sont générées à partir des PR fusionnées depuis la version précédente et classées selon leur label : `enhancement` (Nouveautés), `bug` (Corrections), `documentation` (Documentation) ; les autres PR vont dans Maintenance.
 
-## Contacts : 
+## Contact
 
-### Johanna Daniel 
-E-mail: johanna.daniel@interieur.gouv.fr
-### Henri Gauffriau 
-E-mail: henri.gauffriau@interieur.gouv.fr
+E-mail : dtnum-accessibilite-numerique@interieur.gouv.fr
