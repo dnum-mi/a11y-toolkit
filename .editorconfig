@@ -1,0 +1,21 @@
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+indent_style = tab
+insert_final_newline = true
+
+[*.html]
+# Le contenu des <pre> s'affiche tel quel : le reformatage ne doit pas y toucher.
+ij_html_keep_whitespaces_inside = span,pre,textarea,code
+ij_html_do_not_indent_children_of_tags = html,body,thead,tbody,tfoot,pre
+ij_html_text_wrap = off
+ij_formatter_tags_enabled = true
+
+[*.{yml,yaml}]
+indent_style = space
+indent_size = 2
+
+[*.md]
+trim_trailing_whitespace = false
