@@ -27,6 +27,18 @@ git push origin v1.1.0
 
 Le workflow « Release » vérifie que le tag correspond à `version.js`, relance les vérifications (HTML, liens, accessibilité), puis crée la release GitHub. Ses notes sont générées à partir des PR fusionnées depuis la version précédente et classées selon leur label : `enhancement` (Nouveautés), `bug` (Corrections), `documentation` (Documentation) ; les autres PR vont dans Maintenance.
 
+## Mesure d'audience
+
+Le script `matomo.js`, chargé par toutes les pages, envoie les visites à une instance Matomo. Il est inactif tant que `MATOMO_URL` et `SITE_ID` sont vides.
+
+Il est configuré pour l'exemption de consentement de la CNIL : aucun cookie, préférence « Ne pas me suivre » respectée. L'anonymisation des adresses IP se règle côté serveur Matomo.
+
+Pour l'activer :
+
+1. Obtenir l'adresse de l'instance Matomo et l'identifiant du site.
+2. Les renseigner dans `matomo.js` via une PR.
+3. Mentionner la mesure d'audience dans une page d'information sur les données personnelles.
+
 ## Contact
 
 E-mail : dtnum-accessibilite-numerique@interieur.gouv.fr
